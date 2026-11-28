@@ -1,7 +1,6 @@
 {
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
-
   "news": {
     "max_items": 15,
     "max_age_days": 30,
@@ -10,22 +9,97 @@
       "\"Columbia Heights\" \"NW\" Washington"
     ],
     "direct_feeds": [
-      { "name": "PoPville", "url": "https://www.popville.com/feed/" },
-      { "name": "Washington City Paper", "url": "https://washingtoncitypaper.com/feed/" },
-      { "name": "ANC 1A", "url": "https://www.anc1a.org/feed", "skip_keyword_filter": true }
+      {
+        "name": "PoPville",
+        "url": "https://www.popville.com/feed/"
+      },
+      {
+        "name": "Washington City Paper",
+        "url": "https://washingtoncitypaper.com/feed/"
+      },
+      {
+        "name": "WAMU",
+        "url": "https://wamu.org/feed/"
+      },
+      {
+        "name": "Axios D.C.",
+        "url": "https://api.axios.com/feed/audience/washington-dc"
+      },
+      {
+        "name": "The DC Line",
+        "url": "https://thedcline.org/feed/"
+      },
+      {
+        "name": "Greater Greater Washington",
+        "url": "https://ggwash.org/rss"
+      },
+      {
+        "name": "ANC 1A",
+        "url": "https://www.anc1a.org/feed",
+        "skip_keyword_filter": true
+      }
     ],
-    "must_mention": ["Columbia Heights"],
-    "exclude_if_mentions": ["Minnesota", "Columbia Heights, MN", "Columbia Heights, Minn", "Anoka County", "Minneapolis"],
-    "smd_keywords": ["1A06", "Civic Plaza", "Kenyon St", "Kenyon Street"]
+    "must_mention": [
+      "Columbia Heights"
+    ],
+    "exclude_if_mentions": [
+      "Minnesota",
+      "Columbia Heights, MN",
+      "Columbia Heights, Minn",
+      "Anoka County",
+      "Minneapolis"
+    ],
+    "smd_keywords": [
+      "1A06",
+      "Civic Plaza",
+      "Kenyon St",
+      "Kenyon Street"
+    ],
+    "block_sources": [
+      "Realtor.com",
+      "Zillow",
+      "Redfin",
+      "Trulia",
+      "Apartments.com",
+      "Homes.com",
+      "Rent.com",
+      "HotPads",
+      "Compass",
+      "Coldwell Banker",
+      "Wisevoter",
+      "Yahoo",
+      "MSN"
+    ],
+    "block_domains": [
+      "realtor.com",
+      "zillow.com",
+      "redfin.com",
+      "trulia.com",
+      "apartments.com",
+      "homes.com",
+      "rent.com",
+      "hotpads.com",
+      "compass.com",
+      "coldwellbanker.com",
+      "wisevoter.com",
+      "yahoo.com",
+      "msn.com"
+    ],
+    "exclude_title_patterns": [
+      "^\\d+[A-Za-z]? [^,]+(NW|NE|SW|SE)\\b.*Washington,? DC \\d{5}",
+      "^(District Links|Breakfast links|National links|Photo Friday)\\b",
+      "Junctions weekly word puzzle"
+    ],
+    "same_story_window_days": 3
   },
-
   "permits": {
     "max_items": 12,
     "max_age_days": 180,
-    "include_types": ["CONSTRUCTION"],
+    "include_types": [
+      "CONSTRUCTION"
+    ],
     "exclude_subtypes": []
   },
-
   "service_requests": {
     "window_days": 7,
     "top_types": 5,
