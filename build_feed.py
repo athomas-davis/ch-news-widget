@@ -85,6 +85,8 @@ def _fixture_for(url: str, params: dict | None, kind: str):
         name = "permits.json"
     elif url == PERMIT_SERVICE:
         name = "permit_service.json"
+    elif kind == "bytes":
+        name = "empty_feed.xml"
     else:
         raise RuntimeError(f"No fixture for {url}")
     path = FIXTURES / name
@@ -245,9 +247,66 @@ def contains_any(text: str, needles: list[str]) -> bool:
     return any(n.lower() in t for n in needles)
 
 
+# --- Story matching (collapses several outlets' coverage of the same event) ---------
+_STOP = set("""a an and or of in on at to for from by with as is are be was were has have had after before near over
+into amid about says said say new dc d c washington columbia heights neighborhood nw ne sw se local area residents
+what how why where when who this that these those its it s via more update updates week day today his her their
+they he she we you your our up out off still just street st avenue ave road rd place pl open opening opens
+reopen reopens metro station""".split())
+_SYN = {
+    "killed": "fatal", "kill": "fatal", "kills": "fatal", "deadly": "fatal", "fatally": "fatal", "dies": "fatal",
+    "died": "fatal", "dead": "fatal", "death": "fatal", "homicide": "fatal",
+    "shooting": "shoot", "shot": "shoot", "shootings": "shoot", "gunfire": "shoot",
+    "fire": "fire", "blaze": "fire", "crash": "crash", "collision": "crash",
+}
+
+
+def story_tokens(title: str) -> set[str]:
+    out = set()
+    for w in re.findall(r"[a-z0-9]+", title.lower()):
+        if w in _STOP:
+            continue
+        w = _SYN.get(w, w)
+        if len(w) > 5 and w.endswith("ing"):
+            w = w[:-3]
+        elif len(w) > 4 and w.endswith("ed"):
+            w = w[:-2]
+        elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        w = _SYN.get(w, w)
+        if w and w not in _STOP:
+            out.add(w)
+    return out
+
+
+def same_story(a: set[str], b: set[str]) -> bool:
+    shared = len(a & b)
+    return shared >= 2 and shared / max(1, min(len(a), len(b))) >= 0.5
+
+
+def _domain(url: str) -> str:
+    m = re.match(r"https?://([^/]+)", url or "")
+    return m.group(1).lower().removeprefix("www.") if m else ""
+
+
+def is_blocked(source: str, source_url: str, link: str, ncfg: dict) -> bool:
+    name = (source or "").strip().lower()
+    for b in ncfg.get("block_sources", []):
+        b = b.lower()
+        if name == b or name.startswith(b + " "):
+            return True
+    for d in ncfg.get("block_domains", []):
+        for u in (source_url, link):
+            dom = _domain(u)
+            if dom == d or dom.endswith("." + d):
+                return True
+    return False
+
+
 def build_news(cfg: dict) -> list[dict]:
     ncfg = cfg["news"]
     cutoff = NOW - timedelta(days=ncfg["max_age_days"])
+    title_skip = [re.compile(p, re.I) for p in ncfg.get("exclude_title_patterns", [])]
     feeds: list[dict] = []
     for q in ncfg["google_news_queries"]:
         url = ("https://news.google.com/rss/search?q="
@@ -268,13 +327,18 @@ def build_news(cfg: dict) -> list[dict]:
             link = e.get("link", "")
             if not title or not link:
                 continue
-            source = feed["name"]
+            source, source_url = feed["name"], ""
             if feed.get("google"):
                 src = e.get("source") or {}
                 source = src.get("title") or source
+                source_url = src.get("href", "")
                 suffix = f" - {source}"
                 if title.endswith(suffix):
                     title = title[: -len(suffix)]
+            if is_blocked(source, source_url, link, ncfg):
+                continue
+            if any(p.search(title) for p in title_skip):
+                continue
             body = " ".join([
                 title,
                 strip_html(e.get("summary", "")),
@@ -299,13 +363,32 @@ def build_news(cfg: dict) -> list[dict]:
                 "source": source,
                 "published": published.isoformat() if published else None,
                 "smd_match": contains_any(body, ncfg["smd_keywords"]),
+                "_tokens": story_tokens(title),
+                "_when": published or NOW,
             })
     if errors and not items:
         raise RuntimeError("; ".join(errors))
-    items.sort(key=lambda i: i["published"] or "", reverse=True)
     if errors:
         print("  news warnings:", "; ".join(errors), file=sys.stderr)
-    return items[: ncfg["max_items"]]
+
+    # Collapse repeat coverage: earliest report leads, the rest are listed as "also covered by".
+    window = timedelta(days=ncfg.get("same_story_window_days", 3))
+    stories: list[dict] = []
+    for it in sorted(items, key=lambda i: i["_when"]):
+        match = next((s for s in stories
+                      if abs(it["_when"] - s["_when"]) <= window and same_story(it["_tokens"], s["_tokens"])), None)
+        if match:
+            if it["source"] != match["source"] and it["source"] not in [x["source"] for x in match["also"]]:
+                match["also"].append({"source": it["source"], "url": it["url"]})
+            match["smd_match"] = match["smd_match"] or it["smd_match"]
+            match["_tokens"] |= it["_tokens"]
+        else:
+            stories.append({**it, "also": []})
+    stories.sort(key=lambda i: i["published"] or "", reverse=True)
+    for s_ in stories:
+        s_.pop("_tokens", None)
+        s_.pop("_when", None)
+    return stories[: ncfg["max_items"]]
 
 
 def permit_layers(years: list[int]) -> list[str]:
