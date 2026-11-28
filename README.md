@@ -1,0 +1,87 @@
+# Columbia Heights + SMD 1A06 News Widget
+
+A two-tab news widget for anthonythomasdavisanc.com:
+
+- **Columbia Heights**: recent neighborhood headlines from Google News, PoPville, Washington City Paper and ANC 1A.
+- **SMD 1A06**: news that mentions 1A06 landmarks, plus what's happening on the blocks from DC open data: 311 requests this week, major building permits (last 30 days) and new business licenses (last 60 days).
+
+## How it works
+
+```
+GitHub Actions (every 3 hours)
+  └─ build_feed.py ── RSS feeds + DC GIS ──► docs/news.json ──► GitHub Pages
+                                                                    │
+Squarespace Code Block (widget/squarespace-code-block.html) ◄──────┘ reads news.json
+```
+
+Visitors' browsers never contact the news sites or DC GIS directly. They load one small JSON file from GitHub Pages, so the browser's cross-site restrictions don't apply. If a source is down, the widget keeps showing that section's last good data and labels it as not refreshed.
+
+**SMD filtering:** the script pulls the official 1A06 boundary (DC GIS, *Single Member District – 2023*) and keeps only the 311 requests, permits and business licenses that fall inside it.
+
+---
+
+## Setup (about 15 minutes, one time)
+
+### 1. Create the GitHub repository
+1. Sign in at github.com and create a **public** repository named `ch-news-widget`. (On a free account, GitHub Pages requires a public repository.)
+2. Upload everything in this folder, including the hidden `.github` folder. If the web uploader skips `.github`, create the file `.github/workflows/build-feed.yml` by hand and paste in its contents.
+
+### 2. Turn on Pages and give the workflow permission to save
+1. Go to **Settings → Pages**. Under *Build and deployment → Source*, choose **GitHub Actions**.
+2. Go to **Settings → Actions → General → Workflow permissions** and choose **Read and write permissions**. Save.
+
+### 3. Run it the first time
+1. Open the **Actions** tab, select **Build Columbia Heights news feed**, then click **Run workflow**.
+2. When it finishes (about 1 minute), open `https://YOUR-USERNAME.github.io/ch-news-widget/news.json`. You should see the data.
+3. Read the log for the **Build news.json** step. Each section prints `ok` or `FAILED — reason`.
+
+After that it runs automatically every 3 hours. To refresh right away (for example, after a big announcement), click **Run workflow** again.
+
+### 4. Add the widget to Squarespace
+1. Open the page you want (the Newsroom is a natural home), then click **Edit → + Add Block → Code**.
+2. Paste in the entire contents of `widget/squarespace-code-block.html`.
+3. On the first `<div>`, replace `YOUR-GITHUB-USERNAME` in `data-feed="…"` with your GitHub username.
+4. Optional: set `--chnw-accent` to your site's accent color. The default is navy, `#1f3a5f`.
+5. Turn **Display Source** off and save. The widget uses your site's fonts automatically.
+
+You can place it on more than one page, but only one copy per page.
+
+---
+
+## Customizing (edit `config.json`; changes take effect on the next run)
+
+| Setting | What it does |
+|---|---|
+| `news.google_news_queries` | Google News searches. Add one, for example `"Columbia Heights" ANC`. |
+| `news.direct_feeds` | RSS feeds from specific outlets. Their items appear only if they mention a `must_mention` term. |
+| `news.exclude_if_mentions` | Filters out the other Columbia Heights (Minnesota). Add terms here if anything slips through. |
+| `news.smd_keywords` | Headlines that mention any of these get a **1A06** badge and also appear on the SMD tab. |
+| `permits.include_subtypes` | Which permit types count as "major". Minor electrical, plumbing and other postcard permits are left out. |
+| `service_requests.window_days` | The 311 window. The default is 7 days. |
+| `businesses.max_age_days` | How far back to look for new business licenses. |
+
+---
+
+## Default choices you may want to revisit
+
+- **No article text.** The widget shows only the headline, outlet and date, each linking to the original article.
+- **311 and business licenses are shown to the block** ("1300 block of Kenyon St NW"), not the exact address, so the widget doesn't point at a neighbor's house. Permits show the full address because they are posted publicly on site.
+- **No crime data** is included.
+- **Disclaimer.** The footer notes that headlines are gathered automatically and don't reflect your views or ANC 1A's.
+- **Your name is not a keyword.** Stories about you will show up in the Columbia Heights tab only if they also mention Columbia Heights. Add `"Thomas-Davis"` to `smd_keywords` if you want them flagged.
+
+---
+
+## Upkeep and troubleshooting
+
+- **Inactivity pause.** GitHub pauses scheduled workflows in public repositories after 60 days without activity. The workflow commits `news.json` whenever the data changes, which keeps the repository active. If it ever pauses, the Actions tab shows a banner with an **Enable** button.
+- **One section shows "couldn't refresh".** That source failed on the last run. Check the Actions log. The rest of the widget keeps updating.
+- **"Neighborhood news is unavailable".** The widget couldn't load `news.json`. Check the `data-feed` URL and confirm that Pages is enabled.
+- **Boundaries change** (2032 redistricting). In `build_feed.py`, update `SMD_LAYER` to the new boundary layer.
+- **Offline test:** run `python tests/make_fixtures.py && python build_feed.py --fixtures tests/fixtures --out /tmp/test.json`. This uses fake data only.
+
+### Data sources
+- 311: DC GIS `DCGIS_DATA/ServiceRequests/FeatureServer/13` (All Service Requests – Last 90 Days), from OUC
+- Building permits: `FEEDS/DCRA/FeatureServer/4` (Building Permits – Last 30 Days), from DOB
+- Business licenses: `FEEDS/DCRA/FeatureServer/13` (Basic Business License Points), from DLCP
+- SMD boundary: `DCGIS_DATA/Administrative_Other_Boundaries/MapServer/55` (Single Member District – 2023)

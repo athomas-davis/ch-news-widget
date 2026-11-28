@@ -1,0 +1,50 @@
+{
+  "smd_id": "1A06",
+  "neighborhood": "Columbia Heights",
+
+  "news": {
+    "max_items": 15,
+    "max_age_days": 30,
+    "google_news_queries": [
+      "\"Columbia Heights\" DC",
+      "\"Columbia Heights\" \"NW\" Washington"
+    ],
+    "direct_feeds": [
+      { "name": "PoPville", "url": "https://www.popville.com/feed/" },
+      { "name": "Washington City Paper", "url": "https://washingtoncitypaper.com/feed/" },
+      { "name": "ANC 1A", "url": "https://www.anc1a.org/feed", "skip_keyword_filter": true }
+    ],
+    "must_mention": ["Columbia Heights"],
+    "exclude_if_mentions": ["Minnesota", "Columbia Heights, MN", "Columbia Heights, Minn", "Anoka County", "Minneapolis"],
+    "smd_keywords": ["1A06", "Civic Plaza", "Kenyon St", "Kenyon Street"]
+  },
+
+  "permits": {
+    "max_items": 10,
+    "max_age_days": 30,
+    "include_subtypes": [
+      "NEW BUILDING",
+      "RAZE",
+      "DEMOLITION",
+      "ADDITION ALTERATION REPAIR",
+      "TENANT LAYOUT",
+      "EXCAVATION ONLY",
+      "FOUNDATION ONLY",
+      "SHEETING AND SHORING",
+      "SPECIAL BUILDING",
+      "CAPACITY PLACARD",
+      "SIGN"
+    ]
+  },
+
+  "service_requests": {
+    "window_days": 7,
+    "top_types": 5,
+    "recent_items": 8
+  },
+
+  "businesses": {
+    "max_items": 8,
+    "max_age_days": 60
+  }
+}

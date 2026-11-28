@@ -1,0 +1,222 @@
+<!--
+  Columbia Heights + SMD 1A06 news widget
+  Paste this whole block into a Squarespace Code Block (Edit page → + Add Block → Code).
+  Set "Display Source" OFF. Change FEED_URL below to your GitHub Pages address.
+-->
+<div class="chnw" id="chnw" data-feed="https://YOUR-GITHUB-USERNAME.github.io/ch-news-widget/news.json">
+  <div class="chnw-tabs" role="tablist" aria-label="Neighborhood news">
+    <button class="chnw-tab" role="tab" id="chnw-tab-ch" aria-controls="chnw-panel-ch" aria-selected="true">Columbia Heights</button>
+    <button class="chnw-tab" role="tab" id="chnw-tab-smd" aria-controls="chnw-panel-smd" aria-selected="false" tabindex="-1">SMD 1A06</button>
+  </div>
+  <div class="chnw-panel" role="tabpanel" id="chnw-panel-ch" aria-labelledby="chnw-tab-ch">
+    <p class="chnw-muted">Loading the latest…</p>
+  </div>
+  <div class="chnw-panel" role="tabpanel" id="chnw-panel-smd" aria-labelledby="chnw-tab-smd" hidden></div>
+  <div class="chnw-foot" id="chnw-foot"></div>
+</div>
+
+<style>
+  /* Everything is scoped under .chnw so it can't affect the rest of the site. */
+  .chnw {
+    --chnw-accent: #1f3a5f;        /* ← change to your site's accent color */
+    --chnw-accent-text: #ffffff;
+    --chnw-line: rgba(127,127,127,.28);
+    --chnw-soft: rgba(127,127,127,.08);
+    --chnw-warn: #b3261e;
+    font-family: inherit; color: inherit; line-height: 1.45;
+    max-width: 880px; margin: 0 auto;
+  }
+  .chnw *, .chnw *::before, .chnw *::after { box-sizing: border-box; }
+  .chnw-tabs { display: flex; gap: .25rem; border-bottom: 2px solid var(--chnw-accent); flex-wrap: wrap; }
+  .chnw-tab {
+    font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
+    background: transparent; color: inherit; border: 1px solid var(--chnw-line); border-bottom: none;
+    border-radius: 6px 6px 0 0; padding: .6rem 1rem; margin: 0;
+  }
+  .chnw-tab[aria-selected="true"] { background: var(--chnw-accent); color: var(--chnw-accent-text); border-color: var(--chnw-accent); }
+  .chnw-tab:focus-visible { outline: 3px solid var(--chnw-accent); outline-offset: 2px; }
+  .chnw-panel { padding: 1rem 0 .25rem; }
+  .chnw-list { list-style: none; margin: 0; padding: 0; }
+  .chnw-item { padding: .7rem 0; border-bottom: 1px solid var(--chnw-line); }
+  .chnw-item:last-child { border-bottom: none; }
+  .chnw-item a { color: inherit; text-decoration: none; font-weight: 600; }
+  .chnw-item a:hover, .chnw-item a:focus { text-decoration: underline; }
+  .chnw-meta { font-size: .82rem; opacity: .75; margin-top: .15rem; }
+  .chnw-desc { font-size: .9rem; margin-top: .2rem; }
+  .chnw-badge {
+    display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+    padding: .1rem .4rem; border-radius: 4px; background: var(--chnw-accent); color: var(--chnw-accent-text);
+    margin-right: .4rem; vertical-align: 2px;
+  }
+  .chnw-pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: .05rem .45rem; border-radius: 999px; border: 1px solid var(--chnw-line); }
+  .chnw-pill.open { border-color: var(--chnw-accent); }
+  .chnw-h { font-size: 1.05rem; font-weight: 700; margin: 1.25rem 0 .35rem; }
+  .chnw-h:first-child { margin-top: 0; }
+  .chnw-sub { font-size: .82rem; opacity: .75; margin: 0 0 .5rem; }
+  .chnw-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .6rem; margin: .4rem 0 .6rem; }
+  .chnw-stat { background: var(--chnw-soft); border-radius: 8px; padding: .7rem .8rem; }
+  .chnw-stat b { display: block; font-size: 1.6rem; line-height: 1.1; }
+  .chnw-stat span { font-size: .8rem; opacity: .8; }
+  .chnw-stat.warn b { color: var(--chnw-warn); }
+  .chnw-types { display: flex; flex-wrap: wrap; gap: .35rem; margin: .2rem 0 .4rem; padding: 0; list-style: none; }
+  .chnw-types li { font-size: .82rem; background: var(--chnw-soft); border-radius: 999px; padding: .15rem .6rem; }
+  .chnw-muted { opacity: .7; font-size: .9rem; }
+  .chnw-stale { font-size: .78rem; color: var(--chnw-warn); margin: 0 0 .4rem; }
+  .chnw-link { font-size: .85rem; font-weight: 600; color: inherit; }
+  .chnw-foot { border-top: 1px solid var(--chnw-line); margin-top: .75rem; padding-top: .6rem; font-size: .75rem; opacity: .7; }
+  .chnw-foot p { margin: .2rem 0; }
+  @media (max-width: 560px) {
+    .chnw-tab { flex: 1 1 auto; text-align: center; padding: .55rem .6rem; font-size: .88rem; }
+    .chnw-stat b { font-size: 1.3rem; }
+  }
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('chnw');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  var FEED_URL = root.getAttribute('data-feed');
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : '#'; }
+  function ago(iso) {
+    if (!iso) return '';
+    var d = new Date(iso), s = (Date.now() - d.getTime()) / 1000;
+    if (isNaN(s)) return '';
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' hr ago';
+    if (s < 86400 * 7) { var n = Math.round(s / 86400); return n + (n === 1 ? ' day ago' : ' days ago'); }
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+  }
+  function stale(data, key) {
+    var st = (data.status || {})[key];
+    return st && st.ok === false
+      ? '<p class="chnw-stale">This section couldn’t refresh; showing the last available update' +
+        (st.stale_since ? ' (' + esc(ago(st.stale_since)) + ')' : '') + '.</p>'
+      : '';
+  }
+  function newsItem(n, showBadge) {
+    return '<li class="chnw-item">' +
+      (showBadge && n.smd_match ? '<span class="chnw-badge">1A06</span>' : '') +
+      '<a href="' + esc(safeUrl(n.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(n.title) + '</a>' +
+      '<div class="chnw-meta">' + esc(n.source) + (n.published ? ' · ' + esc(ago(n.published)) : '') + '</div></li>';
+  }
+
+  // ---------- renderers ----------
+  function renderCH(data) {
+    var news = data.news || [];
+    var html = stale(data, 'news');
+    html += news.length
+      ? '<ul class="chnw-list">' + news.map(function (n) { return newsItem(n, true); }).join('') + '</ul>'
+      : '<p class="chnw-muted">No new Columbia Heights stories in the last month.</p>';
+    return html;
+  }
+
+  function renderSMD(data) {
+    var smd = esc(data.smd_id || '1A06');
+    var html = '';
+
+    var smdNews = (data.news || []).filter(function (n) { return n.smd_match; });
+    if (smdNews.length) {
+      html += '<h3 class="chnw-h">In the news</h3><ul class="chnw-list">' +
+        smdNews.map(function (n) { return newsItem(n, false); }).join('') + '</ul>';
+    }
+
+    var sr = data.service_requests;
+    html += '<h3 class="chnw-h">311 requests this week</h3>';
+    html += stale(data, 'service_requests');
+    if (sr) {
+      html += '<div class="chnw-stats">' +
+        '<div class="chnw-stat"><b>' + esc(sr.total) + '</b><span>new requests (' + esc(sr.window_days) + ' days)</span></div>' +
+        '<div class="chnw-stat"><b>' + esc(sr.open) + '</b><span>still open</span></div>' +
+        '<div class="chnw-stat' + (sr.overdue ? ' warn' : '') + '"><b>' + esc(sr.overdue) + '</b><span>past due date</span></div>' +
+        '</div>';
+      if ((sr.top_types || []).length) {
+        html += '<ul class="chnw-types">' + sr.top_types.map(function (t) {
+          return '<li>' + esc(t.type) + ' · ' + esc(t.count) + '</li>';
+        }).join('') + '</ul>';
+      }
+      if ((sr.recent || []).length) {
+        html += '<ul class="chnw-list">' + sr.recent.map(function (r) {
+          return '<li class="chnw-item"><span class="chnw-pill ' + (r.status === 'Open' ? 'open' : '') + '">' + esc(r.status) + '</span> ' +
+            '<strong>' + esc(r.type) + '</strong><div class="chnw-meta">' + esc(r.location) +
+            (r.date ? ' · ' + esc(ago(r.date)) : '') + '</div></li>';
+        }).join('') + '</ul>';
+      }
+      html += '<p><a class="chnw-link" href="https://311.dc.gov" target="_blank" rel="noopener noreferrer">Report an issue to 311 →</a></p>';
+    } else {
+      html += '<p class="chnw-muted">311 data is temporarily unavailable.</p>';
+    }
+
+    var permits = data.permits || [];
+    html += '<h3 class="chnw-h">Building permits</h3><p class="chnw-sub">New construction, demolition, major renovation and commercial fit-outs issued in the last 30 days.</p>';
+    html += stale(data, 'permits');
+    html += permits.length
+      ? '<ul class="chnw-list">' + permits.map(function (p) {
+          return '<li class="chnw-item"><strong>' + esc(p.address) + '</strong>' +
+            '<div class="chnw-meta">' + esc(p.kind) + (p.issued ? ' · issued ' + esc(ago(p.issued)) : '') + '</div>' +
+            (p.description ? '<div class="chnw-desc">' + esc(p.description) + '</div>' : '') + '</li>';
+        }).join('') + '</ul>'
+      : '<p class="chnw-muted">No major permits issued in SMD ' + smd + ' in the last 30 days.</p>';
+
+    var biz = data.businesses || [];
+    html += '<h3 class="chnw-h">New business licenses</h3><p class="chnw-sub">First-time licenses issued in the last 60 days.</p>';
+    html += stale(data, 'businesses');
+    html += biz.length
+      ? '<ul class="chnw-list">' + biz.map(function (b) {
+          return '<li class="chnw-item"><strong>' + esc(b.name) + '</strong>' +
+            '<div class="chnw-meta">' + esc((b.activities || []).join(', ')) +
+            (b.location ? ' · ' + esc(b.location) : '') + (b.issued ? ' · ' + esc(ago(b.issued)) : '') + '</div></li>';
+        }).join('') + '</ul>'
+      : '<p class="chnw-muted">No new business licenses in SMD ' + smd + ' in the last 60 days.</p>';
+
+    return html;
+  }
+
+  function renderFoot(data) {
+    return '<p>Updated ' + esc(ago(data.generated_at)) + '. Headlines are gathered automatically from outside publications ' +
+      'and do not reflect the views of Commissioner Thomas-Davis or ANC 1A.</p>' +
+      '<p>Sources: Google News, PoPville, Washington City Paper, ANC 1A; DC Open Data (311 / OUC, building permits / DOB, ' +
+      'business licenses / DLCP). 311 and business locations are shown to the block.</p>';
+  }
+
+  // ---------- tabs ----------
+  var tabs = root.querySelectorAll('.chnw-tab');
+  function select(i) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        select(n); tabs[n].focus(); e.preventDefault();
+      }
+    });
+  });
+
+  // ---------- load ----------
+  fetch(FEED_URL, { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      document.getElementById('chnw-panel-ch').innerHTML = renderCH(data);
+      document.getElementById('chnw-panel-smd').innerHTML = renderSMD(data);
+      document.getElementById('chnw-foot').innerHTML = renderFoot(data);
+    })
+    .catch(function () {
+      document.getElementById('chnw-panel-ch').innerHTML =
+        '<p class="chnw-muted">Neighborhood news is unavailable right now. Please check back soon.</p>';
+    });
+})();
+</script>
