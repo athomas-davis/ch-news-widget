@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T15:38:32.776458+00:00",
+  "generated_at": "2026-11-28T23:44:02.124994+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -35,14 +35,6 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQekFuSm1qdnBuZ2NRRV9pWnJVNEZYcHhnVnA3VHVxZ2ZGWldmdDlwTGVHaFFnbFpNWS1xYUM1dkF6LU9KV2tBM2JvUG9lcjQxeXUxNGZudFI5VXpLSnZudVJaaHZDSUtkOVJtZVBiLW1HZGJaXzhhM09MVmYza3UwRm94X055cmRkWktTamMyaw?oc=5",
       "source": "Eater DC",
       "published": "2026-11-24T18:29:27+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "D.C., Md. and Va. announce federal Opportunity Zone census tracts",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbHZlcXNYOUl4dmFnaFRhTDEzaWlDTjhlQ1hLbG1jVXZUTG8zbTFBTkExUzV1QWd1WGFIUGJud0lGd1VkdjlHclB4NHNFOERvNkp3Z3BTeV9LWTFSWm1QcllFNi16NWVFOXpjc3NublpXMjFkdjdWVldXNVNfd2xueGhhVEJyRzFqQ25YNmhyZXVNTFc1UFZqb0NWaEluTHY3dFRBWlpOSQ?oc=5",
-      "source": "The Business Journals",
-      "published": "2026-11-23T22:37:00+00:00",
       "smd_match": false,
       "also": []
     },
@@ -138,12 +130,20 @@
       "published": "2026-11-19T08:00:00+00:00",
       "smd_match": false,
       "also": []
+    },
+    {
+      "title": "What's being done about the shootouts in DC's LeDroit Park neighborhood?",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONER3YnBEU0ZRMnFFTHU4a09YUkx3OEpRQ3VwYVItemdnM2sxNlhPOW50M2xqd0dSR1VTNlRkRm1xNTdvOTJQUVg1UUN0OHpSeHpsQTNXNkh5YVAwRjhPZkJKRXBEVS1KUFVqcFVuZ0lyZGhCWVJfTzFPTEEyR1hKc3dva0VRVW5JWEdUcGlMdlAxMkJkLVlFQ1Y0QnhjN3B6SVdEaTRVNERuNTc3b0JMcWFyYWdRVUVxZGF5eElmd3NMUnYwWHAwdXIzZ1VoWjRUaTdxbnlzeGVQMHBCRGlB?oc=5",
+      "source": "WUSA9",
+      "published": "2026-11-18T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 15,
-    "open": 4,
+    "total": 17,
+    "open": 7,
     "overdue": 0,
     "top_types": [
       {
@@ -152,11 +152,11 @@
       },
       {
         "type": "Bulk Collection",
-        "count": 3
+        "count": 4
       },
       {
         "type": "Dc Health Rodent & Vector Control",
-        "count": 2
+        "count": 3
       },
       {
         "type": "Graffiti Removal",
@@ -168,6 +168,24 @@
       }
     ],
     "recent": [
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-11-28T20:25:24+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Bulk Collection",
+        "location": "1200 block of Lamont Street NW",
+        "date": "2026-11-28T18:13:06+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Bulk Collection",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-11-28T17:59:25+00:00",
+        "status": "Open"
+      },
       {
         "type": "Bulk Collection",
         "location": "1200 block of Kenyon Street NW",
@@ -196,24 +214,6 @@
         "type": "Parking Enforcement",
         "location": "3200 block of 13th Street NW",
         "date": "2026-11-25T12:54:42+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-11-25T12:46:24+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Dead Animal Collection",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-11-24T21:48:57+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Sanitation Enforcement",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-11-24T21:46:57+00:00",
         "status": "Closed"
       }
     ]
