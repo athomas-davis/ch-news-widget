@@ -1,0 +1,58 @@
+name: Build Columbia Heights news feed
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours, at :17 past
+  workflow_dispatch:          # "Run workflow" button for manual refreshes
+
+permissions:
+  contents: write   # commit the latest news.json (keeps a last-good copy + history)
+  pages: write      # publish to GitHub Pages
+  id-token: write
+
+concurrency:
+  group: build-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build news.json
+        run: python build_feed.py
+
+      - name: Commit if the content changed
+        run: |
+          git config user.name  "news-feed-bot"
+          git config user.email "news-feed-bot@users.noreply.github.com"
+          # Ignore the timestamp so we only commit real changes.
+          if git show HEAD:docs/news.json >/tmp/prev.json 2>/dev/null && \
+             diff -q <(jq 'del(.generated_at)' /tmp/prev.json) <(jq 'del(.generated_at)' docs/news.json) >/dev/null; then
+            echo "No content changes."
+          else
+            git add docs/news.json
+            git commit -m "Update news feed $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
