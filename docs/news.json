@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T04:21:49.408862+00:00",
+  "generated_at": "2026-11-28T04:58:06.290076+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -11,9 +11,6 @@
     },
     "permits": {
       "ok": true
-    },
-    "businesses": {
-      "ok": true
     }
   },
   "news": [
@@ -22,105 +19,125 @@
       "url": "https://www.popville.com/2026/11/great-new-mural-valeria-carboni-mood-dc-columbia-heights/",
       "source": "PoPville",
       "published": "2026-11-25T18:15:47+00:00",
-      "smd_match": false
-    },
-    {
-      "title": "1235 W St NW Unit B, Washington, DC 20009",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYndIMVoyWFRweGxseFhKLUlGRllQTEluZjRBaXJMdTFiN1VEOU9HQ2R4ZEJ6YVdMTHZ6a21HU05ZMHFpU0dpZ1NjU1AzQkZLOFRNeFFZLU9QSUNsbF9SODUydlV4MTNDX0d2aDdlZzJUM0JTdi1zYlY3dE15WENZcGg0WDMyMERXS3NIZklqdkJaS2ZvUjFN?oc=5",
-      "source": "Realtor.com",
-      "published": "2026-11-25T17:23:46+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": []
     },
     {
       "title": "The Best Dog-Friendly Patios in D.C.",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9aaFBiV0RucFFOaEJYYzZoZURyVlBlYXpSYU1jRXVONnNNZG5nelFBYTB2eGpyQVVRNXhpUmpjaVdXdXJqMnQ2R2pfRHhZMnhLYTZnWGpnS0RLTjZZUmpGN2lOVFBsTGExQWFZTVk5VTM?oc=5",
       "source": "Eater DC",
       "published": "2026-11-24T22:41:58+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": []
     },
     {
-      "title": "Police investigate deadly overnight shooting near Columbia Heights Metro",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPWmpRV252a0Rqa2pKN2tsVE93MHBYbEZqOUdpM25TT0l5bFZNbl9zMW9ZdFhHeVVyY2Rod3dTZnRId2lnSzZINUUwSEh4ODBjT3AyS3BFZUV4X0l4V0c3QWtHTkRxOWk5OHNxTFBPY2tIRmRfTmpNSkpMMURmNmFZNXlvTDBvYmg2U0VOODRPY3M0VExrTG1sUHAwSVVqVHNrZ1JMNmNwWmhzZlFTYVduMWJOemtpWTB2c3NMSld2ZUFMTGJFQ1pWV0M3R2Eyai1sdUg5a0VwUU1LYXZpOGZhdFQ0YUY5dw?oc=5",
-      "source": "WUSA9",
-      "published": "2026-11-22T23:47:00+00:00",
-      "smd_match": false
+      "title": "Shaw’s Dragon-Slayer Sandwich Stand Burns Out — And More D.C. Closures",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQekFuSm1qdnBuZ2NRRV9pWnJVNEZYcHhnVnA3VHVxZ2ZGWldmdDlwTGVHaFFnbFpNWS1xYUM1dkF6LU9KV2tBM2JvUG9lcjQxeXUxNGZudFI5VXpLSnZudVJaaHZDSUtkOVJtZVBiLW1HZGJaXzhhM09MVmYza3UwRm94X055cmRkWktTamMyaw?oc=5",
+      "source": "Eater DC",
+      "published": "2026-11-24T18:29:27+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "D.C., Md. and Va. announce federal Opportunity Zone census tracts",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbHZlcXNYOUl4dmFnaFRhTDEzaWlDTjhlQ1hLbG1jVXZUTG8zbTFBTkExUzV1QWd1WGFIUGJud0lGd1VkdjlHclB4NHNFOERvNkp3Z3BTeV9LWTFSWm1QcllFNi16NWVFOXpjc3NublpXMjFkdjdWVldXNVNfd2xueGhhVEJyRzFqQ25YNmhyZXVNTFc1UFZqb0NWaEluTHY3dFRBWlpOSQ?oc=5",
+      "source": "The Business Journals",
+      "published": "2026-11-23T22:37:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "“Lots happening at Tequila y Mezcal” – Christmas Food Market and The Burger Shop",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJbGdUMDROWGFhbUFqeDlNeTNXdXMzd3RuSlBVS0VYWDF4dmNtUi1nY3JUQXlFSjBOSi1KUVVGVXhyZC04QTBQN2NWQ2JqM2RPTFFpT2xiSEMxMU5LaTdfYUpaMTduUnY0QmcyTWVncHMyY3M?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-23T16:15:03+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "D.C. Police Launch E-Vehicle Safety Initiative Amid Student Concerns",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUW9xT0phbGVDTzRXN0drdVowT0hvN0ZkSVdJTmpXQ1MzbTE1SjJDSVF3TzN5N3BFUGVZakFwdUpaMHRwMlloZm45Z3h5RTV0ZURES2IwbDFMTFhGaWUyLWpNaFpkb05BOFdfZk9QOHpPVkJJZ01iX0NpajhqMGlmX3Rvb1h4UERvODcwRGhweVBQaU9TUmRMMm5rZUFWb2p5MEtTNm5RS0Zndw?oc=5",
+      "source": "Howard University News Service",
+      "published": "2026-11-23T06:55:35+00:00",
+      "smd_match": false,
+      "also": []
     },
     {
       "title": "Man killed in Columbia Heights shooting",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRV94SWhXTENoNHlZM194SGJpUTFFb3pmNFNRTU9JZzVzN3ExT1pvNTk4M1dVbzB6OHlxMkhPbGFoa2hfUTdsWm9wUWNCdU1UUWxnUTlONndicElUY0VzX2lLejh5NDgwX1NabjhMSzNvVHE2dWNHaEJzZzlSaDhSTURmM1lVYW8wTklwZjM4R18zcDRtVHlJMXNjal_SAaIBQVVfeXFMT0ZFS2lvYXhDYk1PNGlKVFNOcXpLWk5NYWhRM2xHd0kzSUlnZ1IzSEJqT0pnSmhCbFFNNGZiSzdmLWh6NVoxLWFkcXdnd1l6MDJvd0JhSXBVbXQteExvRlByTHdEQ3JqaVZsY0ttb2cxZjE4X0dDMWdpS09tVHZ2WGdtak1nUzN4ZGVZOGFpV1JxMjR2ZDNoX3JiM3lmY2cyTy13?oc=5",
       "source": "DC News Now",
       "published": "2026-11-22T17:39:15+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": [
+        {
+          "source": "WUSA9",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPWmpRV252a0Rqa2pKN2tsVE93MHBYbEZqOUdpM25TT0l5bFZNbl9zMW9ZdFhHeVVyY2Rod3dTZnRId2lnSzZINUUwSEh4ODBjT3AyS3BFZUV4X0l4V0c3QWtHTkRxOWk5OHNxTFBPY2tIRmRfTmpNSkpMMURmNmFZNXlvTDBvYmg2U0VOODRPY3M0VExrTG1sUHAwSVVqVHNrZ1JMNmNwWmhzZlFTYVduMWJOemtpWTB2c3NMSld2ZUFMTGJFQ1pWV0M3R2Eyai1sdUg5a0VwUU1LYXZpOGZhdFQ0YUY5dw?oc=5"
+        }
+      ]
     },
     {
       "title": "Repairs made to 12-inch water main break that affected 150 homes in Columbia Heights",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWmtpNVBKS1Y5V3ZzTkNvYjZsLWtfOWxiSDd4YXVybzc2ZXE2VWZVQy1EZ0ZtdU1mMGFDTjh1MWkzNG1FZm5KVjVZUzE5ZXNVSndfM2pTanJVYUd6c01BdXpfSl9NSFZ6ODFka0U4d0xYVVVQWURkVDVRQ3VhUVVBaHVMSXBYWUZNWVhaTEVxZC0?oc=5",
       "source": "WJLA",
       "published": "2026-11-22T15:14:10+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": []
     },
     {
-      "title": "DC Water Repairs Mains, Columbia Heights Outage",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcTlXRTRaN3paT0pIanlFYUJmLVNTSmhQTnNwTmVWT2xLcXZ0VGxOOU12MXN2UkxtQ3Y2MkQzeUliVnM2U1ZsQlRxMDBjZHhSczhGLWYydUFTT2R2TVhkc3VwaWgyRXpILXA1NGZYa3V1M25xa1NicVppakVqTnVhQUQ5alBRQklxbWpPa2ttR2VueHo3R0pZcWxDUEpmbkllV1pv?oc=5",
-      "source": "Wisevoter",
-      "published": "2026-11-22T14:29:41+00:00",
-      "smd_match": false
-    },
-    {
-      "title": "Water restored in Columbia Heights after water main repairs",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNlk5VnZ1TFVBcW5ReVpzaXFCYjlaeTg4TTVUZVVQclhwY1hMVGVlMDZWZmxWR0xhMnYxbVF1MHhRZEFmVmRvYkpyeS1vVEMyS0IwaHFTUlg5Qi15elotLUxpUy1GaEJrYmk3emdjVTN2RlpPWGM1aVY1UkxadDB1bnpFYm93M0JlYnMzYw?oc=5",
-      "source": "Yahoo",
-      "published": "2026-11-22T13:50:39+00:00",
-      "smd_match": false
-    },
-    {
-      "title": "4100 Cathedral Ave NW Unit 717, Washington, DC 20016",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTklldDVteDMwdWh2ZG5ERWZYVk5ublFVaHdQRmtHemNCRnJVcFZldWRILWlJazZobDh1RHV1RU1FeUtzUzFURGVtTGltLUFPU1JMTUlPMkQwZk9lSGM2aGExcE5BMHZzYms0OEFZemU1TGYtVjhHMDU0OVlSM1A4SFVpRVZtdTUzMExJdFJHaWYtTWUtWm5WVHd4NXZJelU?oc=5",
-      "source": "Realtor.com",
-      "published": "2026-11-21T17:03:05+00:00",
-      "smd_match": false
+      "title": "Smoke reported at construction site outside Metro Center prompts DC Fire response",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZHJfT2RmRGxOX0xIYS1hTXYyeVhKQzMzTTJubXFGR2otWUFlZ2VCRU9xbTR0RU5mTjJPbzBfTjRUZVRiQi1ycE10X2Fyb0tlLWk2bHZJMldyakNIdXh0MHZOU1NzYlpCMzRqclY0elp6eFNZODJjSmhSbnN5MTJSNkFuak00TmxPT1pZczg2a2JOSVVtM0Y5SWdUaW5QaURmUWRLQWwzbUxWT3lQdW9GSnotV3I5Uk1NeFh2WWVZaDZ4bU5kZkRrWGt6aHVDNEpqSVZNetIB2gFBVV95cUxPbnQ2cGV1R1Nhb2QwQkpKS01Zam9HSEpXeDBNOWpWbzU1elhwVHRwUHdwR0hUS0tzYWVpUl9jb0Q2b3J2UjMtekc4eHc4bWlQR3NDYi1IdnRpUkZZZG8zcW1ENzNBdmFoNnhHd1gtTlBhRnZzSVV5MWpycXFyLTBhdWU2TVp6T2F1RmVJSVVXdG16NFZpOGRIbldwTlktOHh4a015VXRPXzhLRnhrYjhyaTRyUUNFOUFXZllSRVBIaGJMTUdJdml2cGx0MUtVNHNhOTRFbHZTaDhjdw?oc=5",
+      "source": "DC News Now",
+      "published": "2026-11-22T14:10:09+00:00",
+      "smd_match": false,
+      "also": []
     },
     {
       "title": "Save The Music brings DJing and production training to Columbia Heights students",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT1RXMzVhWUtDcmEwOWJ1R0FvcE5HX0pCVVo5NW1vSndhUGtqZlF0Z1BNZG1HaTVIdks0ZnFxbnBsUE9TY3AzcklyS1lPbGp1OFVpdXpUd2plVnNsMFU1SFZYWFlQM0ZsUDlYWElrX2ZXZWJUU1ZxUTAxSTlBUnN3SjhRU00tSXpHWlFjaUI5anRUUkRGNjNsNHJrNURBNlFBM0d3QzFTYUtZOVN4Z0NqcGt2WVJ6TUJ3SWxrUkF3?oc=5",
       "source": "WJLA",
       "published": "2026-11-20T18:38:30+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "DC Open House List for This Weekend: November 20, 2026",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaVFJWW9XVGg5UXNoSFpCRjU4MUEycFEtR0ZrVTNLRUNQcmdBZUtjYzk1TXN2MEU2bHNqanBIOUQteDlGSDFvVC1hdTFLUmEyUGxqV1B2a01RT0hsbDN4eTdIb0Y2MEhpQ2lfWDgzZXN0aTVfeUNtSUkyUzdwbTVsWEk0ZVB1ZWxrVTZFdlFtT2FFUWE4b2c?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-20T15:45:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "The Bodega at 13th and Park is Coming Back!",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRHgxZFltRmJCWEhwSElLUFBVTnBRYXRrZFlZd05HNHM3Y09kY010Mzg1TG1idXFpQ2RMZi1fWkt6UU1tSHJENjJzOGR2Z3BJaVl0WWZrNmk2OGQyUmJoN0Utb056YWF5aHVZOUtkRkt6Tlc2SjA3dnJVM3MwM21PSTNBNXNYaExQaHk0a0VBV1Fnc3pDcm1Z?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-20T14:25:48+00:00",
+      "smd_match": false,
+      "also": []
     },
     {
       "title": "11 Perfect Spots to Watch the Washington Spirit Final",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQa3AtLUswNjZhdHVPVkVKTzBpdm40VXJNa013VG5iQ3RxejNRUGFhN3lmbWtzcTRHVTRlMVZteWZXQ3VsckpJcGc4Z1lKaWRJLVAxY3NxLUN5VEF4VExHUDlrNl9tTGg4NFQ0a0c3Y2cybXJQOXhiMW9uVFdkcVJzY3NVd3dZdw?oc=5",
       "source": "City Cast DC",
       "published": "2026-11-19T20:13:05+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": []
     },
     {
       "title": "Where To Eat When You’re Visiting DC",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPaFRyMzVjM3ZScUxOeWZhVUJ0ZU02X3lSMmh4cFlycVNESDEwcUFNM1dzckwyUU9TLUVlMnRTSlcxR1BodWdoM1NvTkRUSzFwMllqMllEM2lNNzNQRE9SdEhwaUswOVdTNTMxSTRiV2RqcHpmWS1xWGtXS25jaVJZeHdYVzk?oc=5",
       "source": "The Infatuation",
       "published": "2026-11-19T08:00:00+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": []
     },
     {
       "title": "The Hit List: New DC Restaurants To Try Right Now",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTVZaWmR6eGota3g4RXZrbExoc3U2WjVCMjBub3RNVVRlazRwbHBndnJiLXVMOVVGZkVqVEs4TEpwZTBJZXJuamlKTmxWRGFMLWRsdHpfMWFmWk5Zay1SSWtzV0JCdFhLaDBBc0tMVm1rR2hpa1c2UU5iVXF3QUlUbUZmYW95ZWVXbVlfbDNNOXkxTmIzLWpraTBITQ?oc=5",
       "source": "The Infatuation",
       "published": "2026-11-19T08:00:00+00:00",
-      "smd_match": false
-    },
-    {
-      "title": "What's being done about the shootouts in DC's LeDroit Park neighborhood?",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONER3YnBEU0ZRMnFFTHU4a09YUkx3OEpRQ3VwYVItemdnM2sxNlhPOW50M2xqd0dSR1VTNlRkRm1xNTdvOTJQUVg1UUN0OHpSeHpsQTNXNkh5YVAwRjhPZkJKRXBEVS1KUFVqcFVuZ0lyZGhCWVJfTzFPTEEyR1hKc3dva0VRVW5JWEdUcGlMdlAxMkJkLVlFQ1Y0QnhjN3B6SVdEaTRVNERuNTc3b0JMcWFyYWdRVUVxZGF5eElmd3NMUnYwWHAwdXIzZ1VoWjRUaTdxbnlzeGVQMHBCRGlB?oc=5",
-      "source": "WUSA9",
-      "published": "2026-11-18T08:00:00+00:00",
-      "smd_match": false
-    },
-    {
-      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-17T08:00:00+00:00",
-      "smd_match": false
+      "smd_match": false,
+      "also": []
     }
   ],
   "service_requests": {
@@ -201,32 +218,48 @@
       }
     ]
   },
-  "permits": [],
-  "businesses": [
+  "permits": [
     {
-      "name": "EL Rinconcito",
-      "activities": [
-        "Restaurant"
-      ],
-      "location": "1300 block of Park Rd Nw, Washington, Dc, 20010, Usa",
-      "issued": "2026-11-06T05:00:00+00:00"
+      "permit_id": "SG2600293",
+      "kind": "Sign",
+      "address": "1338 Park Rd NW",
+      "description": "1 New building mounted sign 1 new ground mounted sign DC Stabilization Center",
+      "issued": "2026-10-06T04:00:00+00:00"
     },
     {
-      "name": "N/A",
-      "activities": [
-        "Food Products",
-        "Restaurant"
-      ],
-      "location": "1300 block of Park Rd Nw, Washington, Dc, 20010, Usa",
-      "issued": "2026-11-04T05:00:00+00:00"
+      "permit_id": "B2604526",
+      "kind": "Alteration and Repair",
+      "address": "1315 Irving St NW",
+      "description": "Installation of new handrail to exterior steps to address inspection comments for change of ownership application (CO2501891)",
+      "issued": "2026-09-29T04:00:00+00:00"
     },
     {
-      "name": "Flemming Living Trust",
-      "activities": [
-        "One Family Rental"
-      ],
-      "location": "1100 block of Park Road Nw, Washington, Dc, 20010, Usa",
-      "issued": "2026-10-09T04:00:00+00:00"
+      "permit_id": "B2603125",
+      "kind": "Addition Alteration Repair",
+      "address": "1212 Park Rd NW",
+      "description": "The interior of the rowhouse is being demolished and gutted. Front Porch, Front Steps, Front Wall, and Party Walls are repaired. Rear Wall and existing…",
+      "issued": "2026-07-17T04:00:00+00:00"
+    },
+    {
+      "permit_id": "B2607053",
+      "kind": "Alteration and Repair",
+      "address": "1103 Kenyon St NW",
+      "description": "REMOVE AND REPLACE 5 WINDOWS and 1 DOOR, RENEWAL by ANDERSEN, NO STRUCTURAL CHANGES, NO WIDENING OF EXISTING OPENINGS",
+      "issued": "2026-07-02T04:00:00+00:00"
+    },
+    {
+      "permit_id": "B2601914",
+      "kind": "Alteration and Repair",
+      "address": "3234 11th St NW",
+      "description": "Occupancy load increase to 52 persons. install new shutter exhaust ventilation fan air lift t12 in wall above door in kitchen. no new construction all…",
+      "issued": "2026-06-23T04:00:00+00:00"
+    },
+    {
+      "permit_id": "B2604647",
+      "kind": "Alteration and Repair",
+      "address": "1375 Kenyon St NW",
+      "description": "Existing restaurant alteration and repair Kitchen: Demo Existing Type 2 Hood Near Back Wall and Replace with Type 1 with Ansul Fire Suppression System.…",
+      "issued": "2026-06-11T04:00:00+00:00"
     }
   ]
 }
