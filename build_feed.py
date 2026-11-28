@@ -97,18 +97,19 @@ def _fixture_for(url: str, params: dict | None, kind: str):
 def arcgis_query(layer: str, params: dict, page_size: int = 1000) -> list[dict]:
     """Query an ArcGIS layer with paging. Returns a list of features."""
     out: list[dict] = []
-    offset = 0
     base = {"f": "json", "outSR": 4326}
-    while True:
-        p = {**base, **params, "resultOffset": offset, "resultRecordCount": page_size}
-        data = http_get(f"{layer}/query", p)
+    # First request has no paging parameters (some DC GIS layers reject them);
+    # only page if the server says there is more.
+    data = http_get(f"{layer}/query", {**base, **params})
+    feats = data.get("features", [])
+    out.extend(feats)
+    offset = len(feats)
+    while data.get("exceededTransferLimit") and feats and FIXTURES is None and offset <= 20000:
+        data = http_get(f"{layer}/query", {**base, **params,
+                                           "resultOffset": offset, "resultRecordCount": page_size})
         feats = data.get("features", [])
         out.extend(feats)
-        if not data.get("exceededTransferLimit") or not feats or FIXTURES is not None:
-            break
         offset += len(feats)
-        if offset > 20000:  # safety valve
-            break
     return out
 
 
@@ -419,7 +420,14 @@ def main() -> int:
     if args.fixtures:
         FIXTURES = Path(args.fixtures).resolve()
 
-    cfg = json.loads(CONFIG_PATH.read_text())
+    try:
+        cfg = json.loads(CONFIG_PATH.read_text())
+    except FileNotFoundError:
+        print("::error title=config.json missing::Upload config.json to the top level of the repository.")
+        return 1
+    except json.JSONDecodeError as e:
+        print(f"::error title=config.json has a typo::{e}. Check commas and quotation marks near that line.")
+        return 1
     out_path = Path(args.out)
     previous = {}
     if out_path.exists():
@@ -443,6 +451,7 @@ def main() -> int:
             print(f"  {section}: ok")
         except Exception as e:  # noqa: BLE001
             print(f"  {section}: FAILED — {e}", file=sys.stderr)
+            print(f"::warning title={section} did not refresh::{str(e)[:500]}")
             fallback = previous.get(section)
             result[section] = fallback if fallback is not None else ([] if section != "service_requests" else None)
             result["status"][section] = {
@@ -457,6 +466,7 @@ def main() -> int:
         rings = get_smd_rings(cfg["smd_id"])
     except Exception as e:  # noqa: BLE001
         print(f"  SMD boundary: FAILED — {e}", file=sys.stderr)
+        print(f"::warning title=SMD boundary lookup failed::{str(e)[:500]}")
         rings = None
     for section, fn in (("service_requests", build_service_requests),
                         ("permits", build_permits),
@@ -470,8 +480,12 @@ def main() -> int:
     out_path.write_text(json.dumps(result, indent=2, ensure_ascii=False))
     print(f"Wrote {out_path}")
     # Fail the CI run only if *everything* failed, so one flaky source doesn't block updates.
-    return 0 if any(s["ok"] for s in result["status"].values()) else 1
+    if not any(s["ok"] for s in result["status"].values()):
+        print("::error title=Every source failed::See the warnings above for each source's reason.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+    
