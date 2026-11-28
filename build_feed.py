@@ -34,8 +34,7 @@ OUTPUT_PATH = ROOT / "docs" / "news.json"
 GIS = "https://maps2.dcgis.dc.gov/dcgis/rest/services"
 SMD_LAYER = f"{GIS}/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/55"   # Single Member District - 2023
 SR_LAYER = f"{GIS}/DCGIS_DATA/ServiceRequests/FeatureServer/13"                 # 311: All Service Requests - Last 90 Days
-PERMIT_LAYER = f"{GIS}/FEEDS/DCRA/FeatureServer/4"                              # Building Permits - Last 30 Days
-BUSINESS_LAYER = f"{GIS}/FEEDS/DCRA/FeatureServer/13"                           # Basic Business License Points
+PERMIT_SERVICE = f"{GIS}/FEEDS/DCRA/FeatureServer"                              # one "Building Permits - YYYY" layer per year
 
 USER_AGENT = "ColumbiaHeightsNewsWidget/1.0 (+https://www.anthonythomasdavisanc.com)"
 NOW = datetime.now(timezone.utc)
@@ -82,10 +81,10 @@ def _fixture_for(url: str, params: dict | None, kind: str):
         name = "smd.json"
     elif url.startswith(SR_LAYER):
         name = "sr.json"
-    elif url.startswith(PERMIT_LAYER):
+    elif url.startswith(PERMIT_SERVICE + "/"):
         name = "permits.json"
-    elif url.startswith(BUSINESS_LAYER):
-        name = "business.json"
+    elif url == PERMIT_SERVICE:
+        name = "permit_service.json"
     else:
         raise RuntimeError(f"No fixture for {url}")
     path = FIXTURES / name
@@ -202,8 +201,9 @@ _KEEP_UPPER = {"NW", "NE", "SW", "SE", "DC"}
 def nice_address(addr: str | None) -> str:
     if not addr:
         return ""
+    addr = str(addr).split(",")[0]          # "1338 PARK RD NW, WASHINGTON, DC 20010" -> "1338 PARK RD NW"
     words = []
-    for w in str(addr).strip().split():
+    for w in addr.strip().split():
         u = w.upper()
         if u in _KEEP_UPPER:
             words.append(u)
@@ -308,30 +308,49 @@ def build_news(cfg: dict) -> list[dict]:
     return items[: ncfg["max_items"]]
 
 
-def build_permits(cfg: dict, rings) -> list[dict]:
+def permit_layers(years: list[int]) -> list[str]:
+    """DC publishes one 'Building Permits - YYYY' layer per year; find the ones we need by name."""
+    info = http_get(PERMIT_SERVICE, {"f": "json"})
+    by_name = {l.get("name", "").strip(): l["id"] for l in info.get("layers", [])}
+    urls = [f"{PERMIT_SERVICE}/{by_name[f'Building Permits - {y}']}" for y in years
+            if f"Building Permits - {y}" in by_name]
+    if not urls:
+        raise RuntimeError(f"No permit layers found for {years}")
+    return urls
+
+
+def build_permits(cfg: dict, smd_id: str) -> list[dict]:
     pcfg = cfg["permits"]
     start = NOW - timedelta(days=pcfg["max_age_days"])
-    rows = query_in_smd(
-        PERMIT_LAYER, rings,
-        where=f"ISSUE_DATE >= {ts(start)}",
-        out_fields="PERMIT_ID,PERMIT_TYPE_NAME,PERMIT_SUBTYPE_NAME,FULL_ADDRESS,DESC_OF_WORK,ISSUE_DATE,LATITUDE,LONGITUDE",
-    )
-    wanted = {s.upper() for s in pcfg["include_subtypes"]}
+    types = [t.upper() for t in pcfg.get("include_types", [])]
+    skip = {t.upper() for t in pcfg.get("exclude_subtypes", [])}
+    where = f"SMD='{smd_id}' AND ISSUE_DATE >= {ts(start)}"
+    if types:
+        where += " AND PERMIT_TYPE_NAME IN (" + ",".join(f"'{t}'" for t in types) + ")"
+    rows = []
+    for layer in permit_layers(list(range(start.year, NOW.year + 1))):
+        rows += [f["attributes"] for f in arcgis_query(layer, {
+            "where": where,
+            "outFields": "PERMIT_ID,PERMIT_TYPE_NAME,PERMIT_SUBTYPE_NAME,FULL_ADDRESS,DESC_OF_WORK,ISSUE_DATE",
+            "returnGeometry": "false",
+        })]
     out, seen = [], set()
     for a in rows:
         sub = (a.get("PERMIT_SUBTYPE_NAME") or "").upper()
-        if wanted and sub not in wanted:
+        if sub in skip:
             continue
         pid = a.get("PERMIT_ID")
         if pid in seen:
             continue
         seen.add(pid)
         desc = strip_html(a.get("DESC_OF_WORK") or "")
+        if desc.isupper():
+            desc = desc.capitalize()
         if len(desc) > 160:
             desc = desc[:157].rsplit(" ", 1)[0] + "…"
         out.append({
             "permit_id": pid,
-            "kind": sub.title(),
+            "kind": sub.title().replace(" And ", " and "),
             "address": nice_address(a.get("FULL_ADDRESS")),
             "description": desc,
             "issued": epoch_ms_to_iso(a.get("ISSUE_DATE")),
@@ -374,37 +393,6 @@ def build_service_requests(cfg: dict, rings) -> dict:
             "status": "Closed" if is_closed(a) else "Open",
         } for a in recent],
     }
-
-
-def build_businesses(cfg: dict, rings) -> list[dict]:
-    bcfg = cfg["businesses"]
-    start = NOW - timedelta(days=bcfg["max_age_days"])
-    rows = query_in_smd(
-        BUSINESS_LAYER, rings,
-        where=f"INITIALISSUEDATE >= {ts(start)}",
-        out_fields="ENTITYNAME,ENTITYTRADENAME,BUSINESSACTIVITY,LICENSETYPE,PREMISEADDRESS,INITIALISSUEDATE,LICENSESTATUS,LATITUDE,LONGITUDE",
-    )
-    grouped: dict[str, dict] = {}
-    for a in rows:
-        name = (a.get("ENTITYTRADENAME") or a.get("ENTITYNAME") or "").strip()
-        if not name:
-            continue
-        key = norm_title(name) + "|" + norm_title(a.get("PREMISEADDRESS") or "")
-        g = grouped.setdefault(key, {
-            "name": name.title() if name.isupper() else name,
-            "activities": set(),
-            "location": to_block(a.get("PREMISEADDRESS")),
-            "issued": epoch_ms_to_iso(a.get("INITIALISSUEDATE")),
-        })
-        act = (a.get("BUSINESSACTIVITY") or a.get("LICENSETYPE") or "").strip()
-        if act:
-            g["activities"].add(act.title() if act.isupper() else act)
-        iso = epoch_ms_to_iso(a.get("INITIALISSUEDATE"))
-        if iso and (not g["issued"] or iso > g["issued"]):
-            g["issued"] = iso
-    out = [{**g, "activities": sorted(g["activities"])} for g in grouped.values()]
-    out.sort(key=lambda b: b["issued"] or "", reverse=True)
-    return out[: bcfg["max_items"]]
 
 
 # =============================================================================
@@ -468,13 +456,11 @@ def main() -> int:
         print(f"  SMD boundary: FAILED — {e}", file=sys.stderr)
         print(f"::warning title=SMD boundary lookup failed::{str(e)[:500]}")
         rings = None
-    for section, fn in (("service_requests", build_service_requests),
-                        ("permits", build_permits),
-                        ("businesses", build_businesses)):
-        if rings is None:
-            run(section, lambda *_: (_ for _ in ()).throw(RuntimeError("no SMD boundary")))
-        else:
-            run(section, fn, cfg, rings)
+    if rings is None:
+        run("service_requests", lambda *_: (_ for _ in ()).throw(RuntimeError("no SMD boundary")))
+    else:
+        run("service_requests", build_service_requests, cfg, rings)
+    run("permits", build_permits, cfg, cfg["smd_id"])
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, indent=2, ensure_ascii=False))
@@ -488,4 +474,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-    
