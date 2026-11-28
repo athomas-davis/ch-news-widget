@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-11-28T03:59:24.579066+00:00",
+  "smd_id": "1A06",
+  "neighborhood": "Columbia Heights",
+  "status": {
+    "news": {
+      "ok": true
+    },
+    "service_requests": {
+      "ok": true
+    },
+    "permits": {
+      "ok": true
+    },
+    "businesses": {
+      "ok": true
+    }
+  },
+  "news": [
+    {
+      "title": "Great New Mural by Valeria Carboni Up at Mood District in Columbia Heights!",
+      "url": "https://www.popville.com/2026/11/great-new-mural-valeria-carboni-mood-dc-columbia-heights/",
+      "source": "PoPville",
+      "published": "2026-11-25T18:15:47+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "1235 W St NW Unit B, Washington, DC 20009",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYndIMVoyWFRweGxseFhKLUlGRllQTEluZjRBaXJMdTFiN1VEOU9HQ2R4ZEJ6YVdMTHZ6a21HU05ZMHFpU0dpZ1NjU1AzQkZLOFRNeFFZLU9QSUNsbF9SODUydlV4MTNDX0d2aDdlZzJUM0JTdi1zYlY3dE15WENZcGg0WDMyMERXS3NIZklqdkJaS2ZvUjFN?oc=5",
+      "source": "Realtor.com",
+      "published": "2026-11-25T17:23:46+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "The Best Dog-Friendly Patios in D.C.",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9aaFBiV0RucFFOaEJYYzZoZURyVlBlYXpSYU1jRXVONnNNZG5nelFBYTB2eGpyQVVRNXhpUmpjaVdXdXJqMnQ2R2pfRHhZMnhLYTZnWGpnS0RLTjZZUmpGN2lOVFBsTGExQWFZTVk5VTM?oc=5",
+      "source": "Eater DC",
+      "published": "2026-11-24T22:41:58+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Police investigate deadly overnight shooting near Columbia Heights Metro",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPWmpRV252a0Rqa2pKN2tsVE93MHBYbEZqOUdpM25TT0l5bFZNbl9zMW9ZdFhHeVVyY2Rod3dTZnRId2lnSzZINUUwSEh4ODBjT3AyS3BFZUV4X0l4V0c3QWtHTkRxOWk5OHNxTFBPY2tIRmRfTmpNSkpMMURmNmFZNXlvTDBvYmg2U0VOODRPY3M0VExrTG1sUHAwSVVqVHNrZ1JMNmNwWmhzZlFTYVduMWJOemtpWTB2c3NMSld2ZUFMTGJFQ1pWV0M3R2Eyai1sdUg5a0VwUU1LYXZpOGZhdFQ0YUY5dw?oc=5",
+      "source": "WUSA9",
+      "published": "2026-11-22T23:47:00+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Man killed in Columbia Heights shooting",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRV94SWhXTENoNHlZM194SGJpUTFFb3pmNFNRTU9JZzVzN3ExT1pvNTk4M1dVbzB6OHlxMkhPbGFoa2hfUTdsWm9wUWNCdU1UUWxnUTlONndicElUY0VzX2lLejh5NDgwX1NabjhMSzNvVHE2dWNHaEJzZzlSaDhSTURmM1lVYW8wTklwZjM4R18zcDRtVHlJMXNjal_SAaIBQVVfeXFMT0ZFS2lvYXhDYk1PNGlKVFNOcXpLWk5NYWhRM2xHd0kzSUlnZ1IzSEJqT0pnSmhCbFFNNGZiSzdmLWh6NVoxLWFkcXdnd1l6MDJvd0JhSXBVbXQteExvRlByTHdEQ3JqaVZsY0ttb2cxZjE4X0dDMWdpS09tVHZ2WGdtak1nUzN4ZGVZOGFpV1JxMjR2ZDNoX3JiM3lmY2cyTy13?oc=5",
+      "source": "DC News Now",
+      "published": "2026-11-22T17:39:15+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Repairs made to 12-inch water main break that affected 150 homes in Columbia Heights",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWmtpNVBKS1Y5V3ZzTkNvYjZsLWtfOWxiSDd4YXVybzc2ZXE2VWZVQy1EZ0ZtdU1mMGFDTjh1MWkzNG1FZm5KVjVZUzE5ZXNVSndfM2pTanJVYUd6c01BdXpfSl9NSFZ6ODFka0U4d0xYVVVQWURkVDVRQ3VhUVVBaHVMSXBYWUZNWVhaTEVxZC0?oc=5",
+      "source": "WJLA",
+      "published": "2026-11-22T15:14:10+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "DC Water Repairs Mains, Columbia Heights Outage",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcTlXRTRaN3paT0pIanlFYUJmLVNTSmhQTnNwTmVWT2xLcXZ0VGxOOU12MXN2UkxtQ3Y2MkQzeUliVnM2U1ZsQlRxMDBjZHhSczhGLWYydUFTT2R2TVhkc3VwaWgyRXpILXA1NGZYa3V1M25xa1NicVppakVqTnVhQUQ5alBRQklxbWpPa2ttR2VueHo3R0pZcWxDUEpmbkllV1pv?oc=5",
+      "source": "Wisevoter",
+      "published": "2026-11-22T14:29:41+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Water restored in Columbia Heights after water main repairs",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNlk5VnZ1TFVBcW5ReVpzaXFCYjlaeTg4TTVUZVVQclhwY1hMVGVlMDZWZmxWR0xhMnYxbVF1MHhRZEFmVmRvYkpyeS1vVEMyS0IwaHFTUlg5Qi15elotLUxpUy1GaEJrYmk3emdjVTN2RlpPWGM1aVY1UkxadDB1bnpFYm93M0JlYnMzYw?oc=5",
+      "source": "Yahoo",
+      "published": "2026-11-22T13:50:39+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Save The Music brings DJing and production training to Columbia Heights students",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT1RXMzVhWUtDcmEwOWJ1R0FvcE5HX0pCVVo5NW1vSndhUGtqZlF0Z1BNZG1HaTVIdks0ZnFxbnBsUE9TY3AzcklyS1lPbGp1OFVpdXpUd2plVnNsMFU1SFZYWFlQM0ZsUDlYWElrX2ZXZWJUU1ZxUTAxSTlBUnN3SjhRU00tSXpHWlFjaUI5anRUUkRGNjNsNHJrNURBNlFBM0d3QzFTYUtZOVN4Z0NqcGt2WVJ6TUJ3SWxrUkF3?oc=5",
+      "source": "WJLA",
+      "published": "2026-11-20T18:38:30+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "11 Perfect Spots to Watch the Washington Spirit Final",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQa3AtLUswNjZhdHVPVkVKTzBpdm40VXJNa013VG5iQ3RxejNRUGFhN3lmbWtzcTRHVTRlMVZteWZXQ3VsckpJcGc4Z1lKaWRJLVAxY3NxLUN5VEF4VExHUDlrNl9tTGg4NFQ0a0c3Y2cybXJQOXhiMW9uVFdkcVJzY3NVd3dZdw?oc=5",
+      "source": "City Cast DC",
+      "published": "2026-11-19T20:13:05+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Where To Eat When You’re Visiting DC",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPaFRyMzVjM3ZScUxOeWZhVUJ0ZU02X3lSMmh4cFlycVNESDEwcUFNM1dzckwyUU9TLUVlMnRTSlcxR1BodWdoM1NvTkRUSzFwMllqMllEM2lNNzNQRE9SdEhwaUswOVdTNTMxSTRiV2RqcHpmWS1xWGtXS25jaVJZeHdYVzk?oc=5",
+      "source": "The Infatuation",
+      "published": "2026-11-19T08:00:00+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "The Hit List: New DC Restaurants To Try Right Now",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTVZaWmR6eGota3g4RXZrbExoc3U2WjVCMjBub3RNVVRlazRwbHBndnJiLXVMOVVGZkVqVEs4TEpwZTBJZXJuamlKTmxWRGFMLWRsdHpfMWFmWk5Zay1SSWtzV0JCdFhLaDBBc0tMVm1rR2hpa1c2UU5iVXF3QUlUbUZmYW95ZWVXbVlfbDNNOXkxTmIzLWpraTBITQ?oc=5",
+      "source": "The Infatuation",
+      "published": "2026-11-19T08:00:00+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "What's being done about the shootouts in DC's LeDroit Park neighborhood?",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONER3YnBEU0ZRMnFFTHU4a09YUkx3OEpRQ3VwYVItemdnM2sxNlhPOW50M2xqd0dSR1VTNlRkRm1xNTdvOTJQUVg1UUN0OHpSeHpsQTNXNkh5YVAwRjhPZkJKRXBEVS1KUFVqcFVuZ0lyZGhCWVJfTzFPTEEyR1hKc3dva0VRVW5JWEdUcGlMdlAxMkJkLVlFQ1Y0QnhjN3B6SVdEaTRVNERuNTc3b0JMcWFyYWdRVUVxZGF5eElmd3NMUnYwWHAwdXIzZ1VoWjRUaTdxbnlzeGVQMHBCRGlB?oc=5",
+      "source": "WUSA9",
+      "published": "2026-11-18T08:00:00+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-17T08:00:00+00:00",
+      "smd_match": false
+    },
+    {
+      "title": "Columbia Heights prepares for stabilization and sobering center",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRnFVVUt4OFZzQnJsd2RoT05vZnZoNWM0MTZLLTRNSHAzZmFzSnF0ZGdldWpreFJfc0FNSDlVOFZ6NTgwTTBrUk8tc0Q1M3A5SmRMUGVoQWZKTGtzdERwdFFGZ2J1ZkJOaWpSNmZvclBYVTMxTGlrZV9QMW9mSnZ6U2Z3Yzkxdkd6UEduY0JYbkVGSVZhRkdGeTZkVi1HQ256QXM0?oc=5",
+      "source": "Street Sense Media",
+      "published": "2026-11-10T08:00:00+00:00",
+      "smd_match": false
+    }
+  ],
+  "service_requests": {
+    "window_days": 7,
+    "total": 17,
+    "open": 5,
+    "overdue": 0,
+    "top_types": [
+      {
+        "type": "Parking Enforcement",
+        "count": 4
+      },
+      {
+        "type": "Bulk Collection",
+        "count": 3
+      },
+      {
+        "type": "Sanitation Enforcement",
+        "count": 2
+      },
+      {
+        "type": "Graffiti Removal",
+        "count": 2
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 2
+      }
+    ],
+    "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-11-27T19:47:07+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "3100 block of 14th Street NW",
+        "date": "2026-11-25T17:16:10+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Bulk Collection",
+        "location": "1100 block of Park Road NW",
+        "date": "2026-11-25T16:49:23+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Doee - General Air Quality Concerns",
+        "location": "3100 block of 13th Street NW",
+        "date": "2026-11-25T14:16:48+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "3200 block of 13th Street NW",
+        "date": "2026-11-25T12:54:42+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-11-25T12:46:24+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Dead Animal Collection",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-11-24T21:48:57+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Sanitation Enforcement",
+        "location": "1300 block of Park Road NW",
+        "date": "2026-11-24T21:46:57+00:00",
+        "status": "Closed"
+      }
+    ]
+  },
+  "permits": [],
+  "businesses": [
+    {
+      "name": "EL Rinconcito",
+      "activities": [
+        "Restaurant"
+      ],
+      "location": "1300 block of Park Rd Nw, Washington, Dc, 20010, Usa",
+      "issued": "2026-11-06T05:00:00+00:00"
+    },
+    {
+      "name": "N/A",
+      "activities": [
+        "Food Products",
+        "Restaurant"
+      ],
+      "location": "1300 block of Park Rd Nw, Washington, Dc, 20010, Usa",
+      "issued": "2026-11-04T05:00:00+00:00"
+    },
+    {
+      "name": "Flemming Living Trust",
+      "activities": [
+        "One Family Rental"
+      ],
+      "location": "1100 block of Park Road Nw, Washington, Dc, 20010, Usa",
+      "issued": "2026-10-09T04:00:00+00:00"
+    }
+  ]
+}
