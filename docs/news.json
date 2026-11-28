@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T04:58:06.290076+00:00",
+  "generated_at": "2026-11-28T15:38:32.776458+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,8 +142,8 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 17,
-    "open": 5,
+    "total": 15,
+    "open": 4,
     "overdue": 0,
     "top_types": [
       {
@@ -155,16 +155,16 @@
         "count": 3
       },
       {
-        "type": "Sanitation Enforcement",
-        "count": 2
-      },
-      {
         "type": "Dc Health Rodent & Vector Control",
         "count": 2
       },
       {
         "type": "Graffiti Removal",
         "count": 2
+      },
+      {
+        "type": "Doee - General Air Quality Concerns",
+        "count": 1
       }
     ],
     "recent": [
