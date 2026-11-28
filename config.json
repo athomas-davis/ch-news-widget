@@ -20,31 +20,15 @@
   },
 
   "permits": {
-    "max_items": 10,
-    "max_age_days": 30,
-    "include_subtypes": [
-      "NEW BUILDING",
-      "RAZE",
-      "DEMOLITION",
-      "ADDITION ALTERATION REPAIR",
-      "TENANT LAYOUT",
-      "EXCAVATION ONLY",
-      "FOUNDATION ONLY",
-      "SHEETING AND SHORING",
-      "SPECIAL BUILDING",
-      "CAPACITY PLACARD",
-      "SIGN"
-    ]
+    "max_items": 12,
+    "max_age_days": 180,
+    "include_types": ["CONSTRUCTION"],
+    "exclude_subtypes": []
   },
 
   "service_requests": {
     "window_days": 7,
     "top_types": 5,
     "recent_items": 8
-  },
-
-  "businesses": {
-    "max_items": 8,
-    "max_age_days": 60
   }
 }
