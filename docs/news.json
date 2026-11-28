@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T03:59:24.579066+00:00",
+  "generated_at": "2026-11-28T04:21:49.408862+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -74,6 +74,13 @@
       "smd_match": false
     },
     {
+      "title": "4100 Cathedral Ave NW Unit 717, Washington, DC 20016",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTklldDVteDMwdWh2ZG5ERWZYVk5ublFVaHdQRmtHemNCRnJVcFZldWRILWlJazZobDh1RHV1RU1FeUtzUzFURGVtTGltLUFPU1JMTUlPMkQwZk9lSGM2aGExcE5BMHZzYms0OEFZemU1TGYtVjhHMDU0OVlSM1A4SFVpRVZtdTUzMExJdFJHaWYtTWUtWm5WVHd4NXZJelU?oc=5",
+      "source": "Realtor.com",
+      "published": "2026-11-21T17:03:05+00:00",
+      "smd_match": false
+    },
+    {
       "title": "Save The Music brings DJing and production training to Columbia Heights students",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT1RXMzVhWUtDcmEwOWJ1R0FvcE5HX0pCVVo5NW1vSndhUGtqZlF0Z1BNZG1HaTVIdks0ZnFxbnBsUE9TY3AzcklyS1lPbGp1OFVpdXpUd2plVnNsMFU1SFZYWFlQM0ZsUDlYWElrX2ZXZWJUU1ZxUTAxSTlBUnN3SjhRU00tSXpHWlFjaUI5anRUUkRGNjNsNHJrNURBNlFBM0d3QzFTYUtZOVN4Z0NqcGt2WVJ6TUJ3SWxrUkF3?oc=5",
       "source": "WJLA",
@@ -114,13 +121,6 @@
       "source": "PoPville",
       "published": "2026-11-17T08:00:00+00:00",
       "smd_match": false
-    },
-    {
-      "title": "Columbia Heights prepares for stabilization and sobering center",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRnFVVUt4OFZzQnJsd2RoT05vZnZoNWM0MTZLLTRNSHAzZmFzSnF0ZGdldWpreFJfc0FNSDlVOFZ6NTgwTTBrUk8tc0Q1M3A5SmRMUGVoQWZKTGtzdERwdFFGZ2J1ZkJOaWpSNmZvclBYVTMxTGlrZV9QMW9mSnZ6U2Z3Yzkxdkd6UEduY0JYbkVGSVZhRkdGeTZkVi1HQ256QXM0?oc=5",
-      "source": "Street Sense Media",
-      "published": "2026-11-10T08:00:00+00:00",
-      "smd_match": false
     }
   ],
   "service_requests": {
@@ -142,11 +142,11 @@
         "count": 2
       },
       {
-        "type": "Graffiti Removal",
+        "type": "Dc Health Rodent & Vector Control",
         "count": 2
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
+        "type": "Graffiti Removal",
         "count": 2
       }
     ],
