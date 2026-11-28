@@ -47,21 +47,39 @@ jobs:
         run: python build_feed.py
 
       - name: Save news.json to the repository
+        # A failed save never blocks publishing: the site still gets the fresh feed below.
+        continue-on-error: true
         run: |
           git config user.name  "news-feed-bot"
           git config user.email "news-feed-bot@users.noreply.github.com"
+          cp docs/news.json /tmp/new.json
           # Ignore the timestamp so we only commit real changes.
           if git show HEAD:docs/news.json >/tmp/prev.json 2>/dev/null && \
-             diff -q <(jq 'del(.generated_at)' /tmp/prev.json) <(jq 'del(.generated_at)' docs/news.json) >/dev/null; then
+             diff -q <(jq 'del(.generated_at)' /tmp/prev.json) <(jq 'del(.generated_at)' /tmp/new.json) >/dev/null; then
             echo "No content changes."
             exit 0
           fi
-          git add docs/news.json
-          git commit -m "Update news feed $(date -u +'%Y-%m-%d %H:%M UTC')"
-          if ! git push; then
-            echo "::error title=Could not save news.json::Go to Settings → Actions → General → Workflow permissions, choose 'Read and write permissions', click Save, then re-run."
-            exit 1
-          fi
+          for attempt in 1 2 3; do
+            # Catch up with any commits made while this run was going (e.g. you edited a file).
+            git fetch origin "$GITHUB_REF_NAME" && git reset --hard "origin/$GITHUB_REF_NAME"
+            cp /tmp/new.json docs/news.json
+            git add docs/news.json
+            git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
+            git commit -m "Update news feed $(date -u +'%Y-%m-%d %H:%M UTC')"
+            if git push 2>/tmp/push.log; then echo "Saved."; exit 0; fi
+            cat /tmp/push.log
+            if grep -qiE "403|denied|not permitted" /tmp/push.log; then
+              echo "::warning title=Could not save news.json::GitHub refused permission. Go to Settings → Actions → General → Workflow permissions, choose 'Read and write permissions', and save. The site was still updated."
+              exit 1
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "::warning title=Could not save news.json::The repository kept changing during this run. The site was still updated; the next run will save normally."
+          exit 1
+
+      - name: Restore the fresh feed for publishing
+        run: |
+          if [ -f /tmp/new.json ]; then cp /tmp/new.json docs/news.json; fi
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
