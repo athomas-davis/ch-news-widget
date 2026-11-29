@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T07:38:07.198468+00:00",
+  "generated_at": "2026-11-29T17:56:38.699515+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -92,14 +92,6 @@
       "also": []
     },
     {
-      "title": "Smoke reported at construction site outside Metro Center prompts DC Fire response",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZHJfT2RmRGxOX0xIYS1hTXYyeVhKQzMzTTJubXFGR2otWUFlZ2VCRU9xbTR0RU5mTjJPbzBfTjRUZVRiQi1ycE10X2Fyb0tlLWk2bHZJMldyakNIdXh0MHZOU1NzYlpCMzRqclY0elp6eFNZODJjSmhSbnN5MTJSNkFuak00TmxPT1pZczg2a2JOSVVtM0Y5SWdUaW5QaURmUWRLQWwzbUxWT3lQdW9GSnotV3I5Uk1NeFh2WWVZaDZ4bU5kZkRrWGt6aHVDNEpqSVZNetIB2gFBVV95cUxPbnQ2cGV1R1Nhb2QwQkpKS01Zam9HSEpXeDBNOWpWbzU1elhwVHRwUHdwR0hUS0tzYWVpUl9jb0Q2b3J2UjMtekc4eHc4bWlQR3NDYi1IdnRpUkZZZG8zcW1ENzNBdmFoNnhHd1gtTlBhRnZzSVV5MWpycXFyLTBhdWU2TVp6T2F1RmVJSVVXdG16NFZpOGRIbldwTlktOHh4a015VXRPXzhLRnhrYjhyaTRyUUNFOUFXZllSRVBIaGJMTUdJdml2cGx0MUtVNHNhOTRFbHZTaDhjdw?oc=5",
-      "source": "DC News Now",
-      "published": "2026-11-22T14:10:09+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
       "title": "Save The Music brings DJing and production training to Columbia Heights students",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT1RXMzVhWUtDcmEwOWJ1R0FvcE5HX0pCVVo5NW1vSndhUGtqZlF0Z1BNZG1HaTVIdks0ZnFxbnBsUE9TY3AzcklyS1lPbGp1OFVpdXpUd2plVnNsMFU1SFZYWFlQM0ZsUDlYWElrX2ZXZWJUU1ZxUTAxSTlBUnN3SjhRU00tSXpHWlFjaUI5anRUUkRGNjNsNHJrNURBNlFBM0d3QzFTYUtZOVN4Z0NqcGt2WVJ6TUJ3SWxrUkF3?oc=5",
       "source": "WJLA",
@@ -138,11 +130,19 @@
       "published": "2026-11-19T08:00:00+00:00",
       "smd_match": false,
       "also": []
+    },
+    {
+      "title": "The Hit List: New DC Restaurants To Try Right Now",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTVZaWmR6eGota3g4RXZrbExoc3U2WjVCMjBub3RNVVRlazRwbHBndnJiLXVMOVVGZkVqVEs4TEpwZTBJZXJuamlKTmxWRGFMLWRsdHpfMWFmWk5Zay1SSWtzV0JCdFhLaDBBc0tMVm1rR2hpa1c2UU5iVXF3QUlUbUZmYW95ZWVXbVlfbDNNOXkxTmIzLWpraTBITQ?oc=5",
+      "source": "The Infatuation",
+      "published": "2026-11-19T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 17,
+    "total": 16,
     "open": 7,
     "overdue": 0,
     "top_types": [
@@ -159,11 +159,11 @@
         "count": 3
       },
       {
-        "type": "Graffiti Removal",
-        "count": 2
+        "type": "Doee - General Air Quality Concerns",
+        "count": 1
       },
       {
-        "type": "Doee - General Air Quality Concerns",
+        "type": "Graffiti Removal",
         "count": 1
       }
     ],
