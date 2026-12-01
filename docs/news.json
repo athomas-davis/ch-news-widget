@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T13:54:06.765012+00:00",
+  "generated_at": "2026-12-01T05:52:00.589196+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,6 +15,14 @@
   },
   "news": [
     {
+      "title": "Today* in Hawks*** Around Town – Sassy Hawk",
+      "url": "https://www.popville.com/2026/11/today-in-hawks-around-town-sassy-hawk/",
+      "source": "PoPville",
+      "published": "2026-11-30T13:55:03+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Two D.C. Metro stations experienced their all-time peak ridership in 2026. Here's our List of the system's busiest stations.",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQndNajJJTkdhdFdVNDhRclVnZVlkd3NwSjVfcnAtQ0ZhZS1WWTdYNnFYTUxHMFFlOENKNTNEOWZQRGtZQVQ4bElMV0xqMXhSclpKY0VXaXFIRHZCN3pyWFhDRV96WmRyQy1KR3NoWHFUbllVWm4zcmlTVnRQZUo1YzBWT0tjZVRIS3kzWU9XR21ZR3hmeXNnTmNkTQ?oc=5",
       "source": "The Business Journals",
@@ -23,10 +31,34 @@
       "also": []
     },
     {
-      "title": "Great New Mural by Valeria Carboni Up at Mood District in Columbia Heights!",
-      "url": "https://www.popville.com/2026/11/great-new-mural-valeria-carboni-mood-dc-columbia-heights/",
+      "title": "Shaw’s Dragon-Slayer Sandwich Stand Burns Out — And More D.C. Closures",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQekFuSm1qdnBuZ2NRRV9pWnJVNEZYcHhnVnA3VHVxZ2ZGWldmdDlwTGVHaFFnbFpNWS1xYUM1dkF6LU9KV2tBM2JvUG9lcjQxeXUxNGZudFI5VXpLSnZudVJaaHZDSUtkOVJtZVBiLW1HZGJaXzhhM09MVmYza3UwRm94X055cmRkWktTamMyaw?oc=5",
+      "source": "Eater DC",
+      "published": "2026-11-24T18:29:27+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "D.C., Md. and Va. announce federal Opportunity Zone census tracts",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbHZlcXNYOUl4dmFnaFRhTDEzaWlDTjhlQ1hLbG1jVXZUTG8zbTFBTkExUzV1QWd1WGFIUGJud0lGd1VkdjlHclB4NHNFOERvNkp3Z3BTeV9LWTFSWm1QcllFNi16NWVFOXpjc3NublpXMjFkdjdWVldXNVNfd2xueGhhVEJyRzFqQ25YNmhyZXVNTFc1UFZqb0NWaEluTHY3dFRBWlpOSQ?oc=5",
+      "source": "The Business Journals",
+      "published": "2026-11-23T22:37:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "“Lots happening at Tequila y Mezcal” – Christmas Food Market and The Burger Shop",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJbGdUMDROWGFhbUFqeDlNeTNXdXMzd3RuSlBVS0VYWDF4dmNtUi1nY3JUQXlFSjBOSi1KUVVGVXhyZC04QTBQN2NWQ2JqM2RPTFFpT2xiSEMxMU5LaTdfYUpaMTduUnY0QmcyTWVncHMyY3M?oc=5",
       "source": "PoPville",
-      "published": "2026-11-25T18:15:47+00:00",
+      "published": "2026-11-23T16:15:03+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "D.C. Police Launch E-Vehicle Safety Initiative Amid Student Concerns",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUW9xT0phbGVDTzRXN0drdVowT0hvN0ZkSVdJTmpXQ1MzbTE1SjJDSVF3TzN5N3BFUGVZakFwdUpaMHRwMlloZm45Z3h5RTV0ZURES2IwbDFMTFhGaWUyLWpNaFpkb05BOFdfZk9QOHpPVkJJZ01iX0NpajhqMGlmX3Rvb1h4UERvODcwRGhweVBQaU9TUmRMMm5rZUFWb2p5MEtTNm5RS0Zndw?oc=5",
+      "source": "Howard University News Service",
+      "published": "2026-11-23T06:55:35+00:00",
       "smd_match": false,
       "also": []
     },
@@ -36,12 +68,7 @@
       "source": "DC News Now",
       "published": "2026-11-22T17:39:15+00:00",
       "smd_match": false,
-      "also": [
-        {
-          "source": "WUSA9",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPWmpRV252a0Rqa2pKN2tsVE93MHBYbEZqOUdpM25TT0l5bFZNbl9zMW9ZdFhHeVVyY2Rod3dTZnRId2lnSzZINUUwSEh4ODBjT3AyS3BFZUV4X0l4V0c3QWtHTkRxOWk5OHNxTFBPY2tIRmRfTmpNSkpMMURmNmFZNXlvTDBvYmg2U0VOODRPY3M0VExrTG1sUHAwSVVqVHNrZ1JMNmNwWmhzZlFTYVduMWJOemtpWTB2c3NMSld2ZUFMTGJFQ1pWV0M3R2Eyai1sdUg5a0VwUU1LYXZpOGZhdFQ0YUY5dw?oc=5"
-        }
-      ]
+      "also": []
     },
     {
       "title": "Repairs made to 12-inch water main break that affected 150 homes in Columbia Heights",
@@ -55,13 +82,37 @@
       "title": "Save The Music brings DJing and production training to Columbia Heights students",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT1RXMzVhWUtDcmEwOWJ1R0FvcE5HX0pCVVo5NW1vSndhUGtqZlF0Z1BNZG1HaTVIdks0ZnFxbnBsUE9TY3AzcklyS1lPbGp1OFVpdXpUd2plVnNsMFU1SFZYWFlQM0ZsUDlYWElrX2ZXZWJUU1ZxUTAxSTlBUnN3SjhRU00tSXpHWlFjaUI5anRUUkRGNjNsNHJrNURBNlFBM0d3QzFTYUtZOVN4Z0NqcGt2WVJ6TUJ3SWxrUkF3?oc=5",
       "source": "WJLA",
-      "published": "2026-11-20T18:38:30+00:00",
+      "published": "2026-11-20T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "The Bodega at 13th and Park is Coming Back!",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRHgxZFltRmJCWEhwSElLUFBVTnBRYXRrZFlZd05HNHM3Y09kY010Mzg1TG1idXFpQ2RMZi1fWkt6UU1tSHJENjJzOGR2Z3BJaVl0WWZrNmk2OGQyUmJoN0Utb056YWF5aHVZOUtkRkt6Tlc2SjA3dnJVM3MwM21PSTNBNXNYaExQaHk0a0VBV1Fnc3pDcm1Z?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-20T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "DC Open House List for This Weekend: November 20, 2026",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaVFJWW9XVGg5UXNoSFpCRjU4MUEycFEtR0ZrVTNLRUNQcmdBZUtjYzk1TXN2MEU2bHNqanBIOUQteDlGSDFvVC1hdTFLUmEyUGxqV1B2a01RT0hsbDN4eTdIb0Y2MEhpQ2lfWDgzZXN0aTVfeUNtSUkyUzdwbTVsWEk0ZVB1ZWxrVTZFdlFtT2FFUWE4b2c?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-20T08:00:00+00:00",
       "smd_match": false,
       "also": []
     },
     {
       "title": "Where To Eat When You’re Visiting DC",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPaFRyMzVjM3ZScUxOeWZhVUJ0ZU02X3lSMmh4cFlycVNESDEwcUFNM1dzckwyUU9TLUVlMnRTSlcxR1BodWdoM1NvTkRUSzFwMllqMllEM2lNNzNQRE9SdEhwaUswOVdTNTMxSTRiV2RqcHpmWS1xWGtXS25jaVJZeHdYVzk?oc=5",
+      "source": "The Infatuation",
+      "published": "2026-11-19T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "The Hit List: New DC Restaurants To Try Right Now",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTVZaWmR6eGota3g4RXZrbExoc3U2WjVCMjBub3RNVVRlazRwbHBndnJiLXVMOVVGZkVqVEs4TEpwZTBJZXJuamlKTmxWRGFMLWRsdHpfMWFmWk5Zay1SSWtzV0JCdFhLaDBBc0tMVm1rR2hpa1c2UU5iVXF3QUlUbUZmYW95ZWVXbVlfbDNNOXkxTmIzLWpraTBITQ?oc=5",
       "source": "The Infatuation",
       "published": "2026-11-19T08:00:00+00:00",
       "smd_match": false,
@@ -76,109 +127,77 @@
       "also": []
     },
     {
-      "title": "The Hit List: New DC Restaurants To Try Right Now",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTVZaWmR6eGota3g4RXZrbExoc3U2WjVCMjBub3RNVVRlazRwbHBndnJiLXVMOVVGZkVqVEs4TEpwZTBJZXJuamlKTmxWRGFMLWRsdHpfMWFmWk5Zay1SSWtzV0JCdFhLaDBBc0tMVm1rR2hpa1c2UU5iVXF3QUlUbUZmYW95ZWVXbVlfbDNNOXkxTmIzLWpraTBITQ?oc=5",
-      "source": "The Infatuation",
-      "published": "2026-11-19T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
       "title": "What's being done about the shootouts in DC's LeDroit Park neighborhood?",
       "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONER3YnBEU0ZRMnFFTHU4a09YUkx3OEpRQ3VwYVItemdnM2sxNlhPOW50M2xqd0dSR1VTNlRkRm1xNTdvOTJQUVg1UUN0OHpSeHpsQTNXNkh5YVAwRjhPZkJKRXBEVS1KUFVqcFVuZ0lyZGhCWVJfTzFPTEEyR1hKc3dva0VRVW5JWEdUcGlMdlAxMkJkLVlFQ1Y0QnhjN3B6SVdEaTRVNERuNTc3b0JMcWFyYWdRVUVxZGF5eElmd3NMUnYwWHAwdXIzZ1VoWjRUaTdxbnlzeGVQMHBCRGlB?oc=5",
       "source": "WUSA9",
       "published": "2026-11-18T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-17T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "14th Street DC: Where Theater’s Best Takes Center Stage",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVnFxNVQ4Ul84ems4QXBHanhfclEwU0M2YWdqdG40RGN6MXVqX1lvejFGTzVUbWRLVDR4QTNfT1owdWRlemh5OUtkMUhzYVNEemlDN29VR3JZSi1Kdkk0SWVfTHFrSDRYOVJBcjdQY0tKRE1JSWNmeUhnUUx0MGpaaVFVVmZ3aDFCZk1jTVJVdDA0U1Z2U1AtcQ?oc=5",
-      "source": "DC Life Magazine",
-      "published": "2026-11-12T19:40:37+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Columbia Heights prepares for stabilization and sobering center",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRnFVVUt4OFZzQnJsd2RoT05vZnZoNWM0MTZLLTRNSHAzZmFzSnF0ZGdldWpreFJfc0FNSDlVOFZ6NTgwTTBrUk8tc0Q1M3A5SmRMUGVoQWZKTGtzdERwdFFGZ2J1ZkJOaWpSNmZvclBYVTMxTGlrZV9QMW9mSnZ6U2Z3Yzkxdkd6UEduY0JYbkVGSVZhRkdGeTZkVi1HQ256QXM0?oc=5",
-      "source": "Street Sense Media",
-      "published": "2026-11-10T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Woodley Park, Columbia Heights Metro stations break record during DC’s PorchFest",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNDVsdGVSX0U1d1NoZjRQTmF2NTdkZWthUmpVeENubmVtUDY2VUMxc2xJQ1dfLVZYQkMyc0JXRjBPckZyT2t1RjliN2VEZm9PMXBSM3EteHFBdlMwMjU4RUJTUGdiYTE4MnJSUFFZVFJSNE12c1hPcWFYRGNLWHlCc2pDTTg2YU00R0dFb0xrM3ZuUS1LbjlOd1RHOXhRV1ozczNGTWRtMXZRVF9nMUtSdF8zcHZVQdIBuwFBVV95cUxNdHhzM3VBbDBDRFpvX2RaTURKZHkwZVN5S3BYbnNxcGtCNmhhXzFid0phMzFreEhYVG9PR2loa1BIdGhWX0V4RXZjZFIyUFZTbGhOcmZ3V0hfNTFfUnMxWmhaZ0FvalV3V2l3R0hleVNUcExYTl90Z0tKQnNvRWVZTU1abjVCUnAxMVpxNnBFR0FRS2pWRW9QRDg3Zy1Tenk1dTYzZG9jX1BrQzNTNldiUEcwX2RzQmNaLWRR?oc=5",
-      "source": "DC News Now",
-      "published": "2026-11-10T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Columbia Heights multifamily building with Amazon financing headed to foreclosure auction",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaThoaUQ5QldpMWhYLVZmeFpldk1FNm5oY2FkVmJBQjkyRE1pS19nTXRnNWFLeUh0b3BJLWtGdlZfMXZvXzY4NVpjdVZnTnE0dU9wWUFxeDB2TGJIczBOc0NSajhQUFNjdExKQTZMeGtDbXpkRF8ybEIwUDlyeXBPRDZROGRjOWlYUm1lTG1DNndUcGltWUJWdG5FTnZGeDBnczM3VDVjdzE?oc=5",
-      "source": "The Business Journals",
-      "published": "2026-11-06T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Soccer On Demand Games - Columbia Heights Education Campus - Washington, DC",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUUVNRzFNZEZjNE1GMDFCTlZ4LXBFbnVIREl2a2htejJKMU5vWjZxa25SV2dEbjJjVUJlcV9tVlpVekNma1J5OXQtZ3Z2SGhxVmRpRXZBWG1pZkFiVU0zTmxac1EzWnM1WmpUWTdRUTdBQ3h2aXEwTUtNQmpNRDFEd211ZENKaWxYYW1RbE9SVVFGZ1VScEVqcnRhSFZCYVRJbk9McXlmOW0xQQ?oc=5",
-      "source": "NFHS Network",
-      "published": "2026-11-06T05:51:36+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 16,
-    "open": 7,
+    "total": 18,
+    "open": 8,
     "overdue": 0,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 4
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 4
+        "count": 5
       },
       {
         "type": "Bulk Collection",
-        "count": 4
+        "count": 5
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 3
+      },
+      {
+        "type": "Sanitation Enforcement",
+        "count": 2
       },
       {
         "type": "Doee - General Air Quality Concerns",
-        "count": 1
-      },
-      {
-        "type": "Graffiti Removal",
         "count": 1
       }
     ],
     "recent": [
       {
+        "type": "Container Removal",
+        "location": "1000 block of Lamont Street NW",
+        "date": "2026-12-01T00:39:00+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Bulk Collection",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-11-30T20:25:42+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Sanitation Enforcement",
+        "location": "1300 block of Park Road NW",
+        "date": "2026-11-30T18:39:42+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Park Road NW",
+        "date": "2026-11-30T17:57:50+00:00",
+        "status": "Closed"
+      },
+      {
         "type": "Dc Health Rodent & Vector Control",
         "location": "3300 block of Sherman Avenue NW",
         "date": "2026-11-30T01:13:13+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Dc Health Rodent & Vector Control",
         "location": "1200 block of Kenyon Street NW",
         "date": "2026-11-28T20:25:24+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Bulk Collection",
@@ -190,30 +209,6 @@
         "type": "Bulk Collection",
         "location": "1200 block of Kenyon Street NW",
         "date": "2026-11-28T17:59:25+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-11-27T19:47:07+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "3100 block of 14th Street NW",
-        "date": "2026-11-25T17:16:10+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1100 block of Park Road NW",
-        "date": "2026-11-25T16:49:23+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Doee - General Air Quality Concerns",
-        "location": "3100 block of 13th Street NW",
-        "date": "2026-11-25T14:16:48+00:00",
         "status": "Open"
       }
     ]
