@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:52:00.589196+00:00",
+  "generated_at": "2026-12-02T02:52:05.839379+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,10 +15,26 @@
   },
   "news": [
     {
-      "title": "Today* in Hawks*** Around Town – Sassy Hawk",
-      "url": "https://www.popville.com/2026/11/today-in-hawks-around-town-sassy-hawk/",
+      "title": "HAPPENING NOW: Serious Street Floodage in Columbia Heights",
+      "url": "https://www.popville.com/2026/12/happening-now-serious-street-floodage-in-columbia-heights/",
       "source": "PoPville",
-      "published": "2026-11-30T13:55:03+00:00",
+      "published": "2026-12-01T21:19:22+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "UPDATE: Now Hoping to Open the week of 14th. “Major Yum, a Chinese-Korean fast-casual restaurant from chef and restaurateur Scott Chung, opening soon in Columbia Heights.”",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObExPZGJsdklKMEdiaGRzN0FVSFlzenh5WmNxZFRQZ0pHa3JuWFZTUHFyczh6NjM2Y3IxaldTYVhUVmtFOHNfcnlOV204ZmZXWjR3dkEzU0dOQ3VwcG1rRER4ZDZmWDJLazY5OUJoU3RIRnVaZ2x4V1BsS0JYZ2lRRDVORlFZQ1ltRno0UlhTallIR2FZZ1RnZmY2VjNVN0JfTUxBMXlNVUtjeEtJWU43UTJLQkZQajdRb3Bn?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-01T16:15:16+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "From Sidewalk Fittings to a Studio: Elle’s Fashion Journey",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSXFZNkxzTTF6NFhaNlJpdXBwZFBnQ0RhS0F1T0l0MVlVSG4yU0FtaHI0QWNXWlg5VTNRLUxqX3ZNZ1NvdmNvUzZ5aE1DTXNaOUt6UGtQb0tvN2VIUzhuUlhDV0w1WW9mZnBqR1JoSXQwYUJMcFQtSlpuem1JWEMxQUFnMnBnMXVITVluMkNxODQyaGVIV3lB?oc=5",
+      "source": "The Washington Informer",
+      "published": "2026-12-01T05:00:00+00:00",
       "smd_match": false,
       "also": []
     },
@@ -35,14 +51,6 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQekFuSm1qdnBuZ2NRRV9pWnJVNEZYcHhnVnA3VHVxZ2ZGWldmdDlwTGVHaFFnbFpNWS1xYUM1dkF6LU9KV2tBM2JvUG9lcjQxeXUxNGZudFI5VXpLSnZudVJaaHZDSUtkOVJtZVBiLW1HZGJaXzhhM09MVmYza3UwRm94X055cmRkWktTamMyaw?oc=5",
       "source": "Eater DC",
       "published": "2026-11-24T18:29:27+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "D.C., Md. and Va. announce federal Opportunity Zone census tracts",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbHZlcXNYOUl4dmFnaFRhTDEzaWlDTjhlQ1hLbG1jVXZUTG8zbTFBTkExUzV1QWd1WGFIUGJud0lGd1VkdjlHclB4NHNFOERvNkp3Z3BTeV9LWTFSWm1QcllFNi16NWVFOXpjc3NublpXMjFkdjdWVldXNVNfd2xueGhhVEJyRzFqQ25YNmhyZXVNTFc1UFZqb0NWaEluTHY3dFRBWlpOSQ?oc=5",
-      "source": "The Business Journals",
-      "published": "2026-11-23T22:37:00+00:00",
       "smd_match": false,
       "also": []
     },
@@ -71,10 +79,18 @@
       "also": []
     },
     {
-      "title": "Repairs made to 12-inch water main break that affected 150 homes in Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWmtpNVBKS1Y5V3ZzTkNvYjZsLWtfOWxiSDd4YXVybzc2ZXE2VWZVQy1EZ0ZtdU1mMGFDTjh1MWkzNG1FZm5KVjVZUzE5ZXNVSndfM2pTanJVYUd6c01BdXpfSl9NSFZ6ODFka0U4d0xYVVVQWURkVDVRQ3VhUVVBaHVMSXBYWUZNWVhaTEVxZC0?oc=5",
-      "source": "WJLA",
-      "published": "2026-11-22T15:14:10+00:00",
+      "title": "Smoke reported at construction site outside Metro Center prompts DC Fire response",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZHJfT2RmRGxOX0xIYS1hTXYyeVhKQzMzTTJubXFGR2otWUFlZ2VCRU9xbTR0RU5mTjJPbzBfTjRUZVRiQi1ycE10X2Fyb0tlLWk2bHZJMldyakNIdXh0MHZOU1NzYlpCMzRqclY0elp6eFNZODJjSmhSbnN5MTJSNkFuak00TmxPT1pZczg2a2JOSVVtM0Y5SWdUaW5QaURmUWRLQWwzbUxWT3lQdW9GSnotV3I5Uk1NeFh2WWVZaDZ4bU5kZkRrWGt6aHVDNEpqSVZNetIB2gFBVV95cUxPbnQ2cGV1R1Nhb2QwQkpKS01Zam9HSEpXeDBNOWpWbzU1elhwVHRwUHdwR0hUS0tzYWVpUl9jb0Q2b3J2UjMtekc4eHc4bWlQR3NDYi1IdnRpUkZZZG8zcW1ENzNBdmFoNnhHd1gtTlBhRnZzSVV5MWpycXFyLTBhdWU2TVp6T2F1RmVJSVVXdG16NFZpOGRIbldwTlktOHh4a015VXRPXzhLRnhrYjhyaTRyUUNFOUFXZllSRVBIaGJMTUdJdml2cGx0MUtVNHNhOTRFbHZTaDhjdw?oc=5",
+      "source": "DC News Now",
+      "published": "2026-11-22T14:10:09+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Water restored in Columbia Heights after water main repairs",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNREEwbjE1WHNjUlFxQ2dTZWV6c2tNbmJsMFpLcE93c280OTBqOVlsd05kc1FUR3ZCRXY2V2tiQ0Fnbm9fSjl5eThGR2VqYTBubFlMLWo4N1VEcHRCTjNqcGlCRTNmcGVjZmRmaGxlYWFIS29zMEU2VTBmZ1lqTlV2a3R4Um1od0x1Z0JCcy1Kb0hwNGZ0dlgtcFNQZHZ0MG9CTVc2ZHEtOExZb0lqOHlndmRWdkVGQdIBuwFBVV95cUxQcmMybFN3QVh2VWx2allsOFM0Y1k4SG5qeVp0SUFrR3BuTGJUVDRXOUtWa0hRdEJQX29sSmxjUEF1X0xTd0prdkFYY1pCWmNjaFJkbU9RaXdyVFVDcTVySlVNNHhnS0p1bWE2REZFN3JZNTh0cVhtT2R0X09haDZsQjI0Yy1IZkNteXFCb1hIMm1MVzB3NXVSY1VZU0VmaTZGQTZKWjhpYl9DMVNEOU5iSnl6MFAzUUs4anNZ?oc=5",
+      "source": "DC News Now",
+      "published": "2026-11-22T13:50:39+00:00",
       "smd_match": false,
       "also": []
     },
@@ -117,28 +133,12 @@
       "published": "2026-11-19T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "11 Perfect Spots to Watch the Washington Spirit Final",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQa3AtLUswNjZhdHVPVkVKTzBpdm40VXJNa013VG5iQ3RxejNRUGFhN3lmbWtzcTRHVTRlMVZteWZXQ3VsckpJcGc4Z1lKaWRJLVAxY3NxLUN5VEF4VExHUDlrNl9tTGg4NFQ0a0c3Y2cybXJQOXhiMW9uVFdkcVJzY3NVd3dZdw?oc=5",
-      "source": "City Cast DC",
-      "published": "2026-11-19T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "What's being done about the shootouts in DC's LeDroit Park neighborhood?",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONER3YnBEU0ZRMnFFTHU4a09YUkx3OEpRQ3VwYVItemdnM2sxNlhPOW50M2xqd0dSR1VTNlRkRm1xNTdvOTJQUVg1UUN0OHpSeHpsQTNXNkh5YVAwRjhPZkJKRXBEVS1KUFVqcFVuZ0lyZGhCWVJfTzFPTEEyR1hKc3dva0VRVW5JWEdUcGlMdlAxMkJkLVlFQ1Y0QnhjN3B6SVdEaTRVNERuNTc3b0JMcWFyYWdRVUVxZGF5eElmd3NMUnYwWHAwdXIzZ1VoWjRUaTdxbnlzeGVQMHBCRGlB?oc=5",
-      "source": "WUSA9",
-      "published": "2026-11-18T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 18,
-    "open": 8,
+    "total": 21,
+    "open": 10,
     "overdue": 0,
     "top_types": [
       {
@@ -146,69 +146,69 @@
         "count": 5
       },
       {
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 5
+      },
+      {
         "type": "Bulk Collection",
         "count": 5
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 3
+        "type": "Doee - General Air Quality Concerns",
+        "count": 1
       },
       {
         "type": "Sanitation Enforcement",
-        "count": 2
-      },
-      {
-        "type": "Doee - General Air Quality Concerns",
         "count": 1
       }
     ],
     "recent": [
       {
-        "type": "Container Removal",
-        "location": "1000 block of Lamont Street NW",
-        "date": "2026-12-01T00:39:00+00:00",
+        "type": "Illegal Dumping",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-01T19:30:12+00:00",
         "status": "Open"
       },
       {
-        "type": "Bulk Collection",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-11-30T20:25:42+00:00",
+        "type": "Pothole",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-01T19:27:00+00:00",
         "status": "Open"
       },
       {
-        "type": "Sanitation Enforcement",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-11-30T18:39:42+00:00",
+        "type": "Dead Animal Collection",
+        "location": "1300 block of Irving Street NW",
+        "date": "2026-12-01T19:24:01+00:00",
         "status": "Open"
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "3300 block of 11th Street NW",
+        "date": "2026-12-01T15:22:13+00:00",
+        "status": "Closed"
       },
       {
         "type": "Parking Enforcement",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-11-30T17:57:50+00:00",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-01T15:22:10+00:00",
         "status": "Closed"
       },
       {
         "type": "Dc Health Rodent & Vector Control",
-        "location": "3300 block of Sherman Avenue NW",
-        "date": "2026-11-30T01:13:13+00:00",
+        "location": "1000 block of Park Road NW",
+        "date": "2026-12-01T15:19:52+00:00",
         "status": "Closed"
       },
       {
         "type": "Dc Health Rodent & Vector Control",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-11-28T20:25:24+00:00",
+        "location": "1000 block of Park Road NW",
+        "date": "2026-12-01T15:17:37+00:00",
         "status": "Closed"
       },
       {
-        "type": "Bulk Collection",
-        "location": "1200 block of Lamont Street NW",
-        "date": "2026-11-28T18:13:06+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-11-28T17:59:25+00:00",
+        "type": "Container Removal",
+        "location": "1000 block of Lamont Street NW",
+        "date": "2026-12-01T00:39:00+00:00",
         "status": "Open"
       }
     ]
