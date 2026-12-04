@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T14:58:18.728003+00:00",
+  "generated_at": "2026-12-04T22:33:53.211702+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,10 +15,55 @@
   },
   "news": [
     {
+      "title": "Bowser Enrolls Washington DC in Federal Education Credit Program",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5tTzZkblM4QktmMEpwRnRsc29SOEtnZ0hqX3drOS1mNGpRam12RjFibDlhNTlwbVI3V3BPWjM3R25YNUphc3VwR0NwaVJvYkZlY0Q5eEphSUlOeVVwd3pObnFhVHE4enJMMkE?oc=5",
+      "source": "Peradaban.id",
+      "published": "2026-12-04T19:23:00+00:00",
+      "smd_match": false,
+      "also": [
+        {
+          "source": "SuaraGarut.ID",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9pVktYTVl4YkdkVWNkM2hkUWZEOFVCRDRHQXdzLVVUak5fWlhGRktHQndid1lxZnN5MTdTU2hxVXY3X3BMYlZDYXFKakJfMzY1UDFaLWtvZWlGbFZELUYwRnZROUxYTms?oc=5"
+        },
+        {
+          "source": "Limapagi",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5wUUFvdXlJbTl6cVdmTllSWXhGby1wMFZ2cGV5VTlncEZURG1RRWYxR0paYXR1V0dwOUlwY1lkemI1SEZ0NlFzeUNEeHUwc3hNRGxjVk1BODZLdnNCYUJXbDdoTDNlODFpcWtMWlhrVkp5ZkN2OHc?oc=5"
+        },
+        {
+          "source": "cwibc.co.id",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1aajJ3d1hvM3J2clI3OXR0MlRrV2JKV0hTaTlHTEJ3VVB3LVBlS0dKNDNRSm52NmUtcXFMRTF5SmxwWUNLM2w3X3lZUmU2eHdxZ2VhdVMzWFVhWUg1b0hvZEtacw?oc=5"
+        }
+      ]
+    },
+    {
+      "title": "AI left out part of a D.C. river’s story. Teens helped fill in the rest.",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYnFfaDBQU1FWVHJqejV5eC0wVVZJMGJqSDd4N3hwZ2ZEb0tnYk1uRlhUd3lLVzUxMXFrZ2VRN0Utai1zR0t6b0pvaVJ6MDNmVXFSSWlGSVhkRlNxWDhCYTM5SWtReHVQMm5wZGR2YzBta0IxMFQ4SFlFbEhCOFhGVnB2V0R1LS16Q1U3NzB0dGJWN3QyUktEalhB?oc=5",
+      "source": "Maryland Daily Record",
+      "published": "2026-12-04T18:19:29+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "DC Open House List for This Weekend: December 4, 2026",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQa3lBSThCZ3g5VEs1NXNXZGtXbnN5TExFNWxGaTdDVmQ3YmhFNjF1WjJBS1FTM2FfcF9Fbzh6Q2dsc2otXzNKLVFZM0xib3J1bnpRMFo1QVNyaTZFbFN5aFRKT0VrTjhTZkd5SDNXbU41bkp1MlM0R0VZQVZWUjR6dW1EUjFHT1FPNWlUb1pyTlJ3YlA3?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-04T15:45:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Alley Cats",
       "url": "https://washingtoncitypaper.com/article/797692/alley-cats/",
       "source": "Washington City Paper",
       "published": "2026-12-03T16:50:33+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Metro tries positive reinforcement on fare evaders",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB0VzdtNnhvVzdlVDJsdHdiUFdsN3h1ZlRpNzB1TjBMbmtkblg1ZlhkUE5tMHJ4T2JSN1c3LWpKaE5qUjQ4T1pXLWNWczZvV3hmUi1KaXpHcGd1UEJmZ0ozOERxYUl6cDV0RXc?oc=5",
+      "source": "City Cast DC",
+      "published": "2026-12-02T12:02:32+00:00",
       "smd_match": false,
       "also": []
     },
@@ -36,10 +81,34 @@
       ]
     },
     {
+      "title": "From Sidewalk Fittings to a Studio: Elle’s Fashion Journey",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSXFZNkxzTTF6NFhaNlJpdXBwZFBnQ0RhS0F1T0l0MVlVSG4yU0FtaHI0QWNXWlg5VTNRLUxqX3ZNZ1NvdmNvUzZ5aE1DTXNaOUt6UGtQb0tvN2VIUzhuUlhDV0w1WW9mZnBqR1JoSXQwYUJMcFQtSlpuem1JWEMxQUFnMnBnMXVITVluMkNxODQyaGVIV3lB?oc=5",
+      "source": "The Washington Informer",
+      "published": "2026-12-01T05:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "The Hit List: New DC Restaurants To Try Right Now",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTVZaWmR6eGota3g4RXZrbExoc3U2WjVCMjBub3RNVVRlazRwbHBndnJiLXVMOVVGZkVqVEs4TEpwZTBJZXJuamlKTmxWRGFMLWRsdHpfMWFmWk5Zay1SSWtzV0JCdFhLaDBBc0tMVm1rR2hpa1c2UU5iVXF3QUlUbUZmYW95ZWVXbVlfbDNNOXkxTmIzLWpraTBITQ?oc=5",
       "source": "The Infatuation",
       "published": "2026-11-30T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Shaw’s Dragon-Slayer Sandwich Stand Burns Out — And More D.C. Closures",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQekFuSm1qdnBuZ2NRRV9pWnJVNEZYcHhnVnA3VHVxZ2ZGWldmdDlwTGVHaFFnbFpNWS1xYUM1dkF6LU9KV2tBM2JvUG9lcjQxeXUxNGZudFI5VXpLSnZudVJaaHZDSUtkOVJtZVBiLW1HZGJaXzhhM09MVmYza3UwRm94X055cmRkWktTamMyaw?oc=5",
+      "source": "Eater DC",
+      "published": "2026-11-24T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "D.C. Police Launch E-Vehicle Safety Initiative Amid Student Concerns",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUW9xT0phbGVDTzRXN0drdVowT0hvN0ZkSVdJTmpXQ1MzbTE1SjJDSVF3TzN5N3BFUGVZakFwdUpaMHRwMlloZm45Z3h5RTV0ZURES2IwbDFMTFhGaWUyLWpNaFpkb05BOFdfZk9QOHpPVkJJZ01iX0NpajhqMGlmX3Rvb1h4UERvODcwRGhweVBQaU9TUmRMMm5rZUFWb2p5MEtTNm5RS0Zndw?oc=5",
+      "source": "Howard University News Service",
+      "published": "2026-11-23T06:55:35+00:00",
       "smd_match": false,
       "also": []
     },
@@ -60,6 +129,14 @@
       "also": []
     },
     {
+      "title": "Smoke reported at construction site outside Metro Center prompts DC Fire response",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZHJfT2RmRGxOX0xIYS1hTXYyeVhKQzMzTTJubXFGR2otWUFlZ2VCRU9xbTR0RU5mTjJPbzBfTjRUZVRiQi1ycE10X2Fyb0tlLWk2bHZJMldyakNIdXh0MHZOU1NzYlpCMzRqclY0elp6eFNZODJjSmhSbnN5MTJSNkFuak00TmxPT1pZczg2a2JOSVVtM0Y5SWdUaW5QaURmUWRLQWwzbUxWT3lQdW9GSnotV3I5Uk1NeFh2WWVZaDZ4bU5kZkRrWGt6aHVDNEpqSVZNetIB2gFBVV95cUxPbnQ2cGV1R1Nhb2QwQkpKS01Zam9HSEpXeDBNOWpWbzU1elhwVHRwUHdwR0hUS0tzYWVpUl9jb0Q2b3J2UjMtekc4eHc4bWlQR3NDYi1IdnRpUkZZZG8zcW1ENzNBdmFoNnhHd1gtTlBhRnZzSVV5MWpycXFyLTBhdWU2TVp6T2F1RmVJSVVXdG16NFZpOGRIbldwTlktOHh4a015VXRPXzhLRnhrYjhyaTRyUUNFOUFXZllSRVBIaGJMTUdJdml2cGx0MUtVNHNhOTRFbHZTaDhjdw?oc=5",
+      "source": "DC News Now",
+      "published": "2026-11-22T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Save The Music brings DJing and production training to Columbia Heights students",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT1RXMzVhWUtDcmEwOWJ1R0FvcE5HX0pCVVo5NW1vSndhUGtqZlF0Z1BNZG1HaTVIdks0ZnFxbnBsUE9TY3AzcklyS1lPbGp1OFVpdXpUd2plVnNsMFU1SFZYWFlQM0ZsUDlYWElrX2ZXZWJUU1ZxUTAxSTlBUnN3SjhRU00tSXpHWlFjaUI5anRUUkRGNjNsNHJrNURBNlFBM0d3QzFTYUtZOVN4Z0NqcGt2WVJ6TUJ3SWxrUkF3?oc=5",
       "source": "WJLA",
@@ -68,106 +145,60 @@
       "also": []
     },
     {
-      "title": "Where To Eat When You’re Visiting DC",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPaFRyMzVjM3ZScUxOeWZhVUJ0ZU02X3lSMmh4cFlycVNESDEwcUFNM1dzckwyUU9TLUVlMnRTSlcxR1BodWdoM1NvTkRUSzFwMllqMllEM2lNNzNQRE9SdEhwaUswOVdTNTMxSTRiV2RqcHpmWS1xWGtXS25jaVJZeHdYVzk?oc=5",
-      "source": "The Infatuation",
-      "published": "2026-11-19T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "11 Perfect Spots to Watch the Washington Spirit Final",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQa3AtLUswNjZhdHVPVkVKTzBpdm40VXJNa013VG5iQ3RxejNRUGFhN3lmbWtzcTRHVTRlMVZteWZXQ3VsckpJcGc4Z1lKaWRJLVAxY3NxLUN5VEF4VExHUDlrNl9tTGg4NFQ0a0c3Y2cybXJQOXhiMW9uVFdkcVJzY3NVd3dZdw?oc=5",
-      "source": "City Cast DC",
-      "published": "2026-11-19T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "What's being done about the shootouts in DC's LeDroit Park neighborhood?",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONER3YnBEU0ZRMnFFTHU4a09YUkx3OEpRQ3VwYVItemdnM2sxNlhPOW50M2xqd0dSR1VTNlRkRm1xNTdvOTJQUVg1UUN0OHpSeHpsQTNXNkh5YVAwRjhPZkJKRXBEVS1KUFVqcFVuZ0lyZGhCWVJfTzFPTEEyR1hKc3dva0VRVW5JWEdUcGlMdlAxMkJkLVlFQ1Y0QnhjN3B6SVdEaTRVNERuNTc3b0JMcWFyYWdRVUVxZGF5eElmd3NMUnYwWHAwdXIzZ1VoWjRUaTdxbnlzeGVQMHBCRGlB?oc=5",
-      "source": "WUSA9",
-      "published": "2026-11-18T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
+      "title": "The Bodega at 13th and Park is Coming Back!",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRHgxZFltRmJCWEhwSElLUFBVTnBRYXRrZFlZd05HNHM3Y09kY010Mzg1TG1idXFpQ2RMZi1fWkt6UU1tSHJENjJzOGR2Z3BJaVl0WWZrNmk2OGQyUmJoN0Utb056YWF5aHVZOUtkRkt6Tlc2SjA3dnJVM3MwM21PSTNBNXNYaExQaHk0a0VBV1Fnc3pDcm1Z?oc=5",
       "source": "PoPville",
-      "published": "2026-11-17T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "“DC Punk Rock Flea Market & Food Drive is this Saturday!”",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPcUJOMldTVnZ0V3BtNFJhRlg3ZUZZd0txeExsYi1MYUhDZXN6X011MTlCZ3hLSkMzeXdlSS1ENldtdDFvRHQzdUQycUpkYVAzSU1rNzVvbHlmTG1nUUsyRDlEUjJsbUtrUFJRWGt1UUNlaGFwdU1vVUVibGk4azFfREpjN1NySm1YeFF1b2Z2cw?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-17T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Johnson vs Columbia - Boys Middle School Football 11/12/2026 | Watch Live & On Demand",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTzhLTVhjZ0VzbWlnQlNMcWp3cjNYVzBpYjV2UEVZMExDQ0ZDUTUtUjg2WlEtRHRNbW9zMXlDMjQ4Ymhzcl8zcHpLYUJ5alFob0FKanRHQ0k4bmpwV1JpazN5MmtRTGdTNG1NdHdkQ1hDOXFwSndGN1ZhZ2NOQ0JOVHZIVTBjWmNw?oc=5",
-      "source": "NFHS Network",
-      "published": "2026-11-12T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Columbia Heights prepares for stabilization and sobering center",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRnFVVUt4OFZzQnJsd2RoT05vZnZoNWM0MTZLLTRNSHAzZmFzSnF0ZGdldWpreFJfc0FNSDlVOFZ6NTgwTTBrUk8tc0Q1M3A5SmRMUGVoQWZKTGtzdERwdFFGZ2J1ZkJOaWpSNmZvclBYVTMxTGlrZV9QMW9mSnZ6U2Z3Yzkxdkd6UEduY0JYbkVGSVZhRkdGeTZkVi1HQ256QXM0?oc=5",
-      "source": "Street Sense Media",
-      "published": "2026-11-10T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Woodley Park, Columbia Heights Metro stations break record during DC’s PorchFest",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNDVsdGVSX0U1d1NoZjRQTmF2NTdkZWthUmpVeENubmVtUDY2VUMxc2xJQ1dfLVZYQkMyc0JXRjBPckZyT2t1RjliN2VEZm9PMXBSM3EteHFBdlMwMjU4RUJTUGdiYTE4MnJSUFFZVFJSNE12c1hPcWFYRGNLWHlCc2pDTTg2YU00R0dFb0xrM3ZuUS1LbjlOd1RHOXhRV1ozczNGTWRtMXZRVF9nMUtSdF8zcHZVQdIBuwFBVV95cUxNdHhzM3VBbDBDRFpvX2RaTURKZHkwZVN5S3BYbnNxcGtCNmhhXzFid0phMzFreEhYVG9PR2loa1BIdGhWX0V4RXZjZFIyUFZTbGhOcmZ3V0hfNTFfUnMxWmhaZ0FvalV3V2l3R0hleVNUcExYTl90Z0tKQnNvRWVZTU1abjVCUnAxMVpxNnBFR0FRS2pWRW9QRDg3Zy1Tenk1dTYzZG9jX1BrQzNTNldiUEcwX2RzQmNaLWRR?oc=5",
-      "source": "DC News Now",
-      "published": "2026-11-10T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Columbia Heights multifamily building with Amazon financing headed to foreclosure auction",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaThoaUQ5QldpMWhYLVZmeFpldk1FNm5oY2FkVmJBQjkyRE1pS19nTXRnNWFLeUh0b3BJLWtGdlZfMXZvXzY4NVpjdVZnTnE0dU9wWUFxeDB2TGJIczBOc0NSajhQUFNjdExKQTZMeGtDbXpkRF8ybEIwUDlyeXBPRDZROGRjOWlYUm1lTG1DNndUcGltWUJWdG5FTnZGeDBnczM3VDVjdzE?oc=5",
-      "source": "The Business Journals",
-      "published": "2026-11-06T08:00:00+00:00",
+      "published": "2026-11-20T08:00:00+00:00",
       "smd_match": false,
       "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 22,
-    "open": 6,
+    "total": 25,
+    "open": 8,
     "overdue": 0,
     "top_types": [
+      {
+        "type": "Bulk Collection",
+        "count": 6
+      },
       {
         "type": "Dc Health Rodent & Vector Control",
         "count": 5
       },
       {
-        "type": "Bulk Collection",
-        "count": 5
+        "type": "Parking Enforcement",
+        "count": 4
       },
       {
-        "type": "Parking Enforcement",
+        "type": "Scheduled Yard Waste",
         "count": 3
       },
       {
         "type": "Dead Animal Collection",
         "count": 2
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "3200 block of 13th Street NW",
+        "date": "2026-12-04T20:13:28+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Park Road NW",
+        "date": "2026-12-04T18:00:30+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Scheduled Yard Waste",
+        "location": "1100 block of Lamont Street NW",
+        "date": "2026-12-04T16:10:55+00:00",
+        "status": "Open"
+      },
       {
         "type": "Parking Enforcement",
         "location": "1300 block of Park Road NW",
@@ -197,24 +228,6 @@
         "location": "1200 block of Kenyon Street NW",
         "date": "2026-12-03T15:29:04+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-03T13:49:53+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Dead Animal Collection",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-03T03:45:57+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Illegal Dumping",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-01T19:30:12+00:00",
-        "status": "Closed"
       }
     ]
   },
