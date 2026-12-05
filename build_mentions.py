@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""
+"In the News" feed builder: stories that quote or mention Commissioner Anthony Thomas-Davis.
+
+Searches Google News and the local outlets in config.json, opens each new story, confirms it is about
+him (not someone else with the same name), and pulls out his quote when there is one. Results are kept
+as a growing archive in docs/mentions.json, which the Newsroom code block reads.
+
+Run locally:   python build_mentions.py
+Test offline:  python build_mentions.py --fixtures tests/fixtures --out /tmp/mentions.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote_plus
+
+import feedparser
+
+import build_feed as bf
+from build_feed import strip_html, norm_title, is_blocked
+
+ROOT = Path(__file__).resolve().parent
+OUTPUT_PATH = ROOT / "docs" / "mentions.json"
+NOW = datetime.now(timezone.utc)
+
+OPEN_Q = "“\"«"
+CLOSE_Q = "”\"»"
+SAY = r"(?:said|says|told|added|explained|noted|argued|wrote|asked|stated|according to)"
+
+
+# =============================================================================
+# Finding him in a story
+# =============================================================================
+
+def name_res(mcfg: dict):
+    full = [re.compile(re.escape(n).replace(r"\-", r"[-‐–\s]?"), re.I) for n in mcfg["full_names"]]
+    short = [re.compile(r"\b" + re.escape(n).replace(r"\-", r"[-‐–]") + r"\b", re.I) for n in mcfg["short_names"]]
+    return full, short
+
+
+def is_about_him(text: str, mcfg: dict) -> bool:
+    """True if the text names him AND mentions his role or neighborhood (ANC, Commissioner, Columbia Heights…).
+    The context check keeps out other people with the same name, such as an unrelated obituary."""
+    full, short = name_res(mcfg)
+    if not any(r.search(text) for r in full + short):
+        return False
+    t = text.lower()
+    return any(c.lower() in t for c in mcfg["context_words"])
+
+
+def _quoted_spans(p: str) -> list[str]:
+    spans = re.findall(r"[“\"]([^“”\"]{12,}?)[”\"]", p)
+    return [s.strip() for s in spans if len(s.split()) >= 4]
+
+
+def find_quote(paragraphs: list[str], mcfg: dict) -> str | None:
+    """Return his words if a paragraph attributes a quotation to him, else None."""
+    full, short = name_res(mcfg)
+    names = full + short
+    for i, p in enumerate(paragraphs):
+        if not any(r.search(p) for r in names):
+            continue
+        spans = _quoted_spans(p)
+        if spans:
+            # The attribution must sit next to the quote: "… ," Thomas-Davis said / Thomas-Davis said, "…"
+            for r in names:
+                for m in r.finditer(p):
+                    near = p[max(0, m.start() - 60): m.end() + 60]
+                    if re.search(SAY, near, re.I) or re.search(r"[:,]\s*[“\"]", p[m.end(): m.end() + 25]):
+                        return max(spans, key=len)
+        # "Thomas-Davis said:" followed by a quotation in the next paragraph
+        if re.search(SAY + r"\s*[:,]?\s*$", p.strip(), re.I) and i + 1 < len(paragraphs):
+            nxt = _quoted_spans(paragraphs[i + 1])
+            if nxt:
+                return max(nxt, key=len)
+    return None
+
+
+def trim_words(s: str, n: int) -> str:
+    w = s.split()
+    s = " ".join(w[:n]).rstrip(",;:")
+    return s + ("…" if len(w) > n else "")
+
+
+def article_paragraphs(html_bytes: bytes) -> list[str]:
+    s = html_bytes.decode("utf-8", "replace")
+    s = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", s)
+    paras = [strip_html(m) for m in re.findall(r"(?is)<p[^>]*>(.*?)</p>", s)]
+    return [p for p in paras if len(p) > 30]
+
+
+# =============================================================================
+# Sources
+# =============================================================================
+
+def decode_google(url: str) -> str | None:
+    """Google News links are redirects; turn them into the publisher's own URL."""
+    if bf.FIXTURES is not None or "news.google.com" not in url:
+        return url if "news.google.com" not in url else None
+    try:
+        from googlenewsdecoder import gnewsdecoder
+        r = gnewsdecoder(url, interval=1)
+        return r.get("decoded_url") if r.get("status") else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def candidates(cfg: dict) -> tuple[list[dict], list[str]]:
+    ncfg, mcfg = cfg["news"], cfg["mentions"]
+    feeds = [{"name": "Google News", "google": True,
+              "url": "https://news.google.com/rss/search?q=" + quote_plus(q) + "&hl=en-US&gl=US&ceid=US:en"}
+             for q in mcfg["google_news_queries"]]
+    feeds += [f for f in ncfg["direct_feeds"] if f.get("name") != "ANC 1A"] + mcfg.get("extra_feeds", [])
+    out, errors = [], []
+    for feed in feeds:
+        try:
+            parsed = feedparser.parse(bf.http_get(feed["url"], kind="bytes"))
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{feed['name']}: {e}")
+            continue
+        for e in parsed.entries:
+            title, link = strip_html(e.get("title", "")), e.get("link", "")
+            if not title or not link:
+                continue
+            source, source_url = feed["name"], ""
+            if feed.get("google"):
+                src = e.get("source") or {}
+                source, source_url = src.get("title") or source, src.get("href", "")
+                if title.endswith(f" - {source}"):
+                    title = title[: -len(source) - 3]
+            if is_blocked(source, source_url, link, ncfg):
+                continue
+            body = " ".join([title, strip_html(e.get("summary", "")),
+                             " ".join(strip_html(c.get("value", "")) for c in e.get("content", []) or [])])
+            # Outlet feeds: only stories that name him. Google results already matched the search.
+            if not feed.get("google") and not is_about_him(body, mcfg):
+                continue
+            pp = e.get("published_parsed") or e.get("updated_parsed")
+            published = datetime(*pp[:6], tzinfo=timezone.utc).isoformat() if pp else None
+            out.append({"title": title, "link": link, "source": source, "published": published,
+                        "google": bool(feed.get("google")), "feed_text": body})
+    return out, errors
+
+
+# =============================================================================
+# Build
+# =============================================================================
+
+def build(cfg: dict, previous: dict) -> dict:
+    mcfg = cfg["mentions"]
+    hide = {u.rstrip("/") for u in mcfg.get("hide_urls", [])}
+    archive: dict[str, dict] = {}
+    for it in previous.get("items", []):
+        if it.get("manual"):
+            continue
+        archive[it["key"]] = it
+
+    found, errors = candidates(cfg)
+    checked = 0
+    for c in found:
+        key = norm_title(c["title"])
+        old = archive.get(key)
+        if old and old.get("verified") and old.get("kind") == "quoted":
+            continue                                           # already confirmed with a quote
+        if old and old.get("tries", 0) >= mcfg.get("max_tries", 3):
+            continue                                           # gave up re-checking this one
+        if checked >= mcfg.get("max_articles_per_run", 25):
+            break
+        url = decode_google(c["link"]) if c["google"] else c["link"]
+        item = old or {"key": key, "title": c["title"], "source": c["source"], "published": c["published"],
+                       "first_seen": NOW.isoformat(), "tries": 0}
+        item["url"] = url or item.get("url") or c["link"]
+        item["tries"] = item.get("tries", 0) + 1
+        paras, fetched = [], False
+        if url:
+            checked += 1
+            try:
+                paras = article_paragraphs(bf.http_get(url, kind="bytes"))
+                fetched = bool(paras)
+            except Exception:  # noqa: BLE001
+                fetched = False
+            time.sleep(0 if bf.FIXTURES else 1)
+        text = " ".join(paras) if fetched else c["feed_text"]
+        if not is_about_him(text, mcfg):
+            if fetched:
+                archive.pop(key, None)                         # opened it: it's someone else, or he isn't in it
+                continue
+            if not is_about_him(c["feed_text"], mcfg):
+                continue
+        quote = find_quote(paras, mcfg) if fetched else find_quote([c["feed_text"]], mcfg)
+        item.update({
+            "kind": "quoted" if quote else "mentioned",
+            "quote": trim_words(quote, mcfg.get("quote_max_words", 35)) if quote else None,
+            "verified": fetched,
+        })
+        archive[key] = item
+
+    items = [i for i in archive.values() if i.get("url", "").rstrip("/") not in hide]
+    for m in mcfg.get("manual", []):
+        items.append({"key": norm_title(m["title"]), "manual": True, "verified": True,
+                      "kind": "quoted" if m.get("quote") else "mentioned", **m})
+    if not mcfg.get("include_mentions", True):
+        items = [i for i in items if i["kind"] == "quoted"]
+    items.sort(key=lambda i: i.get("published") or i.get("first_seen") or "", reverse=True)
+    if errors and not found:
+        raise RuntimeError("; ".join(errors))
+    if errors:
+        print("  mentions warnings:", "; ".join(errors), file=sys.stderr)
+    return {"items": items[: mcfg.get("max_items", 200)]}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fixtures")
+    ap.add_argument("--out", default=str(OUTPUT_PATH))
+    args = ap.parse_args()
+    if args.fixtures:
+        bf.FIXTURES = Path(args.fixtures).resolve()
+    cfg = json.loads((ROOT / "config.json").read_text())
+    if "mentions" not in cfg:
+        print("::warning title=No mentions settings::Add the \"mentions\" section to config.json.")
+        return 0
+    out = Path(args.out)
+    previous = {}
+    if out.exists():
+        try:
+            previous = json.loads(out.read_text())
+        except Exception:  # noqa: BLE001
+            previous = {}
+    print("Building mentions.json …")
+    result = {"generated_at": NOW.isoformat(), "person": cfg["mentions"]["full_names"][0]}
+    try:
+        result.update(build(cfg, previous))
+        result["status"] = {"ok": True}
+        q = sum(1 for i in result["items"] if i["kind"] == "quoted")
+        print(f"  mentions: ok ({len(result['items'])} stories, {q} with a quote)")
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning title=In the News did not refresh::{str(e)[:500]}")
+        result["items"] = previous.get("items", [])
+        result["status"] = {"ok": False, "stale_since": previous.get("status", {}).get("stale_since") or previous.get("generated_at")}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2, ensure_ascii=False))
+    print(f"Wrote {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,138 @@
+<!-- VERSION: Dec 4, 2026, v1.0. "In the News" feed for the Newsroom page. -->
+<!-- ===== Paste into ONE Code Block (HTML mode) on the Newsroom page. Turn "Display Source" off.
+     Stories are gathered automatically every 3 hours by the ch-news-widget repository (build_mentions.py)
+     and read from docs/mentions.json on GitHub Pages. To hide a story or add one by hand, edit the
+     "mentions" section of config.json in that repository. ===== -->
+<style>
+.atd-itn { --itn-navy: #31466D; --itn-ink: #1F2A44; --itn-muted: #4A5568; --itn-red: #D81E1E; --itn-rule: #DADDE6; --itn-wash: #F4F6FA;
+  font-family: "Public Sans", "Helvetica Neue", Arial, sans-serif !important; color: var(--itn-ink); max-width: 1000px; margin: 0 auto; }
+.atd-itn *, .atd-itn *::before, .atd-itn *::after { box-sizing: border-box; }
+.atd-itn .atd-itn-kicker { margin: 0 0 10px !important; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--itn-red) !important; font-family: inherit !important; }
+.atd-itn h2.atd-itn-h { margin: 0 0 14px !important; font-family: "Libre Baskerville", Georgia, serif !important; font-weight: 400 !important; font-size: clamp(28px, 2.6vw + 14px, 42px) !important; line-height: 1.15 !important; color: var(--itn-navy) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.atd-itn .atd-itn-rule { width: 64px; height: 14px; margin: 0 0 18px; background: linear-gradient(to bottom, var(--itn-red) 0 5px, transparent 5px 9px, var(--itn-red) 9px 14px); }
+.atd-itn p.atd-itn-lead { margin: 0 0 26px !important; max-width: 720px; font-size: 18px; line-height: 1.6; color: var(--itn-muted) !important; }
+.atd-itn-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.atd-itn-filters li { margin: 0; padding: 0; }
+.atd-itn-filters li::before { display: none !important; }
+.atd-itn button.atd-itn-chip { font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1.5px solid var(--itn-navy); background: #fff; color: var(--itn-navy) !important; letter-spacing: 0; text-transform: none; }
+.atd-itn button.atd-itn-chip[aria-pressed="true"] { background: var(--itn-navy); color: #fff !important; }
+.atd-itn button.atd-itn-chip:focus-visible, .atd-itn a:focus-visible, .atd-itn .atd-itn-more:focus-visible { outline: 3px solid var(--itn-red); outline-offset: 2px; }
+.atd-itn .atd-itn-count { font-weight: 400; opacity: .8; }
+.atd-itn h3.atd-itn-year { margin: 30px 0 4px !important; font-family: "Public Sans", Arial, sans-serif !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--itn-muted) !important; }
+.atd-itn ul.atd-itn-list { list-style: none !important; margin: 0 !important; padding: 0 !important; border-top: 1px solid var(--itn-rule); }
+.atd-itn ul.atd-itn-list > li { margin: 0 !important; padding: 22px 0 !important; border-bottom: 1px solid var(--itn-rule); }
+.atd-itn ul.atd-itn-list > li::before { display: none !important; }
+.atd-itn .atd-itn-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; font-size: 14px; color: var(--itn-muted) !important; }
+.atd-itn .atd-itn-src { font-weight: 700; color: var(--itn-ink) !important; }
+.atd-itn .atd-itn-badge { display: inline-block; padding: 2px 9px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--itn-red); color: #fff !important; }
+.atd-itn .atd-itn-badge--m { background: var(--itn-wash); color: var(--itn-navy) !important; border: 1px solid var(--itn-rule); }
+.atd-itn a.atd-itn-title { display: inline; font-family: "Libre Baskerville", Georgia, serif !important; font-size: 21px; line-height: 1.4; color: var(--itn-navy) !important; text-decoration: none !important; }
+.atd-itn a.atd-itn-title:hover { text-decoration: underline !important; text-decoration-color: var(--itn-red) !important; text-underline-offset: 4px; }
+.atd-itn .atd-itn-ext { display: inline-block; width: .7em; height: .7em; margin-left: 6px; vertical-align: .05em; }
+.atd-itn blockquote.atd-itn-q { margin: 14px 0 0 !important; padding: 2px 0 2px 18px !important; border-left: 4px solid var(--itn-red) !important; background: none !important; }
+.atd-itn blockquote.atd-itn-q p { margin: 0 0 4px !important; font-size: 17px !important; line-height: 1.6 !important; font-style: italic; color: var(--itn-ink) !important; }
+.atd-itn blockquote.atd-itn-q cite { font-style: normal; font-size: 14px; font-weight: 700; color: var(--itn-muted) !important; }
+.atd-itn .atd-itn-more { display: inline-flex; align-items: center; justify-content: center; margin: 26px 0 0; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0;
+  background: var(--itn-red); color: #fff !important; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.atd-itn p.atd-itn-note { margin: 26px 0 0 !important; font-size: 14px; line-height: 1.6; color: var(--itn-muted) !important; }
+.atd-itn p.atd-itn-note a { color: var(--itn-navy) !important; text-decoration: underline !important; }
+.atd-itn .atd-itn-empty { padding: 26px; border-radius: 12px; background: var(--itn-wash); color: var(--itn-muted); font-size: 16px; }
+.atd-itn .atd-itn-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .atd-itn a.atd-itn-title { font-size: 19px; }
+  .atd-itn button.atd-itn-chip { font-size: 14px; padding: 0 14px; }
+  .atd-itn .atd-itn-more { width: 100%; }
+}
+</style>
+
+<section class="atd-itn" id="atd-itn" aria-labelledby="atd-itn-h" data-feed="https://athomas-davis.github.io/ch-news-widget/mentions.json">
+  <p class="atd-itn-kicker">In the news</p>
+  <h2 class="atd-itn-h" id="atd-itn-h">Commissioner Thomas-Davis in the news</h2>
+  <div class="atd-itn-rule" aria-hidden="true"></div>
+  <p class="atd-itn-lead">Stories from local and regional outlets that quote or mention Commissioner Anthony Thomas-Davis, gathered automatically and updated throughout the day.</p>
+  <ul class="atd-itn-filters" aria-label="Filter stories">
+    <li><button type="button" class="atd-itn-chip" data-f="all" aria-pressed="true">All <span class="atd-itn-count"></span></button></li>
+    <li><button type="button" class="atd-itn-chip" data-f="quoted" aria-pressed="false">Quoted <span class="atd-itn-count"></span></button></li>
+    <li><button type="button" class="atd-itn-chip" data-f="mentioned" aria-pressed="false">Mentioned <span class="atd-itn-count"></span></button></li>
+  </ul>
+  <div id="atd-itn-body" aria-live="polite"><p class="atd-itn-empty">Loading stories…</p></div>
+  <p class="atd-itn-note" id="atd-itn-note">Quotes are short excerpts; read the full story at the source. Inclusion doesn’t mean the Commissioner endorses an outlet or its coverage. Know of a story we missed? Email <a href="mailto:1A06@anc.dc.gov">1A06@anc.dc.gov</a>.</p>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('atd-itn');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+  var PAGE = 8;
+  var body = document.getElementById('atd-itn-body');
+  var note = document.getElementById('atd-itn-note');
+  var chips = root.querySelectorAll('.atd-itn-chip');
+  var ICON = '<svg class="atd-itn-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2H10v5.5M10 2 2.5 9.5"/></svg>';
+  var items = [], filter = 'all', shown = PAGE, updated = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : '#'; }
+  function when(it) { return it.published || it.first_seen || ''; }
+  function fmt(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+
+  function list() { return items.filter(function (i) { return filter === 'all' || i.kind === filter; }); }
+
+  function render() {
+    var L = list();
+    chips.forEach(function (c) {
+      var f = c.getAttribute('data-f');
+      var n = f === 'all' ? items.length : items.filter(function (i) { return i.kind === f; }).length;
+      c.querySelector('.atd-itn-count').textContent = '(' + n + ')';
+      c.setAttribute('aria-pressed', String(f === filter));
+    });
+    if (!L.length) { body.innerHTML = '<p class="atd-itn-empty">No stories in this view yet.</p>'; return; }
+    var html = '', year = null, open = false;
+    L.slice(0, shown).forEach(function (it) {
+      var y = (when(it) || '').slice(0, 4);
+      if (y !== year) {
+        if (open) html += '</ul>';
+        html += '<h3 class="atd-itn-year">' + esc(y || 'Earlier') + '</h3><ul class="atd-itn-list">';
+        year = y; open = true;
+      }
+      var badge = it.kind === 'quoted' ? '<span class="atd-itn-badge">Quoted</span>' : '<span class="atd-itn-badge atd-itn-badge--m">Mentioned</span>';
+      html += '<li><p class="atd-itn-meta">' + badge + '<span class="atd-itn-src">' + esc(it.source) + '</span>' +
+        (when(it) ? '<span>' + esc(fmt(when(it))) + '</span>' : '') + '</p>' +
+        '<a class="atd-itn-title" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener">' + esc(it.title) + ICON +
+        '<span class="atd-itn-vh"> (' + esc(it.source) + ', opens in a new tab)</span></a>' +
+        (it.quote ? '<blockquote class="atd-itn-q"><p>“' + esc(it.quote) + '”</p><cite>Anthony Thomas-Davis</cite></blockquote>' : '') +
+        '</li>';
+    });
+    if (open) html += '</ul>';
+    if (L.length > shown) html += '<button type="button" class="atd-itn-more">Show more stories (' + (L.length - shown) + ')</button>';
+    body.innerHTML = html;
+    var more = body.querySelector('.atd-itn-more');
+    if (more) more.addEventListener('click', function () {
+      var first = shown; shown += PAGE; render();
+      var links = body.querySelectorAll('a.atd-itn-title');
+      if (links[first]) links[first].focus();
+    });
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { filter = c.getAttribute('data-f'); shown = PAGE; render(); });
+  });
+
+  fetch(root.getAttribute('data-feed'), { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      items = (d.items || []).filter(function (i) { return i && i.title && i.url; });
+      updated = d.generated_at;
+      render();
+      if (updated) {
+        var s = document.createElement('span');
+        s.textContent = ' Last checked ' + new Date(updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.';
+        note.appendChild(s);
+      }
+    })
+    .catch(function () {
+      body.innerHTML = '<p class="atd-itn-empty">Stories couldn’t load right now. Please try again later, or see the latest coverage on <a href="https://news.google.com/search?q=%22Anthony%20Thomas-Davis%22" target="_blank" rel="noopener">Google News</a>.</p>';
+    });
+})();
+</script>

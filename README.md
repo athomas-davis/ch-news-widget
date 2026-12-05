@@ -85,3 +85,28 @@ You can place it on more than one page, but only one copy per page.
 - Building permits: `FEEDS/DCRA/FeatureServer/4` (Building Permits – Last 30 Days), from DOB
 - Business licenses: `FEEDS/DCRA/FeatureServer/13` (Basic Business License Points), from DLCP
 - SMD boundary: `DCGIS_DATA/Administrative_Other_Boundaries/MapServer/55` (Single Member District – 2023)
+
+---
+
+## In the News (stories that quote or mention the Commissioner)
+
+`build_mentions.py` runs right after the neighborhood feed, every 3 hours, and writes `docs/mentions.json`. The Newsroom code block (`widget/newsroom-in-the-news.html`) reads it.
+
+**How stories are found and checked**
+1. Google News searches for his name (`mentions.google_news_queries`), plus the outlet feeds already listed under `news.direct_feeds` and `mentions.extra_feeds`.
+2. Each new story is opened and read. It is kept only if it names him **and** mentions his role or neighborhood (`context_words`, such as ANC, Commissioner, Columbia Heights). That keeps out other people with the same name.
+3. If a quotation in the story is attributed to him ("…," Thomas-Davis said), the story is marked **Quoted** and his words are saved (up to 35 words). Otherwise it is marked **Mentioned**.
+4. Paywalled stories that can't be opened are kept as **Mentioned**, based on the search result, and are re-checked up to 3 times.
+
+`mentions.json` is an archive: stories stay even after Google stops listing them, so the page builds up over time.
+
+| Setting (`config.json` → `mentions`) | What it does |
+|---|---|
+| `include_mentions` | `true` shows Quoted and Mentioned stories. `false` shows Quoted only. |
+| `hide_urls` | Story links to leave off the page (a wrong match, or a story you'd rather not feature). |
+| `manual` | Stories to add by hand, for example a TV interview: `{"title": "…", "url": "https://…", "source": "WJLA", "published": "2025-09-24", "quote": "optional"}` |
+| `google_news_queries` | The searches. Add a variation if a story is missed. |
+| `extra_feeds` | More outlet RSS feeds to scan for his name. |
+| `quote_max_words` | Longest quote excerpt shown. |
+
+**Add to the Newsroom:** paste `widget/newsroom-in-the-news.html` into one Code Block on the Newsroom page and turn off Display Source.

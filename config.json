@@ -104,5 +104,52 @@
     "window_days": 7,
     "top_types": 5,
     "recent_items": 8
+  },
+  "mentions": {
+    "full_names": [
+      "Anthony Thomas-Davis",
+      "Anthony Thomas Davis"
+    ],
+    "short_names": [
+      "Thomas-Davis"
+    ],
+    "context_words": [
+      "ANC",
+      "Advisory Neighborhood",
+      "Commissioner",
+      "Columbia Heights",
+      "1A06",
+      "Ward 1",
+      "Single Member District",
+      "Single-Member District"
+    ],
+    "google_news_queries": [
+      "\"Anthony Thomas-Davis\"",
+      "\"Thomas-Davis\" ANC",
+      "\"Thomas-Davis\" \"Columbia Heights\"",
+      "\"Commissioner Thomas-Davis\"",
+      "\"Anthony Thomas Davis\" ANC"
+    ],
+    "extra_feeds": [
+      {
+        "name": "The 51st",
+        "url": "https://51st.news/rss/"
+      },
+      {
+        "name": "Washington Informer",
+        "url": "https://www.washingtoninformer.com/feed/"
+      },
+      {
+        "name": "WTOP",
+        "url": "https://wtop.com/local/dc/feed/"
+      }
+    ],
+    "include_mentions": true,
+    "quote_max_words": 35,
+    "max_articles_per_run": 25,
+    "max_tries": 3,
+    "max_items": 200,
+    "hide_urls": [],
+    "manual": []
   }
 }
