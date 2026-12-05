@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T07:57:29.547295+00:00",
+  "generated_at": "2026-12-05T18:06:26.403143+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -48,10 +48,10 @@
       ]
     },
     {
-      "title": "AI left out part of a D.C. river’s story. Teens helped fill in the rest.",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYnFfaDBQU1FWVHJqejV5eC0wVVZJMGJqSDd4N3hwZ2ZEb0tnYk1uRlhUd3lLVzUxMXFrZ2VRN0Utai1zR0t6b0pvaVJ6MDNmVXFSSWlGSVhkRlNxWDhCYTM5SWtReHVQMm5wZGR2YzBta0IxMFQ4SFlFbEhCOFhGVnB2V0R1LS16Q1U3NzB0dGJWN3QyUktEalhB?oc=5",
-      "source": "Maryland Daily Record",
-      "published": "2026-12-04T18:19:29+00:00",
+      "title": "DCHFA Launches Cornerstone Conversations Podcast to Spotlight Leadership, Innovation, and Community Impact",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNaEJaaVhxNVBuTzhwVGZFVC1QMXNCbERmMzI5VUkyMUNpMHpTcDZyTTZwbHI5TEd3M3RZNlZZcVNVUFd5X1dpU0JmQW13S0pUOU9yRm9qRFpMMkdBOG4waDI1eFphblQyUlZSN2JYUEZqeGRUZ3JReFIyVEtKcWFjR0xNSVoxQTA5cm0zQmN1UWZZV2IxY3k4UEk3SWtyOHd5b09xSDRsUjJURmg0VUdVYnRNQW1oZE5JS0ZCdGc2RG8tX1ZSem5JbUFjTnhwdnBTV0tOaW9UMkMyRW42MFFUdVVPWUR6NmdLWHMyRlRiWWZULUFnbXVuVEtremk5U2paTml6aFhjMA?oc=5",
+      "source": "GlobeNewswire",
+      "published": "2026-12-04T17:52:37+00:00",
       "smd_match": false,
       "also": []
     },
@@ -76,6 +76,14 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB0VzdtNnhvVzdlVDJsdHdiUFdsN3h1ZlRpNzB1TjBMbmtkblg1ZlhkUE5tMHJ4T2JSN1c3LWpKaE5qUjQ4T1pXLWNWczZvV3hmUi1KaXpHcGd1UEJmZ0ozOERxYUl6cDV0RXc?oc=5",
       "source": "City Cast DC",
       "published": "2026-12-02T12:02:32+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "AI left out part of a D.C. river’s story. Teens helped fill in the rest.",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdXEzNUl0bk5CdVFTelBMdmxZRnBsSkJBSVptYU80VE5QWkdiSnBSN3Zyc1BGSDdmblJUZ0VVRWZCUm9zZEN1V0ZxSEk0bWVJdERSVlN1dnh1ZFFFVWpfalpYSHNKNVBmTVZUenBPTzg2M2QwWnNza3Z6TzRieGdfODhwWnJBYWZ6eWFDVWttMWlLRVRPc0o4dENvei13ZlloNWhQOTY0ZVJkQkpnMmEwWXQ1aVRQYjJoM2pNT1d4Zw?oc=5",
+      "source": "The Washington Post",
+      "published": "2026-12-02T11:01:40+00:00",
       "smd_match": false,
       "also": []
     },
@@ -130,7 +138,12 @@
       "source": "WJLA",
       "published": "2026-11-22T08:00:00+00:00",
       "smd_match": false,
-      "also": []
+      "also": [
+        {
+          "source": "DC News Now",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNREEwbjE1WHNjUlFxQ2dTZWV6c2tNbmJsMFpLcE93c280OTBqOVlsd05kc1FUR3ZCRXY2V2tiQ0Fnbm9fSjl5eThGR2VqYTBubFlMLWo4N1VEcHRCTjNqcGlCRTNmcGVjZmRmaGxlYWFIS29zMEU2VTBmZ1lqTlV2a3R4Um1od0x1Z0JCcy1Kb0hwNGZ0dlgtcFNQZHZ0MG9CTVc2ZHEtOExZb0lqOHlndmRWdkVGQdIBuwFBVV95cUxQcmMybFN3QVh2VWx2allsOFM0Y1k4SG5qeVp0SUFrR3BuTGJUVDRXOUtWa0hRdEJQX29sSmxjUEF1X0xTd0prdkFYY1pCWmNjaFJkbU9RaXdyVFVDcTVySlVNNHhnS0p1bWE2REZFN3JZNTh0cVhtT2R0X09haDZsQjI0Yy1IZkNteXFCb1hIMm1MVzB3NXVSY1VZU0VmaTZGQTZKWjhpYl9DMVNEOU5iSnl6MFAzUUs4anNZ?oc=5"
+        }
+      ]
     },
     {
       "title": "Smoke reported at construction site outside Metro Center prompts DC Fire response",
@@ -147,32 +160,24 @@
       "published": "2026-11-20T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "The Bodega at 13th and Park is Coming Back!",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRHgxZFltRmJCWEhwSElLUFBVTnBRYXRrZFlZd05HNHM3Y09kY010Mzg1TG1idXFpQ2RMZi1fWkt6UU1tSHJENjJzOGR2Z3BJaVl0WWZrNmk2OGQyUmJoN0Utb056YWF5aHVZOUtkRkt6Tlc2SjA3dnJVM3MwM21PSTNBNXNYaExQaHk0a0VBV1Fnc3pDcm1Z?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-20T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 26,
-    "open": 9,
+    "total": 24,
+    "open": 8,
     "overdue": 0,
     "top_types": [
       {
-        "type": "Bulk Collection",
-        "count": 7
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
+        "type": "Parking Enforcement",
         "count": 5
       },
       {
-        "type": "Parking Enforcement",
+        "type": "Bulk Collection",
+        "count": 5
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
         "count": 4
       },
       {
@@ -185,6 +190,12 @@
       }
     ],
     "recent": [
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Irving Street NW",
+        "date": "2026-12-05T16:02:21+00:00",
+        "status": "Closed"
+      },
       {
         "type": "Bulk Collection",
         "location": "3200 block of 13th Street NW",
@@ -225,12 +236,6 @@
         "type": "Bulk Collection",
         "location": "1000 block of Park Road NW",
         "date": "2026-12-03T18:56:53+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Leaf  Collection Missed",
-        "location": "1100 block of Lamont Street NW",
-        "date": "2026-12-03T17:30:02+00:00",
         "status": "Open"
       }
     ]
