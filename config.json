@@ -107,8 +107,7 @@
   },
   "mentions": {
     "full_names": [
-      "Anthony Thomas-Davis",
-      "Anthony Thomas Davis"
+      "Anthony Thomas-Davis"
     ],
     "short_names": [
       "Thomas-Davis"
@@ -125,10 +124,8 @@
     ],
     "google_news_queries": [
       "\"Anthony Thomas-Davis\"",
-      "\"Thomas-Davis\" ANC",
       "\"Thomas-Davis\" \"Columbia Heights\"",
-      "\"Commissioner Thomas-Davis\"",
-      "\"Anthony Thomas Davis\" ANC"
+      "\"Commissioner Thomas-Davis\""
     ],
     "extra_feeds": [
       {
@@ -150,6 +147,68 @@
     "max_tries": 3,
     "max_items": 200,
     "hide_urls": [],
-    "manual": []
+    "manual": [],
+    "hide_titles": [],
+    "_hide_titles_help": "Add part of a headline here (for example \"Johnny’s All American\") to keep that story off the page for good.",
+    "civic_words": [
+      "council",
+      "resolution",
+      "zoning",
+      "hearing",
+      "testimony",
+      "community",
+      "neighborhood",
+      "neighbors",
+      "residents",
+      "constituents",
+      "public safety",
+      "civic plaza",
+      "plaza",
+      "public space",
+      "public life",
+      "DDOT",
+      "DPW",
+      "DPR",
+      "MPD",
+      "DMPED",
+      "permit",
+      "license",
+      "liquor",
+      "ABCA",
+      "ABRA",
+      "election",
+      "candidate",
+      "ballot",
+      "budget",
+      "housing",
+      "development",
+      "meeting",
+      "agency",
+      "agencies",
+      "District government",
+      "vending",
+      "vendors",
+      "sidewalk",
+      "stabilization",
+      "small business"
+    ],
+    "_civic_words_help": "A story counts only when his name appears next to one of these words or the context_words (his role or neighborhood), in the same paragraph or the one before or after it.",
+    "exclude_title_words": [
+      "obituary",
+      "obituaries",
+      "funeral",
+      "in memoriam",
+      "NFL",
+      "football",
+      "basketball",
+      "baseball",
+      "soccer",
+      "wedding",
+      "engagement announcement"
+    ],
+    "blocked_domain_endings": [
+      ".ai"
+    ],
+    "_blocked_domain_endings_help": "Stories from sites whose address ends this way are skipped (.ai sites are mostly AI-written content farms)."
   }
 }
