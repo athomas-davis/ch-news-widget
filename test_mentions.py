@@ -55,29 +55,47 @@ assert "b-mention" not in {i["url"].split("/")[-1] for i in bm.build(cfg, res)["
 # manual entries work
 cfg["mentions"]["manual"] = [{"title": "TV interview", "url": "https://example.org/tv", "source": "WJLA", "published": "2025-09-24T00:00:00+00:00", "quote": "We need help now."}]
 assert any(i.get("manual") for i in bm.build(cfg, res)["items"])
-# Articles GitHub can't open (blocked or Google link not decoded): trusted only from searches that pair his name with context
-BLOCKED_RSS = """<?xml version="1.0"?><rss><channel>
-<item><title>Some DC Commissioners taking military up on offer - WJLA</title><link>https://example.org/g-blocked</link>
-<source url="https://wjla.com">WJLA</source><pubDate>Wed, 24 Sep 2025 12:00:00 GMT</pubDate></item>
-<item><title>Who needs an election? - The Washington Post</title><link>https://example.org/h-blocked-noctx</link>
-<source url="https://washingtonpost.com">The Washington Post</source><pubDate>Mon, 15 Dec 2025 12:00:00 GMT</pubDate></item>
-<item><title>Betty Charles - Fletcher Funeral Home</title><link>https://example.org/i-funeral</link>
-<source url="https://example.org">Fletcher Funeral Home</source><pubDate>Thu, 24 Jul 2014 12:00:00 GMT</pubDate></item>
+# A search that returns a full page has drifted to other people: keep only items that name him
+LOOSE_RSS = '<?xml version="1.0"?><rss><channel>' + "".join(
+    f'<item><title>NFL legend Thomas Davis story {n} - Sports Site</title><link>https://example.org/nfl-{n}</link>'
+    f'<source url="https://example.org">Sports Site</source><pubDate>Mon, 01 Dec 2026 12:00:00 GMT</pubDate></item>'
+    for n in range(45)) + '</channel></rss>'
+bf.http_get = lambda url, params=None, *, kind="json": LOOSE_RSS.encode() if "news.google.com" in url else (_ for _ in ()).throw(RuntimeError("403"))
+cfg3 = json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text())
+cfg3["news"]["direct_feeds"] = []; cfg3["mentions"]["extra_feeds"] = []
+cfg3["mentions"]["google_news_queries"] = ['"Thomas-Davis" ANC']
+assert bm.build(cfg3, {})["items"] == [], "loose searches must not let other Thomas Davises in"
+# Old unverified items from a looser rule are purged; hide_titles removes a story for good
+old_items = {"items": [{"key": "x", "title": "Thomas Davis Jr. at Notre Dame", "verified": False, "kind": "mentioned", "url": "u"},
+                       {"key": "y", "title": "Plaza story", "verified": True, "kind": "mentioned", "url": "v"}]}
+kept = {i["key"] for i in bm.build(cfg3, old_items)["items"]}
+assert kept == {"y"}, kept
+cfg3["mentions"]["hide_titles"] = ["plaza story"]
+assert bm.build(cfg3, old_items)["items"] == []
+# Relevance: caption-only mentions, passing mentions and .ai sites are dropped; real ANC coverage is kept
+REL_RSS = """<?xml version="1.0"?><rss><channel>
+<item><title>Store reopens - City Blog</title><link>https://example.org/r-caption</link><source url="https://example.org">City Blog</source></item>
+<item><title>Sunset photos - City Blog</title><link>https://example.org/r-passing</link><source url="https://example.org">City Blog</source></item>
+<item><title>Local leaders - AI News</title><link>https://example.org/r-ai</link><source url="https://dailybrief.ai">AI News</source></item>
+<item><title>Plaza hearing - The 51st</title><link>https://example.org/r-good</link><source url="https://51st.news">The 51st</source></item>
 </channel></rss>"""
-def blocked_get(url, params=None, *, kind="json"):
-    if "news.google.com" in url: return BLOCKED_RSS.encode()
-    raise RuntimeError("403 Forbidden")
-bf.http_get = blocked_get
-cfg2 = json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text())
-cfg2["news"]["direct_feeds"] = []; cfg2["mentions"]["extra_feeds"] = []
-cfg2["mentions"]["google_news_queries"] = ['"Anthony Thomas-Davis"']          # name only
-names = {i["url"].split("/")[-1] for i in bm.build(cfg2, {})["items"]}
-assert names == {"g-blocked"}, f"name-only search: keep only unreadable stories whose headline has context: {names}"
-cfg2["mentions"]["google_news_queries"] = ['"Anthony Thomas-Davis"', '"Thomas-Davis" ANC']   # one search has context
-res3 = bm.build(cfg2, {})
-by3 = {i["url"].split("/")[-1]: i for i in res3["items"]}
-print("blocked:", {k: (v["kind"], v["verified"]) for k, v in by3.items()})
-assert "g-blocked" in by3 and by3["g-blocked"]["verified"] is False and by3["g-blocked"]["kind"] == "mentioned"
-assert "i-funeral" not in by3, "funeral homes are always skipped"
-assert len(res3["items"]) == len({i["key"] for i in res3["items"]}), "duplicates across searches must merge"
+LONG = " ".join(["The neighborhood store reopened this week after a long renovation and owners thanked customers."] * 20)
+REL_PAGES = {
+ "r-caption": f"<figure><img><figcaption>Commissioner Anthony Thomas-Davis in Columbia Heights</figcaption></figure><p>{LONG}</p>",
+ "r-passing": f"<p>{LONG}</p><p>Photos courtesy of Anthony Thomas-Davis, who shared them with us over the weekend at the river.</p><p>{LONG}</p>",
+ "r-ai": f"<p>Commissioner Anthony Thomas-Davis of ANC 1A spoke about the plaza. {LONG}</p>",
+ "r-good": f"<p>{LONG}</p><p>At the ANC 1A hearing, Commissioner Anthony Thomas-Davis pressed DPR on plaza repairs.</p>",
+}
+def rel_get(url, params=None, *, kind="json"):
+    if "news.google.com" in url: return REL_RSS.encode()
+    k = url.rstrip("/").split("/")[-1]
+    if k in REL_PAGES: return ("<html><body><article>" + REL_PAGES[k] + "</article></body></html>").encode()
+    raise RuntimeError("404")
+bf.http_get = rel_get
+cfg4 = json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text())
+cfg4["news"]["direct_feeds"] = []; cfg4["mentions"]["extra_feeds"] = []
+cfg4["mentions"]["google_news_queries"] = ['"Anthony Thomas-Davis"']
+got = {i["url"].split("/")[-1] for i in bm.build(cfg4, {})["items"]}
+print("relevance:", got)
+assert got == {"r-good"}, got
 print("ALL TESTS PASSED")
