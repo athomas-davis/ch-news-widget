@@ -83,6 +83,15 @@ def find_quote(paragraphs: list[str], mcfg: dict) -> str | None:
     return None
 
 
+SKIP_TITLE = re.compile(r"\bobituar(y|ies)\b|funeral home|\bin memoriam\b", re.I)
+
+
+def paywalled(paras: list[str]) -> bool:
+    """A page that only shows a teaser or a subscribe prompt can't prove he isn't in the story."""
+    text = " ".join(paras)
+    return len(text.split()) < 150 or bool(re.search(r"subscribe to (continue|read)|already a subscriber", text, re.I))
+
+
 def trim_words(s: str, n: int) -> str:
     w = s.split()
     s = " ".join(w[:n]).rstrip(",;:")
@@ -114,7 +123,11 @@ def decode_google(url: str) -> str | None:
 
 def candidates(cfg: dict) -> tuple[list[dict], list[str]]:
     ncfg, mcfg = cfg["news"], cfg["mentions"]
+    ctx = [c.lower() for c in mcfg["context_words"]]
     feeds = [{"name": "Google News", "google": True,
+              # A search that already pairs his name with his role or neighborhood is trusted even when
+              # the article itself can't be opened from GitHub's servers.
+              "context_query": any(c in q.lower() for c in ctx),
               "url": "https://news.google.com/rss/search?q=" + quote_plus(q) + "&hl=en-US&gl=US&ceid=US:en"}
              for q in mcfg["google_news_queries"]]
     feeds += [f for f in ncfg["direct_feeds"] if f.get("name") != "ANC 1A"] + mcfg.get("extra_feeds", [])
@@ -137,6 +150,8 @@ def candidates(cfg: dict) -> tuple[list[dict], list[str]]:
                     title = title[: -len(source) - 3]
             if is_blocked(source, source_url, link, ncfg):
                 continue
+            if SKIP_TITLE.search(title) or SKIP_TITLE.search(source):
+                continue                                       # obituaries and funeral homes: never about him
             body = " ".join([title, strip_html(e.get("summary", "")),
                              " ".join(strip_html(c.get("value", "")) for c in e.get("content", []) or [])])
             # Outlet feeds: only stories that name him. Google results already matched the search.
@@ -145,8 +160,17 @@ def candidates(cfg: dict) -> tuple[list[dict], list[str]]:
             pp = e.get("published_parsed") or e.get("updated_parsed")
             published = datetime(*pp[:6], tzinfo=timezone.utc).isoformat() if pp else None
             out.append({"title": title, "link": link, "source": source, "published": published,
-                        "google": bool(feed.get("google")), "feed_text": body})
-    return out, errors
+                        "google": bool(feed.get("google")), "feed_text": body,
+                        "context_query": bool(feed.get("context_query"))})
+    # The same story often comes back from several searches: keep one, remembering if any search had context.
+    merged: dict[str, dict] = {}
+    for c in out:
+        k = norm_title(c["title"])
+        if k in merged:
+            merged[k]["context_query"] = merged[k]["context_query"] or c["context_query"]
+        else:
+            merged[k] = c
+    return list(merged.values()), errors
 
 
 # =============================================================================
@@ -164,6 +188,8 @@ def build(cfg: dict, previous: dict) -> dict:
 
     found, errors = candidates(cfg)
     checked = 0
+    stats = {"candidates": len(found), "opened": 0, "not_opened": 0, "link_not_decoded": 0,
+             "dropped_not_about_him": 0, "dropped_unverifiable": 0}
     for c in found:
         key = norm_title(c["title"])
         old = archive.get(key)
@@ -187,18 +213,25 @@ def build(cfg: dict, previous: dict) -> dict:
             except Exception:  # noqa: BLE001
                 fetched = False
             time.sleep(0 if bf.FIXTURES else 1)
+        stats["opened" if fetched else ("not_opened" if url else "link_not_decoded")] += 1
         text = " ".join(paras) if fetched else c["feed_text"]
         if not is_about_him(text, mcfg):
-            if fetched:
+            if fetched and not paywalled(paras):
                 archive.pop(key, None)                         # opened it: it's someone else, or he isn't in it
+                stats["dropped_not_about_him"] += 1
                 continue
-            if not is_about_him(c["feed_text"], mcfg):
+            # Couldn't read the article (blocked, paywalled or the Google link didn't resolve).
+            # Keep it if Google matched his name together with his role or neighborhood.
+            trusted = c["google"] and (c["context_query"] or
+                                       any(w.lower() in c["feed_text"].lower() for w in mcfg["context_words"]))
+            if not (trusted or is_about_him(c["feed_text"], mcfg)):
+                stats["dropped_unverifiable"] += 1
                 continue
         quote = find_quote(paras, mcfg) if fetched else find_quote([c["feed_text"]], mcfg)
         item.update({
             "kind": "quoted" if quote else "mentioned",
             "quote": trim_words(quote, mcfg.get("quote_max_words", 35)) if quote else None,
-            "verified": fetched,
+            "verified": fetched and is_about_him(text, mcfg),
         })
         archive[key] = item
 
@@ -211,6 +244,7 @@ def build(cfg: dict, previous: dict) -> dict:
     items.sort(key=lambda i: i.get("published") or i.get("first_seen") or "", reverse=True)
     if errors and not found:
         raise RuntimeError("; ".join(errors))
+    print("  mentions check:", ", ".join(f"{k} {v}" for k, v in stats.items()))
     if errors:
         print("  mentions warnings:", "; ".join(errors), file=sys.stderr)
     return {"items": items[: mcfg.get("max_items", 200)]}
