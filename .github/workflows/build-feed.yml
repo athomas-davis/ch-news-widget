@@ -46,6 +46,12 @@ jobs:
       - name: Build news.json
         run: python build_feed.py
 
+      - name: Build mentions.json (In the News)
+        # A problem here never blocks the neighborhood feed.
+        continue-on-error: true
+        run: |
+          if [ -f build_mentions.py ]; then python build_mentions.py; else echo "build_mentions.py not uploaded yet; skipping."; fi
+
       - name: Save news.json to the repository
         # A failed save never blocks publishing: the site still gets the fresh feed below.
         continue-on-error: true
@@ -53,9 +59,11 @@ jobs:
           git config user.name  "news-feed-bot"
           git config user.email "news-feed-bot@users.noreply.github.com"
           cp docs/news.json /tmp/new.json
+          [ -f docs/mentions.json ] && cp docs/mentions.json /tmp/mentions.json
           # Ignore the timestamp so we only commit real changes.
-          if git show HEAD:docs/news.json >/tmp/prev.json 2>/dev/null && \
-             diff -q <(jq 'del(.generated_at)' /tmp/prev.json) <(jq 'del(.generated_at)' /tmp/new.json) >/dev/null; then
+          same() { git show "HEAD:$1" >/tmp/prev.json 2>/dev/null && [ -f "$2" ] && \
+                   diff -q <(jq 'del(.generated_at)' /tmp/prev.json) <(jq 'del(.generated_at)' "$2") >/dev/null; }
+          if same docs/news.json /tmp/new.json && { [ ! -f /tmp/mentions.json ] || same docs/mentions.json /tmp/mentions.json; }; then
             echo "No content changes."
             exit 0
           fi
@@ -64,6 +72,8 @@ jobs:
             git fetch origin "$GITHUB_REF_NAME" && git reset --hard "origin/$GITHUB_REF_NAME"
             cp /tmp/new.json docs/news.json
             git add docs/news.json
+            # mentions.json is an archive: saving it keeps stories found earlier, even after Google stops listing them.
+            if [ -f /tmp/mentions.json ]; then cp /tmp/mentions.json docs/mentions.json; git add docs/mentions.json; fi
             git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
             git commit -m "Update news feed $(date -u +'%Y-%m-%d %H:%M UTC')"
             if git push 2>/tmp/push.log; then echo "Saved."; exit 0; fi
@@ -80,6 +90,7 @@ jobs:
       - name: Restore the fresh feed for publishing
         run: |
           if [ -f /tmp/new.json ]; then cp /tmp/new.json docs/news.json; fi
+          if [ -f /tmp/mentions.json ]; then cp /tmp/mentions.json docs/mentions.json; fi
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
