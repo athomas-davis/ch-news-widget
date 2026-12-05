@@ -5,7 +5,8 @@
 Searches Google News and the local outlets in config.json, opens each new story, confirms it is about
 him (hyphenated name, not someone else) and about his work as Commissioner or in the community (his name
 next to his role, Columbia Heights or a civic topic; captions and sidebars don't count), and pulls out his
-quote when there is one. Obituaries, sports, weddings and .ai content sites are skipped. Results are kept
+quote when there is one. Obituaries, sports, weddings, .ai content sites and campaign or election coverage
+(this feeds his official site) are skipped. Results are kept
 as a growing archive in docs/mentions.json, which the Newsroom code block reads.
 
 Run locally:   python build_mentions.py
@@ -76,9 +77,29 @@ def is_relevant(paras: list[str], mcfg: dict) -> bool:
     return False
 
 
+def allowed(title: str, mcfg: dict) -> bool:
+    t = title.lower()
+    return any(a.strip().lower() in t for a in mcfg.get("allow_titles", []) if a.strip())
+
+
+def campaign_related(text: str, title: str, mcfg: dict) -> bool:
+    """Official site: leave out coverage of campaigns and elections."""
+    return not allowed(title, mcfg) and _has_any(text, mcfg.get("campaign_words", []))
+
+
+def campaign_near_name(paras: list[str], title: str, mcfg: dict) -> bool:
+    full, short = name_res(mcfg)
+    for i, p in enumerate(paras):
+        if any(r.search(p) for r in full + short) and campaign_related(" ".join(paras[max(0, i - 1): i + 2]), title, mcfg):
+            return True
+    return False
+
+
 def excluded(title: str, source: str, url: str, mcfg: dict) -> bool:
     """Obituaries, sports, weddings, and AI content farms are never about his work."""
     if SKIP_TITLE.search(title) or SKIP_TITLE.search(source) or _has_any(title, mcfg.get("exclude_title_words", [])):
+        return True
+    if campaign_related(title, title, mcfg):
         return True
     host = re.sub(r"^https?://", "", url or "").split("/")[0].lower()
     return any(host.endswith(e.lower()) for e in mcfg.get("blocked_domain_endings", []) if host)
@@ -194,9 +215,11 @@ def candidates(cfg: dict) -> tuple[list[dict], list[str]]:
             if is_blocked(source, source_url, link, ncfg):
                 continue
             if excluded(title, source, source_url or link, mcfg):
-                continue                                       # obituaries, sports, AI content farms…
+                continue                                       # obituaries, sports, campaigns, AI content farms…
             body = " ".join([title, strip_html(e.get("summary", "")),
                              " ".join(strip_html(c.get("value", "")) for c in e.get("content", []) or [])])
+            if campaign_related(body, title, mcfg):
+                continue                                       # summary is about a campaign or election
             # Outlet feeds and loose searches: only stories that name him.
             if (not feed.get("google") or loose) and not is_about_him(body, mcfg):
                 continue
@@ -237,7 +260,7 @@ def build(cfg: dict, previous: dict) -> dict:
     found, errors = candidates(cfg)
     checked = 0
     stats = {"candidates": len(found), "opened": 0, "not_opened": 0, "link_not_decoded": 0,
-             "dropped_not_about_him": 0, "dropped_not_relevant": 0, "dropped_unverifiable": 0}
+             "dropped_not_about_him": 0, "dropped_not_relevant": 0, "dropped_campaign": 0, "dropped_unverifiable": 0}
     for c in found:
         key = norm_title(c["title"])
         old = archive.get(key)
@@ -266,6 +289,10 @@ def build(cfg: dict, previous: dict) -> dict:
             time.sleep(0 if bf.FIXTURES else 1)
         stats["opened" if fetched else ("not_opened" if url else "link_not_decoded")] += 1
         text = " ".join(paras) if fetched else c["feed_text"]
+        if fetched and campaign_near_name(paras, c["title"], mcfg):
+            archive.pop(key, None)                             # he appears as a candidate or in election coverage
+            stats["dropped_campaign"] += 1
+            continue
         if fetched and is_about_him(text, mcfg) and not is_relevant(paras, mcfg):
             archive.pop(key, None)                             # names him, but not about his ANC or community work
             stats["dropped_not_relevant"] += 1
