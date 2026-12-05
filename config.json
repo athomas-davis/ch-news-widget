@@ -176,9 +176,6 @@
       "liquor",
       "ABCA",
       "ABRA",
-      "election",
-      "candidate",
-      "ballot",
       "budget",
       "housing",
       "development",
@@ -209,6 +206,33 @@
     "blocked_domain_endings": [
       ".ai"
     ],
-    "_blocked_domain_endings_help": "Stories from sites whose address ends this way are skipped (.ai sites are mostly AI-written content farms)."
+    "_blocked_domain_endings_help": "Stories from sites whose address ends this way are skipped (.ai sites are mostly AI-written content farms).",
+    "campaign_words": [
+      "campaign",
+      "candidate",
+      "questionnaire",
+      "endorse",
+      "endorsed",
+      "endorsement",
+      "re-election",
+      "reelection",
+      "election",
+      "primary election",
+      "ballot",
+      "race",
+      "running for",
+      "challenger",
+      "opponent",
+      "fundraiser",
+      "fundraising",
+      "debate",
+      "candidate forum",
+      "vote for",
+      "polls",
+      "voter guide"
+    ],
+    "_campaign_words_help": "Official site: stories about campaigns or elections are left out, including ones that mention him as a candidate. A story is skipped when its headline or summary, or the paragraph around his name, uses any of these words.",
+    "allow_titles": [],
+    "_allow_titles_help": "Part of a headline to let through the campaign filter after you have reviewed it (for example, governance coverage that only mentions an election in passing)."
   }
 }
