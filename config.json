@@ -47,7 +47,12 @@
       "Columbia Heights, MN",
       "Columbia Heights, Minn",
       "Anoka County",
-      "Minneapolis"
+      "Minneapolis",
+      "Minn.",
+      "St. Paul",
+      "Fridley",
+      "Hilltop",
+      "Twin Cities"
     ],
     "smd_keywords": [
       "1A06",
@@ -68,7 +73,19 @@
       "Coldwell Banker",
       "Wisevoter",
       "Yahoo",
-      "MSN"
+      "MSN",
+      "Star Tribune",
+      "Pioneer Press",
+      "KSTP",
+      "KARE 11",
+      "WCCO",
+      "FOX 9",
+      "MPR News",
+      "Sun Focus",
+      "Bring Me The News",
+      "Minnesota Reformer",
+      "Sahan Journal",
+      "Patch Minneapolis"
     ],
     "block_domains": [
       "realtor.com",
@@ -83,14 +100,35 @@
       "coldwellbanker.com",
       "wisevoter.com",
       "yahoo.com",
-      "msn.com"
+      "msn.com",
+      "startribune.com",
+      "twincities.com",
+      "kstp.com",
+      "kare11.com",
+      "fox9.com",
+      "mprnews.org",
+      "hometownsource.com",
+      "bringmethenews.com",
+      "minnesotareformer.com",
+      "sahanjournal.com"
     ],
     "exclude_title_patterns": [
       "^\\d+[A-Za-z]? [^,]+(NW|NE|SW|SE)\\b.*Washington,? DC \\d{5}",
       "^(District Links|Breakfast links|National links|Photo Friday)\\b",
       "Junctions weekly word puzzle"
     ],
-    "same_story_window_days": 3
+    "same_story_window_days": 3,
+    "google_must_mention_in_headline": true,
+    "_google_must_mention_in_headline_help": "Google News stories are kept only when the headline or summary names Columbia Heights or one of the smd_keywords. Outlet feeds above already check the full story text.",
+    "allowed_two_letter_domains": [
+      "us",
+      "fm",
+      "tv",
+      "io",
+      "co",
+      "me"
+    ],
+    "_allowed_two_letter_domains_help": "Sites with a foreign country domain (.id, .in, .uk, .ai…) are skipped: they are almost always content farms reposting wire stories. Domains listed here are allowed (citycast.fm, for example)."
   },
   "permits": {
     "max_items": 12,
