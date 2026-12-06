@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:44:27.772611+00:00",
+  "generated_at": "2026-12-06T17:57:33.313325+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -104,25 +104,17 @@
       "published": "2026-11-10T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Columbia Heights multifamily building with Amazon financing headed to foreclosure auction",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaThoaUQ5QldpMWhYLVZmeFpldk1FNm5oY2FkVmJBQjkyRE1pS19nTXRnNWFLeUh0b3BJLWtGdlZfMXZvXzY4NVpjdVZnTnE0dU9wWUFxeDB2TGJIczBOc0NSajhQUFNjdExKQTZMeGtDbXpkRF8ybEIwUDlyeXBPRDZROGRjOWlYUm1lTG1DNndUcGltWUJWdG5FTnZGeDBnczM3VDVjdzE?oc=5",
-      "source": "The Business Journals",
-      "published": "2026-11-06T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 24,
-    "open": 8,
+    "total": 26,
+    "open": 9,
     "overdue": 0,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 5
+        "count": 6
       },
       {
         "type": "Bulk Collection",
@@ -142,6 +134,18 @@
       }
     ],
     "recent": [
+      {
+        "type": "Traffic Lights And Pedestrian Walk Signals",
+        "location": "3100 block of 14th Street NW",
+        "date": "2026-12-06T17:14:49+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Park Road NW",
+        "date": "2026-12-06T13:29:16+00:00",
+        "status": "Closed"
+      },
       {
         "type": "Parking Enforcement",
         "location": "1300 block of Irving Street NW",
@@ -177,18 +181,6 @@
         "location": "1300 block of Park Road NW",
         "date": "2026-12-04T12:20:42+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-03T20:01:07+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1000 block of Park Road NW",
-        "date": "2026-12-03T18:56:53+00:00",
-        "status": "Open"
       }
     ]
   },
