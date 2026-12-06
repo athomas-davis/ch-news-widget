@@ -289,7 +289,18 @@ def _domain(url: str) -> str:
     return m.group(1).lower().removeprefix("www.") if m else ""
 
 
+def foreign_domain(url: str, ncfg: dict) -> bool:
+    """Country-code domains (.id, .in, .uk, .ai…) are almost always content farms reposting wire copy."""
+    dom = _domain(url)
+    tld = dom.rsplit(".", 1)[-1] if "." in dom else ""
+    return len(tld) == 2 and tld not in ncfg.get("allowed_two_letter_domains", ["us"])
+
+
 def is_blocked(source: str, source_url: str, link: str, ncfg: dict) -> bool:
+    if foreign_domain(source_url, ncfg) or (not source_url and foreign_domain(link, ncfg)):
+        return True
+    if re.search(r"\.(id|in|ph|ng|pk|bd|my|vn|ru|cn)$", (source or "").strip().lower()):
+        return True                                            # outlet names like "SuaraGarut.ID"
     name = (source or "").strip().lower()
     for b in ncfg.get("block_sources", []):
         b = b.lower()
@@ -348,6 +359,10 @@ def build_news(cfg: dict) -> list[dict]:
                 continue
             if not feed.get("google") and not feed.get("skip_keyword_filter"):
                 if not contains_any(body, ncfg["must_mention"]):
+                    continue
+            if feed.get("google") and ncfg.get("google_must_mention_in_headline", True):
+                # Google matched the words somewhere on the page; keep only stories that are about the neighborhood
+                if not contains_any(body, ncfg["must_mention"] + ncfg.get("smd_keywords", [])):
                     continue
             pp = e.get("published_parsed") or e.get("updated_parsed")
             published = datetime(*pp[:6], tzinfo=timezone.utc) if pp else None
