@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T17:57:33.313325+00:00",
+  "generated_at": "2026-12-07T00:20:28.882756+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -108,7 +108,7 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 26,
+    "total": 25,
     "open": 9,
     "overdue": 0,
     "top_types": [
@@ -122,7 +122,7 @@
       },
       {
         "type": "Dc Health Rodent & Vector Control",
-        "count": 4
+        "count": 3
       },
       {
         "type": "Scheduled Yard Waste",
