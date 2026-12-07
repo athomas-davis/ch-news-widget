@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T00:20:28.882756+00:00",
+  "generated_at": "2026-12-07T13:42:09.806387+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,22 @@
     }
   },
   "news": [
+    {
+      "title": "Three teens among four arrested for multiple shootings in Columbia Heights",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMjZCRGVNNHg2SVo2OTBFTVZMd29scU1GZ0p1dk5Va2ZmOW1hcVV4NkI5N1J1LVpOZE5RR3FUY0E4RmpBckJZQktmZjBJLVZDNW9BY3BZV21CeUc0a0VsdVlBdzVEOUZrd29LbG9UNWpzV2hfaXNkMHZqU2ZJaWpYSjByNEY3aDBlanpUMzNxZXhkeENRbVNFZW5KWnR3emVVcEYxWlQ5Z0FWWTFaWFlKanBDNmhmdHRLbFhENDYycFQ4a2c0Wk92UjU4V1dmdTVPeFZj?oc=5",
+      "source": "WUSA9",
+      "published": "2026-12-07T09:57:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "DC police announce 4 arrests in series of Northwest DC shootings in Columbia Heights",
+      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPX1ZWcTlVZ2VhS0M5LW1sT3FXUjNEQU9RbC1jTGpsMFFFSG12cmc4ZkkzaXFlRkFRcm1QWWdmX1F2V2Q1bEVGMjc1TnEzMklWTGpOV2pZSGR4dFJ6YWhER1hGU2V3MW5fVjk1MHgtblZzR2E2WE84d2l0bjNoYVpYMU0wR0phdV9NMllUQmhOUkNUOXpmcVI2dFJra2kzQ1M5bjZ0YlRWWHZRMG90cnl0TllrTXlLMWxfdVc1UVRxa0R4Vzk4SGlwZko3Z19QaVZnZ2dNTnd5M1VuUkYxdXV2aEJKZmRtazhfWTFRejBVbWpLNVhyZ0NpUE5OYlF2R3Jqck01MHNrQ0pOS1A0bVoyQw?oc=5",
+      "source": "WJLA",
+      "published": "2026-12-07T04:16:32+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "DC Open House List for This Weekend: December 4, 2026",
       "url": "https://www.popville.com/2026/12/dc-open-house-list-for-this-weekend-december-4-2026-rea1/",
@@ -108,7 +124,7 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 25,
+    "total": 24,
     "open": 9,
     "overdue": 0,
     "top_types": [
@@ -134,6 +150,12 @@
       }
     ],
     "recent": [
+      {
+        "type": "Parking Enforcement",
+        "location": "14th Street NW & Kenyon Street NW",
+        "date": "2026-12-07T00:47:26+00:00",
+        "status": "Closed"
+      },
       {
         "type": "Traffic Lights And Pedestrian Walk Signals",
         "location": "3100 block of 14th Street NW",
@@ -175,12 +197,6 @@
         "location": "1100 block of Lamont Street NW",
         "date": "2026-12-04T16:10:55+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-12-04T12:20:42+00:00",
-        "status": "Closed"
       }
     ]
   },
