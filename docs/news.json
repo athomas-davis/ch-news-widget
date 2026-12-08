@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:42:09.806387+00:00",
+  "generated_at": "2026-12-08T04:28:02.036697+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,6 +15,22 @@
   },
   "news": [
     {
+      "title": "“MPD Arrests Suspects in Northwest Shootings” Four Shooting in Columbia Heights, One in Mount Pleasant",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdVQyU21rWHFXb2Vuekk3REVzRkJkaXgyblByUFJVVVY5S3BBSmp0aU1kS0IxVGFvUTFCRmJNOUpFMGxWdF9DR2hjdWMtS3FMWGpZUmN2azcxTUdZTWlER1JJTUthanhuSERnLTQwTUNmWE1Ed3d6dkVLai1kNVNUT1ZOQmhLWEowMWIxRUdmUC1HemxhbFhmUlNncEVGdmkxSTYtYnNNZWZlZmt4Z1E?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-07T18:05:23+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Four Northwest DC Men Charged in Conspiracy Tied to Five Columbia Heights Shootings",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5",
+      "source": "Hoodline",
+      "published": "2026-12-07T16:16:41+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Three teens among four arrested for multiple shootings in Columbia Heights",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMjZCRGVNNHg2SVo2OTBFTVZMd29scU1GZ0p1dk5Va2ZmOW1hcVV4NkI5N1J1LVpOZE5RR3FUY0E4RmpBckJZQktmZjBJLVZDNW9BY3BZV21CeUc0a0VsdVlBdzVEOUZrd29LbG9UNWpzV2hfaXNkMHZqU2ZJaWpYSjByNEY3aDBlanpUMzNxZXhkeENRbVNFZW5KWnR3emVVcEYxWlQ5Z0FWWTFaWFlKanBDNmhmdHRLbFhENDYycFQ4a2c0Wk92UjU4V1dmdTVPeFZj?oc=5",
       "source": "WUSA9",
@@ -27,14 +43,6 @@
       "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPX1ZWcTlVZ2VhS0M5LW1sT3FXUjNEQU9RbC1jTGpsMFFFSG12cmc4ZkkzaXFlRkFRcm1QWWdmX1F2V2Q1bEVGMjc1TnEzMklWTGpOV2pZSGR4dFJ6YWhER1hGU2V3MW5fVjk1MHgtblZzR2E2WE84d2l0bjNoYVpYMU0wR0phdV9NMllUQmhOUkNUOXpmcVI2dFJra2kzQ1M5bjZ0YlRWWHZRMG90cnl0TllrTXlLMWxfdVc1UVRxa0R4Vzk4SGlwZko3Z19QaVZnZ2dNTnd5M1VuUkYxdXV2aEJKZmRtazhfWTFRejBVbWpLNVhyZ0NpUE5OYlF2R3Jqck01MHNrQ0pOS1A0bVoyQw?oc=5",
       "source": "WJLA",
       "published": "2026-12-07T04:16:32+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "DC Open House List for This Weekend: December 4, 2026",
-      "url": "https://www.popville.com/2026/12/dc-open-house-list-for-this-weekend-december-4-2026-rea1/",
-      "source": "PoPville",
-      "published": "2026-12-04T15:45:00+00:00",
       "smd_match": false,
       "also": []
     },
@@ -125,7 +133,7 @@
   "service_requests": {
     "window_days": 7,
     "total": 24,
-    "open": 9,
+    "open": 10,
     "overdue": 0,
     "top_types": [
       {
@@ -150,6 +158,18 @@
       }
     ],
     "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-12-08T00:22:26+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Leaf  Collection Missed",
+        "location": "1000 block of Park Road NW",
+        "date": "2026-12-07T21:25:41+00:00",
+        "status": "Open"
+      },
       {
         "type": "Parking Enforcement",
         "location": "14th Street NW & Kenyon Street NW",
@@ -184,18 +204,6 @@
         "type": "Bulk Collection",
         "location": "3200 block of 13th Street NW",
         "date": "2026-12-04T20:13:28+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-12-04T18:00:30+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "location": "1100 block of Lamont Street NW",
-        "date": "2026-12-04T16:10:55+00:00",
         "status": "Open"
       }
     ]
@@ -235,13 +243,6 @@
       "address": "3234 11th St NW",
       "description": "Occupancy load increase to 52 persons. install new shutter exhaust ventilation fan air lift t12 in wall above door in kitchen. no new construction all…",
       "issued": "2026-06-23T04:00:00+00:00"
-    },
-    {
-      "permit_id": "B2604647",
-      "kind": "Alteration and Repair",
-      "address": "1375 Kenyon St NW",
-      "description": "Existing restaurant alteration and repair Kitchen: Demo Existing Type 2 Hood Near Back Wall and Replace with Type 1 with Ansul Fire Suppression System.…",
-      "issued": "2026-06-11T04:00:00+00:00"
     }
   ]
 }
