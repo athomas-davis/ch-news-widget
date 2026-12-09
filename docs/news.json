@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:40:29.789502+00:00",
+  "generated_at": "2026-12-09T05:52:49.193530+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -19,6 +19,14 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
       "source": "PoPville",
       "published": "2026-12-08T17:15:53+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Ward 1 D.C. Councilmember Brianne Nadeau looks back on over a decade in office",
+      "url": "https://wamu.org/story/26/12/08/ward-1-d-c-councilmember-brianne-nadeau-looks-back-on-over-a-decade-in-office/",
+      "source": "WAMU",
+      "published": "2026-12-08T11:49:31+00:00",
       "smd_match": false,
       "also": []
     },
@@ -132,8 +140,8 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 21,
-    "open": 12,
+    "total": 22,
+    "open": 13,
     "overdue": 1,
     "top_types": [
       {
@@ -158,6 +166,12 @@
       }
     ],
     "recent": [
+      {
+        "type": "Illegal Dumping",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-08T20:18:24+00:00",
+        "status": "Open"
+      },
       {
         "type": "Dc Health Rodent & Vector Control",
         "location": "3200 block of 13th Street NW",
@@ -199,12 +213,6 @@
         "location": "14th Street NW & Kenyon Street NW",
         "date": "2026-12-07T00:47:26+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Traffic Lights And Pedestrian Walk Signals",
-        "location": "3100 block of 14th Street NW",
-        "date": "2026-12-06T17:14:49+00:00",
-        "status": "Open"
       }
     ]
   },
