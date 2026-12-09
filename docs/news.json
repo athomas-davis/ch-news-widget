@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T05:52:49.193530+00:00",
+  "generated_at": "2026-12-09T21:14:55.059387+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,14 @@
     }
   },
   "news": [
+    {
+      "title": "“Whatever happened to the artwork installed inside the Columbia Heights metro station?” Find the answer below",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ1JTS204aW1ZaGFmTjQ1U0drbnh5UTE2cXpTS0x6b0lQQmg4MnV0Szc4T09kYVZVcmpLZlQ3NzJibThmdDRaTE5pdFFOclc3ZXBZdEZlc3VUQ09ERHgwZFhkMGdoaEdtWDFYZUFHS3dUR1ZuVGhEWU1CekI0aDRmYV9mM2pkaTZjeVhJdFp0eW9URnFLa1pEMHJoTnprc0lkaEE?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-09T20:15:36+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "Meanwhile in Columbia Heights – Goat Walk – It’s Caption Contest Time!",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
@@ -140,8 +148,8 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 22,
-    "open": 13,
+    "total": 25,
+    "open": 9,
     "overdue": 1,
     "top_types": [
       {
@@ -154,7 +162,7 @@
       },
       {
         "type": "Scheduled Yard Waste",
-        "count": 3
+        "count": 4
       },
       {
         "type": "Leaf  Collection Missed",
@@ -166,6 +174,24 @@
       }
     ],
     "recent": [
+      {
+        "type": "Roadway Signs",
+        "location": "1300 block of Park Road NW",
+        "date": "2026-12-09T16:25:37+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Roadway Repair",
+        "location": "3100 block of 13th Street NW",
+        "date": "2026-12-09T02:54:56+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Scheduled Yard Waste",
+        "location": "1000 block of Park Road NW",
+        "date": "2026-12-08T22:27:34+00:00",
+        "status": "Open"
+      },
       {
         "type": "Illegal Dumping",
         "location": "1300 block of Kenyon Street NW",
@@ -188,31 +214,13 @@
         "type": "Leaf  Collection Missed",
         "location": "1300 block of Park Road NW",
         "date": "2026-12-08T15:28:05+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Dead Animal Collection",
         "location": "1200 block of Kenyon Street NW",
         "date": "2026-12-08T12:34:05+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-08T00:22:26+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Leaf  Collection Missed",
-        "location": "1000 block of Park Road NW",
-        "date": "2026-12-07T21:25:41+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "14th Street NW & Kenyon Street NW",
-        "date": "2026-12-07T00:47:26+00:00",
-        "status": "Closed"
       }
     ]
   },
