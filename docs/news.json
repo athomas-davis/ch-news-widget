@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:14:55.059387+00:00",
+  "generated_at": "2026-12-10T09:47:48.690292+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -27,14 +27,6 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
       "source": "PoPville",
       "published": "2026-12-08T17:15:53+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Ward 1 D.C. Councilmember Brianne Nadeau looks back on over a decade in office",
-      "url": "https://wamu.org/story/26/12/08/ward-1-d-c-councilmember-brianne-nadeau-looks-back-on-over-a-decade-in-office/",
-      "source": "WAMU",
-      "published": "2026-12-08T11:49:31+00:00",
       "smd_match": false,
       "also": []
     },
@@ -128,34 +120,14 @@
       "published": "2026-11-17T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Columbia Heights prepares for stabilization and sobering center",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRnFVVUt4OFZzQnJsd2RoT05vZnZoNWM0MTZLLTRNSHAzZmFzSnF0ZGdldWpreFJfc0FNSDlVOFZ6NTgwTTBrUk8tc0Q1M3A5SmRMUGVoQWZKTGtzdERwdFFGZ2J1ZkJOaWpSNmZvclBYVTMxTGlrZV9QMW9mSnZ6U2Z3Yzkxdkd6UEduY0JYbkVGSVZhRkdGeTZkVi1HQ256QXM0?oc=5",
-      "source": "Street Sense Media",
-      "published": "2026-11-10T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Woodley Park, Columbia Heights Metro stations break record during DC’s PorchFest",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNDVsdGVSX0U1d1NoZjRQTmF2NTdkZWthUmpVeENubmVtUDY2VUMxc2xJQ1dfLVZYQkMyc0JXRjBPckZyT2t1RjliN2VEZm9PMXBSM3EteHFBdlMwMjU4RUJTUGdiYTE4MnJSUFFZVFJSNE12c1hPcWFYRGNLWHlCc2pDTTg2YU00R0dFb0xrM3ZuUS1LbjlOd1RHOXhRV1ozczNGTWRtMXZRVF9nMUtSdF8zcHZVQdIBuwFBVV95cUxNdHhzM3VBbDBDRFpvX2RaTURKZHkwZVN5S3BYbnNxcGtCNmhhXzFid0phMzFreEhYVG9PR2loa1BIdGhWX0V4RXZjZFIyUFZTbGhOcmZ3V0hfNTFfUnMxWmhaZ0FvalV3V2l3R0hleVNUcExYTl90Z0tKQnNvRWVZTU1abjVCUnAxMVpxNnBFR0FRS2pWRW9QRDg3Zy1Tenk1dTYzZG9jX1BrQzNTNldiUEcwX2RzQmNaLWRR?oc=5",
-      "source": "DC News Now",
-      "published": "2026-11-10T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 25,
+    "total": 23,
     "open": 9,
     "overdue": 1,
     "top_types": [
-      {
-        "type": "Bulk Collection",
-        "count": 5
-      },
       {
         "type": "Parking Enforcement",
         "count": 5
@@ -165,11 +137,15 @@
         "count": 4
       },
       {
+        "type": "Bulk Collection",
+        "count": 4
+      },
+      {
         "type": "Leaf  Collection Missed",
         "count": 3
       },
       {
-        "type": "Dead Animal Collection",
+        "type": "Dc Health Rodent & Vector Control",
         "count": 2
       }
     ],
