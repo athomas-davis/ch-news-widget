@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:47:48.690292+00:00",
+  "generated_at": "2026-12-11T05:57:26.832198+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,22 @@
     }
   },
   "news": [
+    {
+      "title": "The People Issue 2026",
+      "url": "https://washingtoncitypaper.com/article/797716/people-issue-2026/",
+      "source": "Washington City Paper",
+      "published": "2026-12-10T14:32:24+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "DC Police Help 75 Kids Shop at Columbia Heights Target",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaFJPU2NjTmdyMk1UT3l6LXJsekdFM3RZaGNwcko2TWlaOXMxLVk2QkJDbC15NHdJTWUta2xwRmFtZ08yNFQ2dzlZNXlfbHNhY0dWQmJQSlZhVnJzVkI0OEJGb0VDODUxVnF5WWh4Q014dUVlbmw2bnJPN2lRbV82cjJSSE9heW9CSEFfVkhUOVhvVVR3RjB3QmhBTnd6QlE5MUE?oc=5",
+      "source": "Hoodline",
+      "published": "2026-12-10T14:17:46+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "“Whatever happened to the artwork installed inside the Columbia Heights metro station?” Find the answer below",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ1JTS204aW1ZaGFmTjQ1U0drbnh5UTE2cXpTS0x6b0lQQmg4MnV0Szc4T09kYVZVcmpLZlQ3NzJibThmdDRaTE5pdFFOclc3ZXBZdEZlc3VUQ09ERHgwZFhkMGdoaEdtWDFYZUFHS3dUR1ZuVGhEWU1CekI0aDRmYV9mM2pkaTZjeVhJdFp0eW9URnFLa1pEMHJoTnprc0lkaEE?oc=5",
@@ -76,6 +92,14 @@
       ]
     },
     {
+      "title": "Great New Mural by Valeria Carboni Up at Mood District in Columbia Heights!",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNREpDRklQY0NNY29HZzVuWUxNc2IxcFNvb3Q4YklLQnc5T2NKQndIc3VCWGtCeGZuNFFtc2Y3NUdrai0yNDh2UzFMcXR3YjdhTnhuS0RRcnI1LTRHS1pVUTZuM0pKOTQ0RDFNWDNydkprRGRkZEF4OWJmaTB0aU1jaTZRRS1VUVl2LW5JclNwUXdNQVdG?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-25T18:15:47+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Man killed in Columbia Heights shooting",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRV94SWhXTENoNHlZM194SGJpUTFFb3pmNFNRTU9JZzVzN3ExT1pvNTk4M1dVbzB6OHlxMkhPbGFoa2hfUTdsWm9wUWNCdU1UUWxnUTlONndicElUY0VzX2lLejh5NDgwX1NabjhMSzNvVHE2dWNHaEJzZzlSaDhSTURmM1lVYW8wTklwZjM4R18zcDRtVHlJMXNjal_SAaIBQVVfeXFMT0ZFS2lvYXhDYk1PNGlKVFNOcXpLWk5NYWhRM2xHd0kzSUlnZ1IzSEJqT0pnSmhCbFFNNGZiSzdmLWh6NVoxLWFkcXdnd1l6MDJvd0JhSXBVbXQteExvRlByTHdEQ3JqaVZsY0ttb2cxZjE4X0dDMWdpS09tVHZ2WGdtak1nUzN4ZGVZOGFpV1JxMjR2ZDNoX3JiM3lmY2cyTy13?oc=5",
       "source": "DC News Now",
@@ -124,32 +148,50 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 23,
-    "open": 9,
+    "total": 22,
+    "open": 7,
     "overdue": 1,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 5
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "count": 4
+        "count": 6
       },
       {
         "type": "Bulk Collection",
-        "count": 4
-      },
-      {
-        "type": "Leaf  Collection Missed",
         "count": 3
       },
       {
         "type": "Dc Health Rodent & Vector Control",
+        "count": 3
+      },
+      {
+        "type": "Scheduled Yard Waste",
+        "count": 2
+      },
+      {
+        "type": "Leaf  Collection Missed",
         "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Dmv - Drivers License/Id Issues",
+        "location": "1300 block of Irving Street NW",
+        "date": "2026-12-10T20:02:31+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "1000 block of Park Road NW",
+        "date": "2026-12-10T14:56:03+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-10T14:03:52+00:00",
+        "status": "Open"
+      },
       {
         "type": "Roadway Signs",
         "location": "1300 block of Park Road NW",
@@ -172,31 +214,13 @@
         "type": "Illegal Dumping",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-08T20:18:24+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Dc Health Rodent & Vector Control",
         "location": "3200 block of 13th Street NW",
         "date": "2026-12-08T17:11:42+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "3200 block of 13th Street NW",
-        "date": "2026-12-08T17:09:54+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Leaf  Collection Missed",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-12-08T15:28:05+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Dead Animal Collection",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-08T12:34:05+00:00",
-        "status": "Open"
       }
     ]
   },
