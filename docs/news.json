@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T05:57:26.832198+00:00",
+  "generated_at": "2026-12-11T23:41:10.060226+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,22 @@
     }
   },
   "news": [
+    {
+      "title": "“caught someone, wearing a fake bald cap, on video trying to get into our building” in Columbia Heights",
+      "url": "https://www.popville.com/2026/12/caught-someone-wearing-a-fake-bald-cap-on-video-trying-to-get-into-our-building-in-columbia-heights/",
+      "source": "PoPville",
+      "published": "2026-12-11T16:15:44+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "DC Open House List for This Weekend: December 11, 2026",
+      "url": "https://www.popville.com/2026/12/dc-open-house-list-for-this-weekend-december-11-2026-rea1/",
+      "source": "PoPville",
+      "published": "2026-12-11T15:45:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "The People Issue 2026",
       "url": "https://washingtoncitypaper.com/article/797716/people-issue-2026/",
@@ -136,44 +152,54 @@
       "published": "2026-11-20T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-17T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 22,
-    "open": 7,
+    "total": 20,
+    "open": 8,
     "overdue": 1,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 6
-      },
-      {
-        "type": "Bulk Collection",
-        "count": 3
+        "count": 4
       },
       {
         "type": "Dc Health Rodent & Vector Control",
         "count": 3
       },
       {
-        "type": "Scheduled Yard Waste",
+        "type": "Leaf  Collection Missed",
         "count": 2
       },
       {
-        "type": "Leaf  Collection Missed",
+        "type": "Illegal Dumping",
         "count": 2
+      },
+      {
+        "type": "Bulk Collection",
+        "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Rat Replacement Containers",
+        "location": "1000 block of Lamont Street NW",
+        "date": "2026-12-11T19:37:25+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Illegal Dumping",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-11T17:59:33+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Doee - Liheap",
+        "location": "3300 block of 11th Street NW",
+        "date": "2026-12-11T14:37:29+00:00",
+        "status": "Closed"
+      },
       {
         "type": "Dmv - Drivers License/Id Issues",
         "location": "1300 block of Irving Street NW",
@@ -203,24 +229,6 @@
         "location": "3100 block of 13th Street NW",
         "date": "2026-12-09T02:54:56+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "location": "1000 block of Park Road NW",
-        "date": "2026-12-08T22:27:34+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Illegal Dumping",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-08T20:18:24+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "3200 block of 13th Street NW",
-        "date": "2026-12-08T17:11:42+00:00",
-        "status": "Closed"
       }
     ]
   },
