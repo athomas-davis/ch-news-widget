@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:41:10.060226+00:00",
+  "generated_at": "2026-12-12T14:54:07.268332+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -59,14 +59,6 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
       "source": "PoPville",
       "published": "2026-12-08T17:15:53+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "“MPD Arrests Suspects in Northwest Shootings” Four Shooting in Columbia Heights, One in Mount Pleasant",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdVQyU21rWHFXb2Vuekk3REVzRkJkaXgyblByUFJVVVY5S3BBSmp0aU1kS0IxVGFvUTFCRmJNOUpFMGxWdF9DR2hjdWMtS3FMWGpZUmN2azcxTUdZTWlER1JJTUthanhuSERnLTQwTUNmWE1Ed3d6dkVLai1kNVNUT1ZOQmhLWEowMWIxRUdmUC1HemxhbFhmUlNncEVGdmkxSTYtYnNNZWZlZmt4Z1E?oc=5",
-      "source": "PoPville",
-      "published": "2026-12-07T18:05:23+00:00",
       "smd_match": false,
       "also": []
     },
@@ -152,20 +144,28 @@
       "published": "2026-11-20T08:00:00+00:00",
       "smd_match": false,
       "also": []
+    },
+    {
+      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
+      "source": "PoPville",
+      "published": "2026-11-17T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
     "total": 20,
-    "open": 8,
+    "open": 9,
     "overdue": 1,
     "top_types": [
       {
-        "type": "Parking Enforcement",
+        "type": "Dc Health Rodent & Vector Control",
         "count": 4
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
+        "type": "Parking Enforcement",
         "count": 3
       },
       {
@@ -182,6 +182,12 @@
       }
     ],
     "recent": [
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "3300 block of Sherman Avenue NW",
+        "date": "2026-12-12T14:41:38+00:00",
+        "status": "Open"
+      },
       {
         "type": "Rat Replacement Containers",
         "location": "1000 block of Lamont Street NW",
@@ -223,12 +229,6 @@
         "location": "1300 block of Park Road NW",
         "date": "2026-12-09T16:25:37+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Roadway Repair",
-        "location": "3100 block of 13th Street NW",
-        "date": "2026-12-09T02:54:56+00:00",
-        "status": "Open"
       }
     ]
   },
