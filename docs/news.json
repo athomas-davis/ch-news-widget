@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:54:07.268332+00:00",
+  "generated_at": "2026-12-13T05:59:31.779371+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -156,13 +156,13 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 20,
-    "open": 9,
+    "total": 22,
+    "open": 11,
     "overdue": 1,
     "top_types": [
       {
         "type": "Dc Health Rodent & Vector Control",
-        "count": 4
+        "count": 5
       },
       {
         "type": "Parking Enforcement",
@@ -182,6 +182,18 @@
       }
     ],
     "recent": [
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-12-13T00:39:46+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Sanitation Enforcement",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-12T19:53:14+00:00",
+        "status": "Open"
+      },
       {
         "type": "Dc Health Rodent & Vector Control",
         "location": "3300 block of Sherman Avenue NW",
@@ -216,18 +228,6 @@
         "type": "Parking Enforcement",
         "location": "1000 block of Park Road NW",
         "date": "2026-12-10T14:56:03+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-10T14:03:52+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Roadway Signs",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-12-09T16:25:37+00:00",
         "status": "Closed"
       }
     ]
