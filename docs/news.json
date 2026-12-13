@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:59:31.779371+00:00",
+  "generated_at": "2026-12-13T21:50:13.871277+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -156,16 +156,16 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 22,
+    "total": 20,
     "open": 11,
-    "overdue": 1,
+    "overdue": 0,
     "top_types": [
       {
         "type": "Dc Health Rodent & Vector Control",
         "count": 5
       },
       {
-        "type": "Parking Enforcement",
+        "type": "Illegal Dumping",
         "count": 3
       },
       {
@@ -173,15 +173,21 @@
         "count": 2
       },
       {
-        "type": "Illegal Dumping",
-        "count": 2
+        "type": "Bulk Collection",
+        "count": 1
       },
       {
-        "type": "Bulk Collection",
+        "type": "Roadway Repair",
         "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Illegal Dumping",
+        "location": "3300 block of 11th Street NW",
+        "date": "2026-12-13T14:55:46+00:00",
+        "status": "Open"
+      },
       {
         "type": "Dc Health Rodent & Vector Control",
         "location": "1200 block of Kenyon Street NW",
@@ -223,12 +229,6 @@
         "location": "1300 block of Irving Street NW",
         "date": "2026-12-10T20:02:31+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1000 block of Park Road NW",
-        "date": "2026-12-10T14:56:03+00:00",
-        "status": "Closed"
       }
     ]
   },
