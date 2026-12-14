@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:50:13.871277+00:00",
+  "generated_at": "2026-12-14T14:22:41.442939+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,14 @@
     }
   },
   "news": [
+    {
+      "title": "Columbia Heights Man Hit With 17 Tax Felonies Over Alleged $940K Scheme",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPN0FBZWtaenFCOWFfUGd6SWpadUJRSTk4dnhuNUtUdzZoeWRSSk5NTXlLVUxlaFI0WkpvSWpJYVEtakZ5bGlpNXdkdExQRjg5azZNUDF0OFlvUnNYUTJYd0dvaUlsMk8zSXdpQkZTVDRGM3dvRGJIS25PMEtMOER6Z0JLaVdDazVVbl9VVlE4bktrSkpwamw3TXZWb2hZb3MwN0g2cmhVRF9Eemc5WHBacm43cW1PUQ?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "published": "2026-12-13T19:56:27+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "“caught someone, wearing a fake bald cap, on video trying to get into our building” in Columbia Heights",
       "url": "https://www.popville.com/2026/12/caught-someone-wearing-a-fake-bald-cap-on-video-trying-to-get-into-our-building-in-columbia-heights/",
@@ -144,20 +152,12 @@
       "published": "2026-11-20T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-17T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 20,
-    "open": 11,
+    "total": 21,
+    "open": 12,
     "overdue": 0,
     "top_types": [
       {
@@ -173,15 +173,21 @@
         "count": 2
       },
       {
-        "type": "Bulk Collection",
-        "count": 1
+        "type": "Scheduled Yard Waste",
+        "count": 2
       },
       {
-        "type": "Roadway Repair",
+        "type": "Bulk Collection",
         "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Scheduled Yard Waste",
+        "location": "1100 block of Lamont Street NW",
+        "date": "2026-12-14T12:51:09+00:00",
+        "status": "Open"
+      },
       {
         "type": "Illegal Dumping",
         "location": "3300 block of 11th Street NW",
@@ -223,12 +229,6 @@
         "location": "3300 block of 11th Street NW",
         "date": "2026-12-11T14:37:29+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Dmv - Drivers License/Id Issues",
-        "location": "1300 block of Irving Street NW",
-        "date": "2026-12-10T20:02:31+00:00",
-        "status": "Open"
       }
     ]
   },
