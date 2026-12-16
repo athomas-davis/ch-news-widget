@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:04:17.050005+00:00",
+  "generated_at": "2026-12-16T05:59:20.131191+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,18 +15,18 @@
   },
   "news": [
     {
-      "title": "Crab rangoon dip and fried chicken: Meet D.C.'s Major Yum",
-      "url": "https://www.axios.com/local/washington-dc/2026/12/14/major-yum-dc-restaurant-bad-saint",
-      "source": "Axios D.C.",
-      "published": "2026-12-14T11:18:04+00:00",
+      "title": "EXCLUSIVE: ‘Pizza Airlines’ Coming to Columbia Heights!",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVVZ3cUJlQncyaXFfX0J3amJrYTVqTFlCY0oyd2xYWG8zQ1BFdkdwM09iSlJkSXlnZ2lyWUNabC1vQU1LZVNvZlFFYUhEaVFqczVtMThNLTlibDg2VTdKSFh6NkdJaVNOVW8xZ1FaTElaWGxzemR4RXlwQ3RZVDRRSWpGWW9BVjFH?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-15T17:30:51+00:00",
       "smd_match": false,
       "also": []
     },
     {
-      "title": "Columbia Heights Man Hit With 17 Tax Felonies Over Alleged $940K Scheme",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPN0FBZWtaenFCOWFfUGd6SWpadUJRSTk4dnhuNUtUdzZoeWRSSk5NTXlLVUxlaFI0WkpvSWpJYVEtakZ5bGlpNXdkdExQRjg5azZNUDF0OFlvUnNYUTJYd0dvaUlsMk8zSXdpQkZTVDRGM3dvRGJIS25PMEtMOER6Z0JLaVdDazVVbl9VVlE4bktrSkpwamw3TXZWb2hZb3MwN0g2cmhVRF9Eemc5WHBacm43cW1PUQ?oc=5",
-      "source": "NewsBreak: Local News & Alerts",
-      "published": "2026-12-13T19:56:27+00:00",
+      "title": "Crab rangoon dip and fried chicken: Meet D.C.'s Major Yum",
+      "url": "https://www.axios.com/local/washington-dc/2026/12/14/major-yum-dc-restaurant-bad-saint",
+      "source": "Axios D.C.",
+      "published": "2026-12-14T11:18:04+00:00",
       "smd_match": false,
       "also": []
     },
@@ -149,19 +149,19 @@
   "service_requests": {
     "window_days": 7,
     "total": 22,
-    "open": 12,
+    "open": 13,
     "overdue": 0,
     "top_types": [
       {
         "type": "Dc Health Rodent & Vector Control",
-        "count": 5
-      },
-      {
-        "type": "Illegal Dumping",
         "count": 4
       },
       {
-        "type": "Scheduled Yard Waste",
+        "type": "Trash Collection - Missed",
+        "count": 4
+      },
+      {
+        "type": "Illegal Dumping",
         "count": 3
       },
       {
@@ -169,11 +169,41 @@
         "count": 2
       },
       {
-        "type": "Bulk Collection",
-        "count": 1
+        "type": "Scheduled Yard Waste",
+        "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Trash Collection - Missed",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-12-16T02:16:27+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Trash Collection - Missed",
+        "location": "1000 block of Lamont Street NW",
+        "date": "2026-12-16T01:56:09+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Trash Collection - Missed",
+        "location": "1000 block of Lamont Street NW",
+        "date": "2026-12-15T23:54:57+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Trash Collection - Missed",
+        "location": "1100 block of Lamont Street NW",
+        "date": "2026-12-15T20:14:28+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "3300 block of 13th Street NW",
+        "date": "2026-12-15T20:06:08+00:00",
+        "status": "Open"
+      },
       {
         "type": "Scheduled Yard Waste",
         "location": "1000 block of Park Road NW",
@@ -190,37 +220,7 @@
         "type": "Illegal Dumping",
         "location": "1300 block of Irving Street NW",
         "date": "2026-12-14T17:40:18+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "3200 block of 13th Street NW",
-        "date": "2026-12-14T17:35:40+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Dockless Vehicle Parking Complaint",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-14T14:48:36+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "location": "1100 block of Lamont Street NW",
-        "date": "2026-12-14T12:51:09+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Illegal Dumping",
-        "location": "3300 block of 11th Street NW",
-        "date": "2026-12-13T14:55:46+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-13T00:39:46+00:00",
-        "status": "Open"
       }
     ]
   },
