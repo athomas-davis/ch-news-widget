@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T05:59:20.131191+00:00",
+  "generated_at": "2026-12-16T17:21:25.395772+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,6 +15,14 @@
   },
   "news": [
     {
+      "title": "Columbia Heights Street Vending Could Soon Look \"More Like a Farmers Market\"",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4zaTE1dkcyWU5IZzVFeFlHX3IyMkRTNlVRbWpIN2c1RkhFcU4zMEwwZWdTRlUwMHZZOHBXWXZ2S0pJX3lrSHZOS01xeGxLc2dUZjVYUDMxUTVOVHp3aTRBZ1VTNkxFNzM1Mldn?oc=5",
+      "source": "City Cast DC",
+      "published": "2026-12-16T09:00:04+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "EXCLUSIVE: ‘Pizza Airlines’ Coming to Columbia Heights!",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVVZ3cUJlQncyaXFfX0J3amJrYTVqTFlCY0oyd2xYWG8zQ1BFdkdwM09iSlJkSXlnZ2lyWUNabC1vQU1LZVNvZlFFYUhEaVFqczVtMThNLTlibDg2VTdKSFh6NkdJaVNOVW8xZ1FaTElaWGxzemR4RXlwQ3RZVDRRSWpGWW9BVjFH?oc=5",
       "source": "PoPville",
@@ -27,14 +35,6 @@
       "url": "https://www.axios.com/local/washington-dc/2026/12/14/major-yum-dc-restaurant-bad-saint",
       "source": "Axios D.C.",
       "published": "2026-12-14T11:18:04+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "The People Issue 2026",
-      "url": "https://washingtoncitypaper.com/article/797716/people-issue-2026/",
-      "source": "Washington City Paper",
-      "published": "2026-12-10T14:32:24+00:00",
       "smd_match": false,
       "also": []
     },
@@ -148,8 +148,8 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 22,
-    "open": 13,
+    "total": 21,
+    "open": 9,
     "overdue": 0,
     "top_types": [
       {
@@ -165,11 +165,11 @@
         "count": 3
       },
       {
-        "type": "Parking Enforcement",
+        "type": "Scheduled Yard Waste",
         "count": 2
       },
       {
-        "type": "Scheduled Yard Waste",
+        "type": "Parking Enforcement",
         "count": 2
       }
     ],
@@ -202,7 +202,7 @@
         "type": "Dc Health Rodent & Vector Control",
         "location": "3300 block of 13th Street NW",
         "date": "2026-12-15T20:06:08+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Scheduled Yard Waste",
