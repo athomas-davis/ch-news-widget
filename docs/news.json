@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:21:25.395772+00:00",
+  "generated_at": "2026-12-17T00:15:17.841166+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -7,7 +7,8 @@
       "ok": true
     },
     "service_requests": {
-      "ok": true
+      "ok": false,
+      "stale_since": "2026-12-16T17:21:25.395772+00:00"
     },
     "permits": {
       "ok": true
