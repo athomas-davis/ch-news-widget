@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:15:17.841166+00:00",
+  "generated_at": "2026-12-17T06:08:53.905279+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -7,8 +7,7 @@
       "ok": true
     },
     "service_requests": {
-      "ok": false,
-      "stale_since": "2026-12-16T17:21:25.395772+00:00"
+      "ok": true
     },
     "permits": {
       "ok": true
@@ -121,12 +120,12 @@
       "smd_match": false,
       "also": [
         {
-          "source": "WJLA",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWmtpNVBKS1Y5V3ZzTkNvYjZsLWtfOWxiSDd4YXVybzc2ZXE2VWZVQy1EZ0ZtdU1mMGFDTjh1MWkzNG1FZm5KVjVZUzE5ZXNVSndfM2pTanJVYUd6c01BdXpfSl9NSFZ6ODFka0U4d0xYVVVQWURkVDVRQ3VhUVVBaHVMSXBYWUZNWVhaTEVxZC0?oc=5"
-        },
-        {
           "source": "PoPville",
           "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPX2dmMHZYLTFzTER1czRXaGRRZEUwZnRIRERjMHRGUlB5YVdiYTBHSmVJeXpGVGhTSkc5bUVfNlJPU1B4bDBjNnVTNTZlSnd1MHJvcUtQWnpJbXZzNncwYktpV3hVYm40N3Faa19SdkpMR1dmNWhOajF2ZzJ3YlpPVzlTV0dKaDJkcHpQUg?oc=5"
+        },
+        {
+          "source": "WJLA",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWmtpNVBKS1Y5V3ZzTkNvYjZsLWtfOWxiSDd4YXVybzc2ZXE2VWZVQy1EZ0ZtdU1mMGFDTjh1MWkzNG1FZm5KVjVZUzE5ZXNVSndfM2pTanJVYUd6c01BdXpfSl9NSFZ6ODFka0U4d0xYVVVQWURkVDVRQ3VhUVVBaHVMSXBYWUZNWVhaTEVxZC0?oc=5"
         }
       ]
     },
@@ -150,7 +149,7 @@
   "service_requests": {
     "window_days": 7,
     "total": 21,
-    "open": 9,
+    "open": 8,
     "overdue": 0,
     "top_types": [
       {
@@ -166,11 +165,11 @@
         "count": 3
       },
       {
-        "type": "Scheduled Yard Waste",
+        "type": "Parking Enforcement",
         "count": 2
       },
       {
-        "type": "Parking Enforcement",
+        "type": "Scheduled Yard Waste",
         "count": 2
       }
     ],
