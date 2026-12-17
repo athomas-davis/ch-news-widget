@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:08:53.905279+00:00",
+  "generated_at": "2026-12-17T13:19:40.967387+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -50,7 +50,7 @@
       "title": "Meanwhile in Columbia Heights – Goat Walk – It’s Caption Contest Time!",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
       "source": "PoPville",
-      "published": "2026-12-08T17:15:53+00:00",
+      "published": "2026-12-08T08:00:00+00:00",
       "smd_match": false,
       "also": []
     },
@@ -120,12 +120,12 @@
       "smd_match": false,
       "also": [
         {
-          "source": "PoPville",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPX2dmMHZYLTFzTER1czRXaGRRZEUwZnRIRERjMHRGUlB5YVdiYTBHSmVJeXpGVGhTSkc5bUVfNlJPU1B4bDBjNnVTNTZlSnd1MHJvcUtQWnpJbXZzNncwYktpV3hVYm40N3Faa19SdkpMR1dmNWhOajF2ZzJ3YlpPVzlTV0dKaDJkcHpQUg?oc=5"
-        },
-        {
           "source": "WJLA",
           "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWmtpNVBKS1Y5V3ZzTkNvYjZsLWtfOWxiSDd4YXVybzc2ZXE2VWZVQy1EZ0ZtdU1mMGFDTjh1MWkzNG1FZm5KVjVZUzE5ZXNVSndfM2pTanJVYUd6c01BdXpfSl9NSFZ6ODFka0U4d0xYVVVQWURkVDVRQ3VhUVVBaHVMSXBYWUZNWVhaTEVxZC0?oc=5"
+        },
+        {
+          "source": "PoPville",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPX2dmMHZYLTFzTER1czRXaGRRZEUwZnRIRERjMHRGUlB5YVdiYTBHSmVJeXpGVGhTSkc5bUVfNlJPU1B4bDBjNnVTNTZlSnd1MHJvcUtQWnpJbXZzNncwYktpV3hVYm40N3Faa19SdkpMR1dmNWhOajF2ZzJ3YlpPVzlTV0dKaDJkcHpQUg?oc=5"
         }
       ]
     },
@@ -136,26 +136,14 @@
       "published": "2026-11-20T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Bouldering Project DC still opening “early 2027”, See what’s planned for Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNME9leW1oaFozVmRQa01YR1NmZk5Qdl9hODUyMi1qNGNhb1FQMmkwYjZGQ2tIX1FBRndMbHZ1ei0wWTFhbWZmQkloR2tfLUtTUFFOQjNNNWRCTnM5NDh1UDhGdEJEbEhzZDM5QWF2NV9DSVUycVFLQ2QxMmJZd0RVYXFWbkVEM2kyMVZybmw4T0JRdGlXWjN0TGx2NG5zN3d6N3FEYjhsenpzWTJxb1Yzcw?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-17T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 21,
+    "total": 19,
     "open": 8,
     "overdue": 0,
     "top_types": [
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 4
-      },
       {
         "type": "Trash Collection - Missed",
         "count": 4
@@ -165,12 +153,16 @@
         "count": 3
       },
       {
-        "type": "Parking Enforcement",
-        "count": 2
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 3
       },
       {
         "type": "Scheduled Yard Waste",
         "count": 2
+      },
+      {
+        "type": "Bulk Collection",
+        "count": 1
       }
     ],
     "recent": [
