@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:46:19.997965+00:00",
+  "generated_at": "2026-12-18T17:45:05.888514+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,18 +15,18 @@
   },
   "news": [
     {
-      "title": "Free, with live animals and Latin American music: GALA Theatre’s Three Kings Day celebration in Columbia Heights is Sunday, Jan. 3, at 2 p.m",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKM0w5WUthRG5vQm1OV2dzRG9VTlp6VUh1QXpEbWVpam14b1hsUXRaamF2cUNTaTVkcWVGYTcxbnF1UmhaaGFONFE5TjdUUnNyR3NJOGtfMnF6VEVMelJXSXBLeHFCXzBhYVdLblg5V3V3Si1tRXc?oc=5",
-      "source": "Secret DC",
-      "published": "2026-12-17T19:19:30+00:00",
+      "title": "Columbia Heights vs Richfield Boys Basketball - Dec 18, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPVlpZRHNnN3lINlcxVFNVX3RaN1VxNTliSEU3d2RhQm1DdklUQW9wTzdVYVhCVk81QUpVT1JXY0VkeHY0RURaa21vMGVBOWx1UXVtZ21ESktYU2NiaGZSUmpveGhTc2tnME0yY1ZUUTR5TV9ZVU9DV0pyaXRudHBnVnhjRGNqaHhUTjBiY3pLM2ZXU1V4UkZuUVdZVUxHQm5WWXJF?oc=5",
+      "source": "Sports Illustrated",
+      "published": "2026-12-18T10:39:27+00:00",
       "smd_match": false,
       "also": []
     },
     {
-      "title": "Columbia Heights Street Vending Could Soon Look \"More Like a Farmers Market\"",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4zaTE1dkcyWU5IZzVFeFlHX3IyMkRTNlVRbWpIN2c1RkhFcU4zMEwwZWdTRlUwMHZZOHBXWXZ2S0pJX3lrSHZOS01xeGxLc2dUZjVYUDMxUTVOVHp3aTRBZ1VTNkxFNzM1Mldn?oc=5",
-      "source": "City Cast DC",
-      "published": "2026-12-16T09:00:04+00:00",
+      "title": "Free, with live animals and Latin American music: GALA Theatre’s Three Kings Day celebration in Columbia Heights is Sunday, Jan. 3, at 2 p.m",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKM0w5WUthRG5vQm1OV2dzRG9VTlp6VUh1QXpEbWVpam14b1hsUXRaamF2cUNTaTVkcWVGYTcxbnF1UmhaaGFONFE5TjdUUnNyR3NJOGtfMnF6VEVMelJXSXBLeHFCXzBhYVdLblg5V3V3Si1tRXc?oc=5",
+      "source": "Secret DC",
+      "published": "2026-12-17T19:19:30+00:00",
       "smd_match": false,
       "also": []
     },
@@ -74,6 +74,14 @@
       "title": "Four Northwest DC Men Charged in Conspiracy Tied to Five Columbia Heights Shootings",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5",
       "source": "Hoodline",
+      "published": "2026-12-07T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Team Highlights: Varsity Boys Basketball Columbia Heights Education Campus vs. Ron Brown High School - Ron",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtbzFpMko2UlVHd2oyNWRJazVXYzNmc29paGQ4MmdGMnd6RjV1bU15eXFhMmsyeTZyN2pfaFNjb3ZZbXFWTm11SW4zRkM2bm5yeno3YmRrYmJOUG45RzRkak9R?oc=5",
+      "source": "NFHS Network",
       "published": "2026-12-07T08:00:00+00:00",
       "smd_match": false,
       "also": []
@@ -149,12 +157,16 @@
   "service_requests": {
     "window_days": 7,
     "total": 23,
-    "open": 10,
-    "overdue": 4,
+    "open": 7,
+    "overdue": 0,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 5
+        "count": 6
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 4
       },
       {
         "type": "Trash Collection - Missed",
@@ -162,11 +174,7 @@
       },
       {
         "type": "Illegal Dumping",
-        "count": 3
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 3
+        "count": 2
       },
       {
         "type": "Scheduled Yard Waste",
@@ -175,10 +183,22 @@
     ],
     "recent": [
       {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "14th Street NW & Park Road NW",
+        "date": "2026-12-18T13:38:38+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "1100 block of Lamont Street NW",
+        "date": "2026-12-18T13:03:44+00:00",
+        "status": "Open"
+      },
+      {
         "type": "Sanitation Enforcement",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-18T01:11:59+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Parking Enforcement",
@@ -209,18 +229,6 @@
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-17T17:23:16+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Trash Collection - Missed",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-16T02:16:27+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Trash Collection - Missed",
-        "location": "1000 block of Lamont Street NW",
-        "date": "2026-12-16T01:56:09+00:00",
-        "status": "Open"
       }
     ]
   },
