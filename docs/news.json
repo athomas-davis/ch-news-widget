@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:09:02.360606+00:00",
+  "generated_at": "2026-12-19T23:54:46.198986+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,17 +142,13 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 24,
-    "open": 9,
+    "total": 25,
+    "open": 11,
     "overdue": 1,
     "top_types": [
       {
         "type": "Parking Enforcement",
         "count": 6
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 4
       },
       {
         "type": "Trash Collection - Missed",
@@ -163,11 +159,27 @@
         "count": 3
       },
       {
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 3
+      },
+      {
         "type": "Illegal Dumping",
         "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Dead Animal Collection",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-19T22:07:34+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Traffic Lights And Pedestrian Walk Signals",
+        "location": "3100 block of 14th Street NW",
+        "date": "2026-12-19T18:52:35+00:00",
+        "status": "Open"
+      },
       {
         "type": "Scheduled Yard Waste",
         "location": "1200 block of Kenyon Street NW",
@@ -203,18 +215,6 @@
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-18T01:11:59+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "14th Street NW & Kenyon Street NW",
-        "date": "2026-12-17T22:10:18+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Roadway Markings / Pylons",
-        "location": "3200 block of 13th Street NW",
-        "date": "2026-12-17T18:42:34+00:00",
-        "status": "Open"
       }
     ]
   },
