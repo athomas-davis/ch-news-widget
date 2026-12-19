@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:07:25.999775+00:00",
+  "generated_at": "2026-12-19T05:23:15.722448+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -149,7 +149,7 @@
     "window_days": 7,
     "total": 26,
     "open": 9,
-    "overdue": 0,
+    "overdue": 1,
     "top_types": [
       {
         "type": "Parking Enforcement",
