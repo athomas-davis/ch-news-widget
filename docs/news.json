@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:23:15.722448+00:00",
+  "generated_at": "2026-12-19T12:24:20.941453+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -71,6 +71,14 @@
       "also": []
     },
     {
+      "title": "“Whatever happened to the artwork installed inside the Columbia Heights metro station?” Find the answer below",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ1JTS204aW1ZaGFmTjQ1U0drbnh5UTE2cXpTS0x6b0lQQmg4MnV0Szc4T09kYVZVcmpLZlQ3NzJibThmdDRaTE5pdFFOclc3ZXBZdEZlc3VUQ09ERHgwZFhkMGdoaEdtWDFYZUFHS3dUR1ZuVGhEWU1CekI0aDRmYV9mM2pkaTZjeVhJdFp0eW9URnFLa1pEMHJoTnprc0lkaEE?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-09T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Meanwhile in Columbia Heights – Goat Walk – It’s Caption Contest Time!",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
       "source": "PoPville",
@@ -130,24 +138,11 @@
       "published": "2026-11-25T18:15:47+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Man killed in Columbia Heights shooting",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRV94SWhXTENoNHlZM194SGJpUTFFb3pmNFNRTU9JZzVzN3ExT1pvNTk4M1dVbzB6OHlxMkhPbGFoa2hfUTdsWm9wUWNCdU1UUWxnUTlONndicElUY0VzX2lLejh5NDgwX1NabjhMSzNvVHE2dWNHaEJzZzlSaDhSTURmM1lVYW8wTklwZjM4R18zcDRtVHlJMXNjal_SAaIBQVVfeXFMT0ZFS2lvYXhDYk1PNGlKVFNOcXpLWk5NYWhRM2xHd0kzSUlnZ1IzSEJqT0pnSmhCbFFNNGZiSzdmLWh6NVoxLWFkcXdnd1l6MDJvd0JhSXBVbXQteExvRlByTHdEQ3JqaVZsY0ttb2cxZjE4X0dDMWdpS09tVHZ2WGdtak1nUzN4ZGVZOGFpV1JxMjR2ZDNoX3JiM3lmY2cyTy13?oc=5",
-      "source": "DC News Now",
-      "published": "2026-11-22T08:00:00+00:00",
-      "smd_match": false,
-      "also": [
-        {
-          "source": "WUSA9",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPWmpRV252a0Rqa2pKN2tsVE93MHBYbEZqOUdpM25TT0l5bFZNbl9zMW9ZdFhHeVVyY2Rod3dTZnRId2lnSzZINUUwSEh4ODBjT3AyS3BFZUV4X0l4V0c3QWtHTkRxOWk5OHNxTFBPY2tIRmRfTmpNSkpMMURmNmFZNXlvTDBvYmg2U0VOODRPY3M0VExrTG1sUHAwSVVqVHNrZ1JMNmNwWmhzZlFTYVduMWJOemtpWTB2c3NMSld2ZUFMTGJFQ1pWV0M3R2Eyai1sdUg5a0VwUU1LYXZpOGZhdFQ0YUY5dw?oc=5"
-        }
-      ]
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 26,
+    "total": 25,
     "open": 9,
     "overdue": 1,
     "top_types": [
@@ -157,7 +152,7 @@
       },
       {
         "type": "Dc Health Rodent & Vector Control",
-        "count": 5
+        "count": 4
       },
       {
         "type": "Trash Collection - Missed",
