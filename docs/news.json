@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:54:46.198986+00:00",
+  "generated_at": "2026-12-20T05:13:13.764536+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -246,13 +246,6 @@
       "address": "1103 Kenyon St NW",
       "description": "REMOVE AND REPLACE 5 WINDOWS and 1 DOOR, RENEWAL by ANDERSEN, NO STRUCTURAL CHANGES, NO WIDENING OF EXISTING OPENINGS",
       "issued": "2026-07-02T04:00:00+00:00"
-    },
-    {
-      "permit_id": "B2601914",
-      "kind": "Alteration and Repair",
-      "address": "3234 11th St NW",
-      "description": "Occupancy load increase to 52 persons. install new shutter exhaust ventilation fan air lift t12 in wall above door in kitchen. no new construction all…",
-      "issued": "2026-06-23T04:00:00+00:00"
     }
   ]
 }
