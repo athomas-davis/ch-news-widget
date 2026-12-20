@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T05:13:13.764536+00:00",
+  "generated_at": "2026-12-20T12:30:42.267370+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,6 +15,14 @@
   },
   "news": [
     {
+      "title": "Possible hazard near Columbia Heights platform, Washington DC",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdweXltTzJPOXNJTDYtN3ZYX2xYN0xBZ1RYVW04N3pLRHhBR3g3TWJicjNDRTRJVHVHbmQ0am1mWmJ6VUxoWXpRRUVJdm1oa09JN3F0VnVjcWpHQ0lQNVpzR3BZajk2djlhV192dW0tY0JBQXpwcm1vV0otXy0zSHZTYVdIa2I1cjBFa3dNRnl1Y0FiZEtEczR6cnZGcHFwWlVmR29mWXNoTElRMmNJbldyNjd1OHd2ZEE?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "published": "2026-12-20T06:10:15+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Major Yum Is Bringing Casual Chinese-Korean to Columbia Heights",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa18yWUx5OGIyamMxLVRRSjhuN3g4cWV4bnAwd0pHRmU2cUhGRndrN1hrTkZDM05FQzBpVWMydVRSVXQwQUJzTUlRWHJSS3lNWlZLNDZ4SDBHelhwS1EtV3hJdldnMmUwaGxKTm5HMmlTMkdaSFM5VUdITWlGLXFIc01PdGpuOW9CeGFkVjh6eXhNb29FSGhraEJuZkxlTmJMSnNv?oc=5",
       "source": "Washingtonian",
@@ -23,10 +31,10 @@
       "also": []
     },
     {
-      "title": "Columbia Heights vs Richfield Boys Basketball - Dec 18, 2026",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPVlpZRHNnN3lINlcxVFNVX3RaN1VxNTliSEU3d2RhQm1DdklUQW9wTzdVYVhCVk81QUpVT1JXY0VkeHY0RURaa21vMGVBOWx1UXVtZ21ESktYU2NiaGZSUmpveGhTc2tnME0yY1ZUUTR5TV9ZVU9DV0pyaXRudHBnVnhjRGNqaHhUTjBiY3pLM2ZXU1V4UkZuUVdZVUxHQm5WWXJF?oc=5",
+      "title": "Preview - Columbia Heights vs Richfield Boys Basketball - Dec 18, 2026",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWUJxN2FlMFNBNnhyYlFhdFNkLU9qZDQwTEtISmoxQVI5V1VheEtWSHhCbmg2QlpFYl94M2p4VmR3NzhCQkxwRHNoLW5aeUhiaDRCSkp0bUFKVUNwZDlVZGNvajQyc1Z2cDJpU1M4WW00RmRLLTI3QU1IWmlGeGRGdmp2eldISWtQcy1nV3dEOTF2UktBSWtib0VaaFg5V09QR0xMS1c4NG1uWjdxN3c?oc=5",
       "source": "Sports Illustrated",
-      "published": "2026-12-18T10:39:27+00:00",
+      "published": "2026-12-18T11:52:38+00:00",
       "smd_match": false,
       "also": []
     },
@@ -95,14 +103,6 @@
       "also": []
     },
     {
-      "title": "Four Northwest DC Men Charged in Conspiracy Tied to Five Columbia Heights Shootings",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5",
-      "source": "Hoodline",
-      "published": "2026-12-07T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
       "title": "Team Highlights: Varsity Boys Basketball Columbia Heights Education Campus vs. Ron Brown High School - Ron",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtbzFpMko2UlVHd2oyNWRJazVXYzNmc29paGQ4MmdGMnd6RjV1bU15eXFhMmsyeTZyN2pfaFNjb3ZZbXFWTm11SW4zRkM2bm5yeno3YmRrYmJOUG45RzRkak9R?oc=5",
       "source": "NFHS Network",
@@ -114,9 +114,14 @@
       "title": "DC police announce 4 arrests in series of Northwest DC shootings in Columbia Heights",
       "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPX1ZWcTlVZ2VhS0M5LW1sT3FXUjNEQU9RbC1jTGpsMFFFSG12cmc4ZkkzaXFlRkFRcm1QWWdmX1F2V2Q1bEVGMjc1TnEzMklWTGpOV2pZSGR4dFJ6YWhER1hGU2V3MW5fVjk1MHgtblZzR2E2WE84d2l0bjNoYVpYMU0wR0phdV9NMllUQmhOUkNUOXpmcVI2dFJra2kzQ1M5bjZ0YlRWWHZRMG90cnl0TllrTXlLMWxfdVc1UVRxa0R4Vzk4SGlwZko3Z19QaVZnZ2dNTnd5M1VuUkYxdXV2aEJKZmRtazhfWTFRejBVbWpLNVhyZ0NpUE5OYlF2R3Jqck01MHNrQ0pOS1A0bVoyQw?oc=5",
       "source": "WJLA",
-      "published": "2026-12-07T04:16:32+00:00",
+      "published": "2026-12-06T08:00:00+00:00",
       "smd_match": false,
-      "also": []
+      "also": [
+        {
+          "source": "Hoodline",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5"
+        }
+      ]
     },
     {
       "title": "UPDATE: Now Hoping to Open the week of 14th. “Major Yum, a Chinese-Korean fast-casual restaurant from chef and restaurateur Scott Chung, opening soon in Columbia Heights.”",
@@ -142,7 +147,7 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 25,
+    "total": 24,
     "open": 11,
     "overdue": 1,
     "top_types": [
@@ -163,8 +168,8 @@
         "count": 3
       },
       {
-        "type": "Illegal Dumping",
-        "count": 2
+        "type": "Bulk Collection",
+        "count": 1
       }
     ],
     "recent": [
