@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:46:34.639921+00:00",
+  "generated_at": "2026-12-21T21:08:10.568473+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -28,7 +28,12 @@
       "source": "Washingtonian",
       "published": "2026-12-18T20:10:52+00:00",
       "smd_match": false,
-      "also": []
+      "also": [
+        {
+          "source": "PoPville",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9UTnRONElMRVl3eDJtbmVoYlNYUUNqdW03dGl4bEVScmdqUWpCWHFjb1dSSk5ZLVFlX1FzZlc4N1dCTjZvR1lVSFhnakpRbE8xX3R1cXpEMGc3MzZCWXdwWjdUaWs4UEowOFhiOGhOSnF5TUpRRE1zbQ?oc=5"
+        }
+      ]
     },
     {
       "title": "Person experiencing headache at Columbia Heights Metro Station, Washington DC",
@@ -95,6 +100,14 @@
       "also": []
     },
     {
+      "title": "Team Highlights: Varsity Boys Basketball Ballou High School vs. Columbia Heights Education Campus - Columbia",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ya1ZqdTZGWGtKcEVubE9ybkhjZ2ZIYV9PUElJV1ZJUG1lWW51N3d3Z2dsdGgwUktOZFZPMHBJRUd0elJiWjNLUnJzTXAxcGY0Um9uMF9vOGQweGVZTjRUNkxR?oc=5",
+      "source": "NFHS Network",
+      "published": "2026-12-11T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "DC Police Help 75 Kids Shop at Columbia Heights Target",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaFJPU2NjTmdyMk1UT3l6LXJsekdFM3RZaGNwcko2TWlaOXMxLVk2QkJDbC15NHdJTWUta2xwRmFtZ08yNFQ2dzlZNXlfbHNhY0dWQmJQSlZhVnJzVkI0OEJGb0VDODUxVnF5WWh4Q014dUVlbmw2bnJPN2lRbV82cjJSSE9heW9CSEFfVkhUOVhvVVR3RjB3QmhBTnd6QlE5MUE?oc=5",
       "source": "Hoodline",
@@ -125,44 +138,60 @@
       "published": "2026-12-07T09:57:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Team Highlights: Varsity Boys Basketball Columbia Heights Education Campus vs. Ron Brown High School - Ron",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtbzFpMko2UlVHd2oyNWRJazVXYzNmc29paGQ4MmdGMnd6RjV1bU15eXFhMmsyeTZyN2pfaFNjb3ZZbXFWTm11SW4zRkM2bm5yeno3YmRrYmJOUG45RzRkak9R?oc=5",
-      "source": "NFHS Network",
-      "published": "2026-12-07T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
     "total": 22,
-    "open": 10,
+    "open": 9,
     "overdue": 1,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 6
+        "count": 5
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 4
       },
       {
         "type": "Trash Collection - Missed",
         "count": 4
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 3
+        "type": "Roadway Markings / Pylons",
+        "count": 1
       },
       {
-        "type": "Scheduled Yard Waste",
-        "count": 2
-      },
-      {
-        "type": "Bulk Collection",
+        "type": "Tree Removal",
         "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-21T20:37:38+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Pothole",
+        "location": "1000 block of Park Road NW",
+        "date": "2026-12-21T20:29:09+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Bulk Collection",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-12-21T20:03:21+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Illegal Dumping",
+        "location": "1300 block of Irving Street NW",
+        "date": "2026-12-21T14:17:33+00:00",
+        "status": "Open"
+      },
       {
         "type": "Dead Animal Collection",
         "location": "1300 block of Kenyon Street NW",
@@ -185,30 +214,6 @@
         "type": "Dc Health Rodent & Vector Control",
         "location": "3200 block of 13th Street NW",
         "date": "2026-12-18T19:07:54+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Tree Removal",
-        "location": "3200 block of 13th Street NW",
-        "date": "2026-12-18T19:05:31+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "14th Street NW & Park Road NW",
-        "date": "2026-12-18T13:38:38+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1100 block of Lamont Street NW",
-        "date": "2026-12-18T13:03:44+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Sanitation Enforcement",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-18T01:11:59+00:00",
         "status": "Closed"
       }
     ]
