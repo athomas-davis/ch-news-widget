@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:27:31.353509+00:00",
+  "generated_at": "2026-12-21T10:46:34.639921+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -7,12 +7,10 @@
       "ok": true
     },
     "service_requests": {
-      "ok": false,
-      "stale_since": "2026-12-20T19:23:01.605384+00:00"
+      "ok": true
     },
     "permits": {
-      "ok": false,
-      "stale_since": "2026-12-20T19:23:01.605384+00:00"
+      "ok": true
     }
   },
   "news": [
@@ -29,6 +27,14 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa18yWUx5OGIyamMxLVRRSjhuN3g4cWV4bnAwd0pHRmU2cUhGRndrN1hrTkZDM05FQzBpVWMydVRSVXQwQUJzTUlRWHJSS3lNWlZLNDZ4SDBHelhwS1EtV3hJdldnMmUwaGxKTm5HMmlTMkdaSFM5VUdITWlGLXFIc01PdGpuOW9CeGFkVjh6eXhNb29FSGhraEJuZkxlTmJMSnNv?oc=5",
       "source": "Washingtonian",
       "published": "2026-12-18T20:10:52+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Person experiencing headache at Columbia Heights Metro Station, Washington DC",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTmRvczVFT3NFUzJLTENaUEFIM2Z5UVZOTjhPdG9neHRWZDdKcEVtZ29mY1l6R29aVDdIdGxjRDhoMXBVekNBR1ppeFowUkJOZ3dBMjZGMGFzNW1RTHBELXZYdjFtamxtT19EeElVbURmZHhRTDBlZVVZanBXc1JwN1NmaFF1RWVWNnlTOEgyRXdlWXdTOFBpRlM0LXE1TXNDaWFjVkRNeGNsdXhfQjVsa3l3UXBWdk44M0Y2SjJLMW1hdGxIUFVSbTRfNGVWeDlQeWln?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "published": "2026-12-18T15:34:12+00:00",
       "smd_match": false,
       "also": []
     },
@@ -81,6 +87,14 @@
       "also": []
     },
     {
+      "title": "Robbery and assault reported at Columbia Heights Metro, Washington DC",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdGNXdVVsdHZja0VMMDRFZVJnRlhGeWdMOTNPX091dC1LeWItbDYxWWM4ZXlFZi1HUWxhVEZqQzN3Z2ZGMUxNZ1djT2QtWlB3SllyVGloUUVQNEk5TDZCVkN5TnZ6MU9jUTNsbmR2VUVLTENtcGhFWTBUZXBZdmlLM1VjcFh5dzZ0Wk94eW1jYmZuM0p1dWNYNkhlNHdGTXlDem1ORndHSXZGaW52bGRkTElVWjNDcU81T3pPbWptU2xEeVc0VHJfc3NB?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "published": "2026-12-12T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "DC Police Help 75 Kids Shop at Columbia Heights Target",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaFJPU2NjTmdyMk1UT3l6LXJsekdFM3RZaGNwcko2TWlaOXMxLVk2QkJDbC15NHdJTWUta2xwRmFtZ08yNFQ2dzlZNXlfbHNhY0dWQmJQSlZhVnJzVkI0OEJGb0VDODUxVnF5WWh4Q014dUVlbmw2bnJPN2lRbV82cjJSSE9heW9CSEFfVkhUOVhvVVR3RjB3QmhBTnd6QlE5MUE?oc=5",
       "source": "Hoodline",
@@ -119,38 +133,12 @@
       "published": "2026-12-07T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "DC police announce 4 arrests in series of Northwest DC shootings in Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPX1ZWcTlVZ2VhS0M5LW1sT3FXUjNEQU9RbC1jTGpsMFFFSG12cmc4ZkkzaXFlRkFRcm1QWWdmX1F2V2Q1bEVGMjc1TnEzMklWTGpOV2pZSGR4dFJ6YWhER1hGU2V3MW5fVjk1MHgtblZzR2E2WE84d2l0bjNoYVpYMU0wR0phdV9NMllUQmhOUkNUOXpmcVI2dFJra2kzQ1M5bjZ0YlRWWHZRMG90cnl0TllrTXlLMWxfdVc1UVRxa0R4Vzk4SGlwZko3Z19QaVZnZ2dNTnd5M1VuUkYxdXV2aEJKZmRtazhfWTFRejBVbWpLNVhyZ0NpUE5OYlF2R3Jqck01MHNrQ0pOS1A0bVoyQw?oc=5",
-      "source": "WJLA",
-      "published": "2026-12-06T08:00:00+00:00",
-      "smd_match": false,
-      "also": [
-        {
-          "source": "Hoodline",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5"
-        }
-      ]
-    },
-    {
-      "title": "UPDATE: Now Hoping to Open the week of 14th. “Major Yum, a Chinese-Korean fast-casual restaurant from chef and restaurateur Scott Chung, opening soon in Columbia Heights.”",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObExPZGJsdklKMEdiaGRzN0FVSFlzenh5WmNxZFRQZ0pHa3JuWFZTUHFyczh6NjM2Y3IxaldTYVhUVmtFOHNfcnlOV204ZmZXWjR3dkEzU0dOQ3VwcG1rRER4ZDZmWDJLazY5OUJoU3RIRnVaZ2x4V1BsS0JYZ2lRRDVORlFZQ1ltRno0UlhTallIR2FZZ1RnZmY2VjNVN0JfTUxBMXlNVUtjeEtJWU43UTJLQkZQajdRb3Bn?oc=5",
-      "source": "PoPville",
-      "published": "2026-12-01T08:00:00+00:00",
-      "smd_match": false,
-      "also": [
-        {
-          "source": "Hoodline",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZzRVU0ZhYXhpWHFHcWRyVU5vZFpsOWd5LW92ZlpVZFJoZnZjWk1uWGZPR3hNR2YtVm5WcE9Sam5iUXYtaFVheTE5NUQ2T2JMUHcweS1lSWgwNG5abjVzME9vbktydURhZGk1OFFuUldJUWxZNVpTTTBBUFRtVGhtV054RWNaejREQ3pFLTZ5LTJvd0pNeHVrbjNIVlRUVkNB?oc=5"
-        }
-      ]
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 24,
-    "open": 11,
+    "total": 22,
+    "open": 10,
     "overdue": 1,
     "top_types": [
       {
@@ -162,12 +150,12 @@
         "count": 4
       },
       {
-        "type": "Scheduled Yard Waste",
+        "type": "Dc Health Rodent & Vector Control",
         "count": 3
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 3
+        "type": "Scheduled Yard Waste",
+        "count": 2
       },
       {
         "type": "Bulk Collection",
