@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:23:01.605384+00:00",
+  "generated_at": "2026-12-21T00:27:31.353509+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -7,10 +7,12 @@
       "ok": true
     },
     "service_requests": {
-      "ok": true
+      "ok": false,
+      "stale_since": "2026-12-20T19:23:01.605384+00:00"
     },
     "permits": {
-      "ok": true
+      "ok": false,
+      "stale_since": "2026-12-20T19:23:01.605384+00:00"
     }
   },
   "news": [
@@ -27,6 +29,14 @@
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa18yWUx5OGIyamMxLVRRSjhuN3g4cWV4bnAwd0pHRmU2cUhGRndrN1hrTkZDM05FQzBpVWMydVRSVXQwQUJzTUlRWHJSS3lNWlZLNDZ4SDBHelhwS1EtV3hJdldnMmUwaGxKTm5HMmlTMkdaSFM5VUdITWlGLXFIc01PdGpuOW9CeGFkVjh6eXhNb29FSGhraEJuZkxlTmJMSnNv?oc=5",
       "source": "Washingtonian",
       "published": "2026-12-18T20:10:52+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Preview - Columbia Heights vs Richfield Boys Basketball - Dec 18, 2026",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWUJxN2FlMFNBNnhyYlFhdFNkLU9qZDQwTEtISmoxQVI5V1VheEtWSHhCbmg2QlpFYl94M2p4VmR3NzhCQkxwRHNoLW5aeUhiaDRCSkp0bUFKVUNwZDlVZGNvajQyc1Z2cDJpU1M4WW00RmRLLTI3QU1IWmlGeGRGdmp2eldISWtQcy1nV3dEOTF2UktBSWtib0VaaFg5V09QR0xMS1c4NG1uWjdxN3c?oc=5",
+      "source": "Sports Illustrated",
+      "published": "2026-12-18T11:52:38+00:00",
       "smd_match": false,
       "also": []
     },
@@ -135,14 +145,6 @@
           "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZzRVU0ZhYXhpWHFHcWRyVU5vZFpsOWd5LW92ZlpVZFJoZnZjWk1uWGZPR3hNR2YtVm5WcE9Sam5iUXYtaFVheTE5NUQ2T2JMUHcweS1lSWgwNG5abjVzME9vbktydURhZGk1OFFuUldJUWxZNVpTTTBBUFRtVGhtV054RWNaejREQ3pFLTZ5LTJvd0pNeHVrbjNIVlRUVkNB?oc=5"
         }
       ]
-    },
-    {
-      "title": "Great New Mural by Valeria Carboni Up at Mood District in Columbia Heights!",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNREpDRklQY0NNY29HZzVuWUxNc2IxcFNvb3Q4YklLQnc5T2NKQndIc3VCWGtCeGZuNFFtc2Y3NUdrai0yNDh2UzFMcXR3YjdhTnhuS0RRcnI1LTRHS1pVUTZuM0pKOTQ0RDFNWDNydkprRGRkZEF4OWJmaTB0aU1jaTZRRS1VUVl2LW5JclNwUXdNQVdG?oc=5",
-      "source": "PoPville",
-      "published": "2026-11-25T18:15:47+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
