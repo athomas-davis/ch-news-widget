@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T02:42:44.952859+00:00",
+  "generated_at": "2026-12-22T19:24:29.229884+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,21 +142,21 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 23,
-    "open": 9,
-    "overdue": 1,
+    "total": 21,
+    "open": 8,
+    "overdue": 2,
     "top_types": [
       {
         "type": "Parking Enforcement",
         "count": 6
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 4
+        "type": "Trash Collection - Missed",
+        "count": 3
       },
       {
-        "type": "Trash Collection - Missed",
-        "count": 4
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 3
       },
       {
         "type": "Roadway Markings / Pylons",
@@ -169,6 +169,12 @@
     ],
     "recent": [
       {
+        "type": "Trash Collection - Missed",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-22T16:39:09+00:00",
+        "status": "Open"
+      },
+      {
         "type": "Parking Enforcement",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-21T23:18:48+00:00",
@@ -178,7 +184,7 @@
         "type": "Dc Health Rodent & Vector Control",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-21T20:37:38+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Pothole",
@@ -202,18 +208,12 @@
         "type": "Dead Animal Collection",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-19T22:07:34+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Traffic Lights And Pedestrian Walk Signals",
         "location": "3100 block of 14th Street NW",
         "date": "2026-12-19T18:52:35+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-18T19:12:16+00:00",
         "status": "Open"
       }
     ]
