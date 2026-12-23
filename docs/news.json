@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T01:27:24.385523+00:00",
+  "generated_at": "2026-12-23T19:04:47.051395+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -132,18 +132,18 @@
       "also": []
     },
     {
-      "title": "Three teens among four arrested for multiple shootings in Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMjZCRGVNNHg2SVo2OTBFTVZMd29scU1GZ0p1dk5Va2ZmOW1hcVV4NkI5N1J1LVpOZE5RR3FUY0E4RmpBckJZQktmZjBJLVZDNW9BY3BZV21CeUc0a0VsdVlBdzVEOUZrd29LbG9UNWpzV2hfaXNkMHZqU2ZJaWpYSjByNEY3aDBlanpUMzNxZXhkeENRbVNFZW5KWnR3emVVcEYxWlQ5Z0FWWTFaWFlKanBDNmhmdHRLbFhENDYycFQ4a2c0Wk92UjU4V1dmdTVPeFZj?oc=5",
-      "source": "WUSA9",
-      "published": "2026-12-07T09:57:00+00:00",
+      "title": "“MPD Arrests Suspects in Northwest Shootings” Four Shooting in Columbia Heights, One in Mount Pleasant",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdVQyU21rWHFXb2Vuekk3REVzRkJkaXgyblByUFJVVVY5S3BBSmp0aU1kS0IxVGFvUTFCRmJNOUpFMGxWdF9DR2hjdWMtS3FMWGpZUmN2azcxTUdZTWlER1JJTUthanhuSERnLTQwTUNmWE1Ed3d6dkVLai1kNVNUT1ZOQmhLWEowMWIxRUdmUC1HemxhbFhmUlNncEVGdmkxSTYtYnNNZWZlZmt4Z1E?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-07T18:05:23+00:00",
       "smd_match": false,
       "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 20,
-    "open": 9,
+    "total": 23,
+    "open": 11,
     "overdue": 2,
     "top_types": [
       {
@@ -151,23 +151,41 @@
         "count": 6
       },
       {
+        "type": "Bulk Collection",
+        "count": 3
+      },
+      {
         "type": "Dc Health Rodent & Vector Control",
         "count": 3
       },
       {
-        "type": "Bulk Collection",
+        "type": "Dead Animal Collection",
         "count": 2
       },
       {
-        "type": "Trash Collection - Missed",
-        "count": 1
-      },
-      {
-        "type": "Roadway Markings / Pylons",
-        "count": 1
+        "type": "Scheduled Yard Waste",
+        "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "1100 block of Lamont Street NW",
+        "date": "2026-12-23T14:31:56+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Scheduled Yard Waste",
+        "location": "1100 block of Lamont Street NW",
+        "date": "2026-12-23T14:30:09+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Dead Animal Collection",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-23T13:40:56+00:00",
+        "status": "Open"
+      },
       {
         "type": "Bulk Collection",
         "location": "1300 block of Kenyon Street NW",
@@ -197,28 +215,17 @@
         "location": "1000 block of Park Road NW",
         "date": "2026-12-21T20:29:09+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1200 block of Kenyon Street NW",
-        "date": "2026-12-21T20:03:21+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Illegal Dumping",
-        "location": "1300 block of Irving Street NW",
-        "date": "2026-12-21T14:17:33+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Dead Animal Collection",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-19T22:07:34+00:00",
-        "status": "Closed"
       }
     ]
   },
   "permits": [
+    {
+      "permit_id": "B2507143",
+      "kind": "Alteration and Repair",
+      "address": "1324 Kenyon St NW",
+      "description": "The scope of work for this new permit is intended to build upon the existing interior renovation already approved under B2409883. Specifically, this…",
+      "issued": "2026-12-21T05:00:00+00:00"
+    },
     {
       "permit_id": "SG2600293",
       "kind": "Sign",
