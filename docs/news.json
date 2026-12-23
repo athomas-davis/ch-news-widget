@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:24:29.229884+00:00",
+  "generated_at": "2026-12-23T01:27:24.385523+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,8 +142,8 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 21,
-    "open": 8,
+    "total": 20,
+    "open": 9,
     "overdue": 2,
     "top_types": [
       {
@@ -151,23 +151,29 @@
         "count": 6
       },
       {
-        "type": "Trash Collection - Missed",
-        "count": 3
-      },
-      {
         "type": "Dc Health Rodent & Vector Control",
         "count": 3
       },
       {
-        "type": "Roadway Markings / Pylons",
+        "type": "Bulk Collection",
+        "count": 2
+      },
+      {
+        "type": "Trash Collection - Missed",
         "count": 1
       },
       {
-        "type": "Tree Removal",
+        "type": "Roadway Markings / Pylons",
         "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-22T22:52:58+00:00",
+        "status": "Open"
+      },
       {
         "type": "Trash Collection - Missed",
         "location": "1300 block of Kenyon Street NW",
@@ -209,12 +215,6 @@
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-19T22:07:34+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Traffic Lights And Pedestrian Walk Signals",
-        "location": "3100 block of 14th Street NW",
-        "date": "2026-12-19T18:52:35+00:00",
-        "status": "Open"
       }
     ]
   },
