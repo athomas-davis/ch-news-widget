@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:31:52.494040+00:00",
+  "generated_at": "2026-12-24T10:34:08.751820+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -68,14 +68,6 @@
       "also": []
     },
     {
-      "title": "Columbia Heights Street Vending Could Soon Look \"More Like a Farmers Market\"",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4zaTE1dkcyWU5IZzVFeFlHX3IyMkRTNlVRbWpIN2c1RkhFcU4zMEwwZWdTRlUwMHZZOHBXWXZ2S0pJX3lrSHZOS01xeGxLc2dUZjVYUDMxUTVOVHp3aTRBZ1VTNkxFNzM1Mldn?oc=5",
-      "source": "City Cast DC",
-      "published": "2026-12-16T09:00:04+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
       "title": "EXCLUSIVE: ‘Pizza Airlines’ Coming to Columbia Heights!",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVVZ3cUJlQncyaXFfX0J3amJrYTVqTFlCY0oyd2xYWG8zQ1BFdkdwM09iSlJkSXlnZ2lyWUNabC1vQU1LZVNvZlFFYUhEaVFqczVtMThNLTlibDg2VTdKSFh6NkdJaVNOVW8xZ1FaTElaWGxzemR4RXlwQ3RZVDRRSWpGWW9BVjFH?oc=5",
       "source": "PoPville",
@@ -136,6 +128,14 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
       "source": "PoPville",
       "published": "2026-12-08T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "“MPD Arrests Suspects in Northwest Shootings” Four Shooting in Columbia Heights, One in Mount Pleasant",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdVQyU21rWHFXb2Vuekk3REVzRkJkaXgyblByUFJVVVY5S3BBSmp0aU1kS0IxVGFvUTFCRmJNOUpFMGxWdF9DR2hjdWMtS3FMWGpZUmN2azcxTUdZTWlER1JJTUthanhuSERnLTQwTUNmWE1Ed3d6dkVLai1kNVNUT1ZOQmhLWEowMWIxRUdmUC1HemxhbFhmUlNncEVGdmkxSTYtYnNNZWZlZmt4Z1E?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-07T18:05:23+00:00",
       "smd_match": false,
       "also": []
     }
@@ -218,41 +218,5 @@
       }
     ]
   },
-  "permits": [
-    {
-      "permit_id": "B2507143",
-      "kind": "Alteration and Repair",
-      "address": "1324 Kenyon St NW",
-      "description": "The scope of work for this new permit is intended to build upon the existing interior renovation already approved under B2409883. Specifically, this…",
-      "issued": "2026-12-21T05:00:00+00:00"
-    },
-    {
-      "permit_id": "SG2600293",
-      "kind": "Sign",
-      "address": "1338 Park Rd NW",
-      "description": "1 New building mounted sign 1 new ground mounted sign DC Stabilization Center",
-      "issued": "2026-10-06T04:00:00+00:00"
-    },
-    {
-      "permit_id": "B2604526",
-      "kind": "Alteration and Repair",
-      "address": "1315 Irving St NW",
-      "description": "Installation of new handrail to exterior steps to address inspection comments for change of ownership application (CO2501891)",
-      "issued": "2026-09-29T04:00:00+00:00"
-    },
-    {
-      "permit_id": "B2603125",
-      "kind": "Addition Alteration Repair",
-      "address": "1212 Park Rd NW",
-      "description": "The interior of the rowhouse is being demolished and gutted. Front Porch, Front Steps, Front Wall, and Party Walls are repaired. Rear Wall and existing…",
-      "issued": "2026-07-17T04:00:00+00:00"
-    },
-    {
-      "permit_id": "B2607053",
-      "kind": "Alteration and Repair",
-      "address": "1103 Kenyon St NW",
-      "description": "REMOVE AND REPLACE 5 WINDOWS and 1 DOOR, RENEWAL by ANDERSEN, NO STRUCTURAL CHANGES, NO WIDENING OF EXISTING OPENINGS",
-      "issued": "2026-07-02T04:00:00+00:00"
-    }
-  ]
+  "permits": []
 }
