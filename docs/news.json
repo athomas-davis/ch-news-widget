@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:04:47.051395+00:00",
+  "generated_at": "2026-12-24T01:31:52.494040+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,14 @@
     }
   },
   "news": [
+    {
+      "title": "Your guide to free and cheap New Year's Eve fun around D.C.",
+      "url": "https://www.axios.com/local/washington-dc/2025/12/26/new-years-eve-free-events-no-cover-bars-dc-md-va",
+      "source": "Axios D.C.",
+      "published": "2026-12-23T18:08:09+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "Possible hazard near Columbia Heights platform, Washington DC",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdweXltTzJPOXNJTDYtN3ZYX2xYN0xBZ1RYVW04N3pLRHhBR3g3TWJicjNDRTRJVHVHbmQ0am1mWmJ6VUxoWXpRRUVJdm1oa09JN3F0VnVjcWpHQ0lQNVpzR3BZajk2djlhV192dW0tY0JBQXpwcm1vV0otXy0zSHZTYVdIa2I1cjBFa3dNRnl1Y0FiZEtEczR6cnZGcHFwWlVmR29mWXNoTElRMmNJbldyNjd1OHd2ZEE?oc=5",
@@ -130,25 +138,17 @@
       "published": "2026-12-08T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "“MPD Arrests Suspects in Northwest Shootings” Four Shooting in Columbia Heights, One in Mount Pleasant",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdVQyU21rWHFXb2Vuekk3REVzRkJkaXgyblByUFJVVVY5S3BBSmp0aU1kS0IxVGFvUTFCRmJNOUpFMGxWdF9DR2hjdWMtS3FMWGpZUmN2azcxTUdZTWlER1JJTUthanhuSERnLTQwTUNmWE1Ed3d6dkVLai1kNVNUT1ZOQmhLWEowMWIxRUdmUC1HemxhbFhmUlNncEVGdmkxSTYtYnNNZWZlZmt4Z1E?oc=5",
-      "source": "PoPville",
-      "published": "2026-12-07T18:05:23+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 23,
-    "open": 11,
+    "total": 25,
+    "open": 12,
     "overdue": 2,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 6
+        "count": 7
       },
       {
         "type": "Bulk Collection",
@@ -159,15 +159,27 @@
         "count": 3
       },
       {
-        "type": "Dead Animal Collection",
+        "type": "Illegal Dumping",
         "count": 2
       },
       {
-        "type": "Scheduled Yard Waste",
+        "type": "Dead Animal Collection",
         "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-23T23:49:53+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Illegal Dumping",
+        "location": "3300 block of 11th Street NW",
+        "date": "2026-12-23T21:50:49+00:00",
+        "status": "Open"
+      },
       {
         "type": "Bulk Collection",
         "location": "1100 block of Lamont Street NW",
@@ -203,18 +215,6 @@
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-21T23:18:48+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-21T20:37:38+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Pothole",
-        "location": "1000 block of Park Road NW",
-        "date": "2026-12-21T20:29:09+00:00",
-        "status": "Open"
       }
     ]
   },
