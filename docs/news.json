@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:34:08.751820+00:00",
+  "generated_at": "2026-12-24T18:52:12.310637+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,13 +142,13 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 25,
-    "open": 12,
-    "overdue": 2,
+    "total": 22,
+    "open": 9,
+    "overdue": 1,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 7
+        "count": 3
       },
       {
         "type": "Bulk Collection",
@@ -169,6 +169,18 @@
     ],
     "recent": [
       {
+        "type": "Graffiti Removal",
+        "location": "14th Street NW & Park Road NW",
+        "date": "2026-12-24T18:09:43+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Roadway Signs",
+        "location": "14th Street NW & Park Road NW",
+        "date": "2026-12-24T18:08:22+00:00",
+        "status": "Open"
+      },
+      {
         "type": "Parking Enforcement",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-23T23:49:53+00:00",
@@ -178,7 +190,7 @@
         "type": "Illegal Dumping",
         "location": "3300 block of 11th Street NW",
         "date": "2026-12-23T21:50:49+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Bulk Collection",
@@ -196,27 +208,51 @@
         "type": "Dead Animal Collection",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-23T13:40:56+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Bulk Collection",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-22T22:52:58+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Trash Collection - Missed",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-22T16:39:09+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-21T23:18:48+00:00",
-        "status": "Closed"
       }
     ]
   },
-  "permits": []
+  "permits": [
+    {
+      "permit_id": "B2507143",
+      "kind": "Alteration and Repair",
+      "address": "1324 Kenyon St NW",
+      "description": "The scope of work for this new permit is intended to build upon the existing interior renovation already approved under B2409883. Specifically, this…",
+      "issued": "2026-12-21T05:00:00+00:00"
+    },
+    {
+      "permit_id": "SG2600293",
+      "kind": "Sign",
+      "address": "1338 Park Rd NW",
+      "description": "1 New building mounted sign 1 new ground mounted sign DC Stabilization Center",
+      "issued": "2026-10-06T04:00:00+00:00"
+    },
+    {
+      "permit_id": "B2604526",
+      "kind": "Alteration and Repair",
+      "address": "1315 Irving St NW",
+      "description": "Installation of new handrail to exterior steps to address inspection comments for change of ownership application (CO2501891)",
+      "issued": "2026-09-29T04:00:00+00:00"
+    },
+    {
+      "permit_id": "B2603125",
+      "kind": "Addition Alteration Repair",
+      "address": "1212 Park Rd NW",
+      "description": "The interior of the rowhouse is being demolished and gutted. Front Porch, Front Steps, Front Wall, and Party Walls are repaired. Rear Wall and existing…",
+      "issued": "2026-07-17T04:00:00+00:00"
+    },
+    {
+      "permit_id": "B2607053",
+      "kind": "Alteration and Repair",
+      "address": "1103 Kenyon St NW",
+      "description": "REMOVE AND REPLACE 5 WINDOWS and 1 DOOR, RENEWAL by ANDERSEN, NO STRUCTURAL CHANGES, NO WIDENING OF EXISTING OPENINGS",
+      "issued": "2026-07-02T04:00:00+00:00"
+    }
+  ]
 }
