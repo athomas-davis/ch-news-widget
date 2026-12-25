@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:24:53.213660+00:00",
+  "generated_at": "2026-12-25T10:43:45.108096+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -84,14 +84,6 @@
       "also": []
     },
     {
-      "title": "Robbery and assault reported at Columbia Heights Metro, Washington DC",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdGNXdVVsdHZja0VMMDRFZVJnRlhGeWdMOTNPX091dC1LeWItbDYxWWM4ZXlFZi1HUWxhVEZqQzN3Z2ZGMUxNZ1djT2QtWlB3SllyVGloUUVQNEk5TDZCVkN5TnZ6MU9jUTNsbmR2VUVLTENtcGhFWTBUZXBZdmlLM1VjcFh5dzZ0Wk94eW1jYmZuM0p1dWNYNkhlNHdGTXlDem1ORndHSXZGaW52bGRkTElVWjNDcU81T3pPbWptU2xEeVc0VHJfc3NB?oc=5",
-      "source": "NewsBreak: Local News & Alerts",
-      "published": "2026-12-12T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
       "title": "Team Highlights: Varsity Boys Basketball Ballou High School vs. Columbia Heights Education Campus - Columbia",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ya1ZqdTZGWGtKcEVubE9ybkhjZ2ZIYV9PUElJV1ZJUG1lWW51N3d3Z2dsdGgwUktOZFZPMHBJRUd0elJiWjNLUnJzTXAxcGY0Um9uMF9vOGQweGVZTjRUNkxR?oc=5",
       "source": "NFHS Network",
@@ -138,24 +130,28 @@
       "published": "2026-12-07T08:00:00+00:00",
       "smd_match": false,
       "also": []
+    },
+    {
+      "title": "Team Highlights: Varsity Boys Basketball Columbia Heights Education Campus vs. Ron Brown High School - Ron",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtbzFpMko2UlVHd2oyNWRJazVXYzNmc29paGQ4MmdGMnd6RjV1bU15eXFhMmsyeTZyN2pfaFNjb3ZZbXFWTm11SW4zRkM2bm5yeno3YmRrYmJOUG45RzRkak9R?oc=5",
+      "source": "NFHS Network",
+      "published": "2026-12-07T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 22,
-    "open": 9,
+    "total": 20,
+    "open": 8,
     "overdue": 2,
     "top_types": [
       {
         "type": "Parking Enforcement",
-        "count": 4
-      },
-      {
-        "type": "Bulk Collection",
         "count": 3
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
+        "type": "Bulk Collection",
         "count": 3
       },
       {
@@ -164,6 +160,10 @@
       },
       {
         "type": "Dead Animal Collection",
+        "count": 2
+      },
+      {
+        "type": "Scheduled Yard Waste",
         "count": 2
       }
     ],
