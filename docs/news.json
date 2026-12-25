@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T10:43:45.108096+00:00",
+  "generated_at": "2026-12-25T18:46:59.675626+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,10 +142,14 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 20,
+    "total": 18,
     "open": 8,
     "overdue": 2,
     "top_types": [
+      {
+        "type": "Illegal Dumping",
+        "count": 3
+      },
       {
         "type": "Parking Enforcement",
         "count": 3
@@ -155,19 +159,21 @@
         "count": 3
       },
       {
-        "type": "Illegal Dumping",
-        "count": 2
-      },
-      {
         "type": "Dead Animal Collection",
         "count": 2
       },
       {
-        "type": "Scheduled Yard Waste",
-        "count": 2
+        "type": "Trash Collection - Missed",
+        "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Illegal Dumping",
+        "location": "1100 block of Kenyon Street NW",
+        "date": "2026-12-25T16:05:41+00:00",
+        "status": "Open"
+      },
       {
         "type": "Parking Enforcement",
         "location": "3100 block of 14th Street NW",
@@ -209,12 +215,6 @@
         "location": "1100 block of Lamont Street NW",
         "date": "2026-12-23T14:30:09+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Dead Animal Collection",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-23T13:40:56+00:00",
-        "status": "Closed"
       }
     ]
   },
