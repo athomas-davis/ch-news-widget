@@ -1,10 +1,16 @@
 {
- "checked_at": "2026-12-26T04:15:27+00:00",
+ "checked_at": "2026-12-26T04:37:06+00:00",
+ "metro": null,
  "days": {
   "2026-12-25": {
    "trash": {
     "status": "Suspended",
     "why": "No pickup today.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "leaf": {
+    "status": "Suspended",
+    "why": "No leaf collection today.",
     "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
    },
    "parking": {
@@ -15,6 +21,26 @@
    "schools": {
     "status": "Closed",
     "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "library": {
+    "status": "Closed",
+    "why": "DC Public Library locations are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "rec": {
+    "status": "Closed",
+    "why": "Indoor recreation centers and pools are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "benefits": {
+    "status": "Closed",
+    "why": "Benefits centers are closed. District Direct is open online.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "dmv": {
+    "status": "Closed",
+    "why": "All DMV locations are closed. Many services are online.",
     "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
    },
    "notice": {
