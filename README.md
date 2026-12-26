@@ -123,8 +123,12 @@ Squarespace Code Block (widget/today-in-columbia-heights.html) reads status.json
 
 - A change is used only when a city notice states both the change and its date. Everything else falls back to the published calendar in the block.
 - The first four services that apply that day show up front; the rest are under **More services**. Change the order with `ORDER` in the block.
-- Seasonal rows (street sweeping, holiday trees, leaves) appear only inside the dates in `SEASONS`. Add ANC 1A meetings to `MEETINGS`.
-- Optional live Metro status: get a free key at developer.wmata.com and save it under **Settings → Secrets and variables → Actions** as `WMATA_KEY`.
+- Seasonal rows (street sweeping, holiday trees, leaves) appear only inside the dates in `SEASONS`.
+- Turned off for now: Metro, benefits centers and ANC 1A meetings. Add `'metro'`, `'benefits'` or `'anc'` back to `ORDER` in the block to show them. Metro also needs a free key from developer.wmata.com saved as the repository secret `WMATA_KEY`, and these lines under "Read city notices" in `update-status.yml`:
+  ```
+  env:
+    WMATA_KEY: ${{ secrets.WMATA_KEY }}
+  ```
 - To refresh right away: **Actions → Update city status → Run workflow**.
 - To correct something by hand: add a line to `CHANGES` in the Squarespace block. It overrides the live feed.
 - Once a year: add new holidays and school dates to the block.
