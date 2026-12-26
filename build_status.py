@@ -112,7 +112,8 @@ def read_notice(title: str, body: str, posted: date) -> dict:
     modified = bool(re.search(r"modified (district )?(government )?(holiday )?(service|schedule|posture)", title, re.I))
     if not default and modified:
         # "Modified District Government Services for X": the opening sentence names the day.
-        for s in lines[:4]:
+        # The live feed puts headline, date and author lines first, so look a little way down.
+        for s in lines[:20]:
             if re.search(r"\bobserve", s, re.I) and find_dates(s, posted):
                 default = [find_dates(s, posted)[0][1]]
                 break

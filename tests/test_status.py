@@ -60,4 +60,7 @@ x = b.build([{"title":"Snow Emergency","body":"<p>Mayor Bowser declared a snow e
 assert x=={}, x
 x = run("Update","<p>The snow emergency will be lifted on Tuesday, January 27 at 9:30 am.</p>",date(2026,1,26))
 assert x=={}, x
+# The live feed repeats the headline, date and author above the text
+x = run("Modified District Government Services for Christmas Day", "<span>Modified District Government Services for Christmas Day</span><div><time>Thursday, Dec 24, 2026</time></div><span>staff.name</span><div><time>Thu, 12/24/2026 - 9:29am</time></div><div>Subtitle</div><p>(WASHINGTON, DC) – On Friday, December 25, District Government will observe the Christmas holiday.</p><p>All parking enforcement will be suspended.</p>", date(2026,12,24))
+assert "notice" in x["2026-12-25"] and st(x,"2026-12-25","parking")=="Suspended" and "2026-12-24" not in x, x
 print("All status tests passed.")
