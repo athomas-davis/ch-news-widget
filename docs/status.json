@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-26T04:13:24+00:00",
+ "checked_at": "2026-12-26T04:15:27+00:00",
  "days": {
   "2026-12-25": {
    "trash": {
@@ -15,6 +15,10 @@
    "schools": {
     "status": "Closed",
     "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "notice": {
+    "text": "Modified District Government Services for Christmas Day",
     "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
    }
   },
