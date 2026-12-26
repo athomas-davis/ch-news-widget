@@ -302,6 +302,121 @@ def metro(key: str) -> dict:
     return {"status": "No alerts", "why": "No Green Line alerts or outages at Columbia Heights station.", "ok": True}
 
 
+# --- leaf collection, block by block -------------------------------------------
+
+GIS = "https://maps2.dcgis.dc.gov/dcgis/rest/services"
+SMD_LAYER = f"{GIS}/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/55/query"
+LEAF_LAYER = f"{GIS}/DPW/leafCollection2011Site/FeatureServer/0/query"   # the layer behind DPW's public Leaf Tracker
+LEAF_PAGE = "https://dpw.dc.gov/leaf"
+SMD = "1A06"
+_WHEN = rf"((?:{'|'.join(WEEKDAYS)}),?\s+)?({_M}\.?\s+\d{{1,2}}(?:,?\s+20\d\d)?)"
+PASS_STARTS = [
+    re.compile(rf"\b(first|second) pass\b[^.!]{{0,40}}\bSection ([A-D])\b[^.!]{{0,40}}?\b(?:begins?|starts?)\s+(?:on\s+)?{_WHEN}", re.I),
+    re.compile(rf"\bSection ([A-D])(?:'s)?\s+(first|second) pass\s+(?:will\s+)?(?:begins?|starts?)\s+(?:on\s+)?{_WHEN}", re.I),
+]
+
+
+def season_start(today: date) -> date:
+    return date(today.year if today.month >= 8 else today.year - 1, 8, 1)
+
+
+def leaf_starts(text: str, today: date) -> dict:
+    """'The second pass for leaf collection in Section A will begin Monday, December 28' -> {'A2': '2026-12-28'}"""
+    out = {}
+    for i, rx in enumerate(PASS_STARTS):
+        for m in rx.finditer(text):
+            which, section = (m[1], m[2]) if i == 0 else (m[2], m[1])
+            found = find_dates(m[4], today)
+            if found and found[0][1] >= season_start(today):
+                out[section.upper() + ("1" if which.lower() == "first" else "2")] = found[0][1].isoformat()
+    return out
+
+
+def leaf_summary(blocks: list[dict], today: date) -> dict:
+    """Count finished blocks in the section that covers most of the district, and name any blocks in another one."""
+    groups: dict[str, list] = {}
+    for b in blocks:
+        a = {k.lower(): v for k, v in b.items()}
+        section = str(a.get("route_num") or "")[-1:].upper()
+        if section in "ABCD" and section:
+            groups.setdefault(section, []).append(a)
+    if not groups:
+        raise ValueError("no blocks came back")
+    main_section = max(groups, key=lambda s: len(groups[s]))
+    begin = season_start(today)
+
+    def tally(rows, n):
+        days = []
+        for a in rows:
+            ms = a.get(f"comdate{n}")
+            when = datetime.fromtimestamp(ms / 1000, EASTERN).date() if ms else None
+            # Ignore completions left over from an earlier season.
+            if a.get("qa_streets" if n == 1 else "qa_streets_pass2") == "Completed" and when and when >= begin:
+                days.append(when)
+        return {"done": len(days), "total": len(rows), "last": max(days).isoformat() if days else None}
+
+    def nice(name):
+        m = re.match(r"(\d+) - \d+ BLOCK OF (.+?) (?:STREET|ROAD|AVENUE|PLACE)\b", str(name or ""))
+        return f"{m[1]} block of {m[2].title()}" if m else ""
+    return {"section": main_section, "first": tally(groups[main_section], 1), "second": tally(groups[main_section], 2),
+            "others": [{"section": s, "blocks": sorted(filter(None, (nice(a.get("blockname")) for a in rows)))}
+                       for s, rows in sorted(groups.items()) if s != main_section]}
+
+
+def inside(point, rings) -> bool:
+    x, y = point
+    hit = False
+    for ring in rings:
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                hit = not hit
+    return hit
+
+
+def touches(paths, rings) -> bool:
+    """True if at least a third of the block's length lies in the district, or along its boundary street."""
+    pts = []
+    for path in paths:
+        for (x1, y1), (x2, y2) in zip(path, path[1:]):
+            pts += [(x1 + (x2 - x1) * t / 10, y1 + (y2 - y1) * t / 10) for t in range(11)]
+    near = 0.00012                       # about 35 feet: boundary lines run down the middle of streets
+    ok = sum(any(inside((x + dx, y + dy), rings) for dx, dy in ((0, 0), (near, 0), (-near, 0), (0, near), (0, -near))) for x, y in pts)
+    return bool(pts) and ok / len(pts) >= 1 / 3
+
+
+def leaf(today: date) -> dict:
+    def post(url, **data):
+        for attempt in range(3):
+            try:
+                r = requests.post(url, data={"f": "json", **data}, timeout=60, headers={"User-Agent": USER_AGENT})
+                r.raise_for_status()
+                j = r.json()
+                if "error" in j:
+                    raise ValueError(j["error"].get("message", "map server error"))
+                return j["features"]
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(4 * (attempt + 1))
+    shape = post(SMD_LAYER, where=f"SMD_ID='{SMD}'", outFields="SMD_ID", returnGeometry="true", outSR="4326")[0]["geometry"]
+    rows = post(LEAF_LAYER, where="1=1", geometry=json.dumps(shape), geometryType="esriGeometryPolygon", inSR="4326",
+                # Without the shapes, this server returns only about half the blocks.
+                spatialRel="esriSpatialRelIntersects", returnGeometry="true", outSR="4326",
+                outFields="Route_Num,BLOCKNAME,QA_Streets,QA_Streets_Pass2,comdate1,comdate2")
+    rows = [f for f in rows if touches((f.get("geometry") or {}).get("paths", []), shape["rings"])]
+    if len(rows) < 10:
+        raise ValueError(f"only {len(rows)} blocks came back")
+    out = leaf_summary([f["attributes"] for f in rows], today)
+    out["starts"] = {}
+    try:
+        r = requests.get(LEAF_PAGE, timeout=30, headers={"User-Agent": USER_AGENT})
+        r.raise_for_status()
+        out["starts"] = leaf_starts(re.sub(r"\s+", " ", clean(re.sub(r"(?s)<(script|style).*?</\1>", "", r.text))), today)
+    except Exception as err:
+        print(f"Leaf start dates: FAILED \u2014 {err}")
+    return out
+
+
 def main() -> int:
     now = datetime.now(timezone.utc).replace(microsecond=0)
     today = now.astimezone(EASTERN).date()
@@ -335,10 +450,20 @@ def main() -> int:
             print(f"Metro: FAILED ({type(err).__name__})")
     else:
         print("Metro: skipped, no WMATA_KEY secret yet")
-    if days == old.get("days") and train == old.get("metro") and old.get("checked_at") and now - datetime.fromisoformat(old["checked_at"]) < HEARTBEAT:
+    leaves = None
+    if today.month >= 11 or today.month <= 3:
+        try:
+            leaves = leaf(today)
+            if not leaves["starts"]:
+                leaves["starts"] = (old.get("leaf") or {}).get("starts", {})
+            print("Leaves: ok,", json.dumps(leaves))
+        except Exception as err:
+            leaves = old.get("leaf")
+            print(f"Leaves: FAILED \u2014 {err}")
+    if days == old.get("days") and leaves == old.get("leaf") and train == old.get("metro") and old.get("checked_at") and now - datetime.fromisoformat(old["checked_at"]) < HEARTBEAT:
         print("No changes.")
         return 0
-    OUTPUT_PATH.write_text(json.dumps({"checked_at": now.isoformat(), "metro": train, "days": days}, indent=1, ensure_ascii=False) + "\n")
+    OUTPUT_PATH.write_text(json.dumps({"checked_at": now.isoformat(), "metro": train, "leaf": leaves, "days": days}, indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

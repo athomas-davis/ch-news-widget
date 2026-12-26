@@ -102,4 +102,17 @@ fake([{"LinesAffected":"RD;"}],[]); assert b.metro("x")["status"]=="No alerts"
 fake([{"LinesAffected":"GR; YL;"}],[{"UnitType":"ELEVATOR"}]); m=b.metro("x"); assert m["status"]=="Green Line alert" and "1 elevator out" in m["why"], m
 fake([],[{"UnitType":"ELEVATOR"},{"UnitType":"ESCALATOR"},{"UnitType":"ESCALATOR"}]); m=b.metro("x"); assert m=={"status":"Elevator out","why":"1 elevator out at Columbia Heights; 2 escalators out at Columbia Heights."}, m
 b.requests.get=real
+# Leaf collection
+T = date(2026,12,26)
+assert b.leaf_starts("The first pass for leaf collection in Section D is underway! Section A, it's time to get ready for your second pass! The second pass for leaf collection in Section A will begin Monday, December 28, 2026. Section A residents, please have your leaves at the curb by Sunday, December 27.", T)=={"A2":"2026-12-28"}
+assert b.leaf_starts("Section A's second pass begins December 28! Section C's second pass begins January 25!", T)=={"A2":"2026-12-28","C2":"2027-01-25"}
+assert b.leaf_starts("Section A November 2 to November 15 Section B November 16", T)=={}
+ms = lambda *d: int(b.datetime(*d, 15, tzinfo=b.timezone.utc).timestamp()*1000)
+B = [{"Route_Num":"1C","BLOCKNAME":"1300 - 1399 BLOCK OF KENYON STREET NW","QA_Streets":"Completed","QA_Streets_Pass2":"Not Completed","comdate1":ms(2026,12,3),"comdate2":None},
+     {"Route_Num":"1C","BLOCKNAME":"700 - 999 BLOCK OF LAMONT STREET NW","QA_Streets":"Completed","QA_Streets_Pass2":"Completed","comdate1":ms(2026,12,5),"comdate2":ms(2026,1,20)},
+     {"Route_Num":"1A","BLOCKNAME":"1400 - 1499 BLOCK OF PARK ROAD NW","QA_Streets":"Completed","QA_Streets_Pass2":"Not Completed","comdate1":ms(2026,11,3),"comdate2":None}]
+x = b.leaf_summary(B, T)
+assert x["section"]=="C" and x["first"]=={"done":2,"total":2,"last":"2026-12-05"} and x["second"]["done"]==0 and x["others"]==[{"section":"A","blocks":["1400 block of Park"]}], x
+sq=[[[0,0],[1,0],[1,1],[0,1],[0,0]]]
+assert b.touches([[[.2,.5],[.8,.5]]],sq) and b.touches([[[0,.2],[0,.8]]],sq) and not b.touches([[[.95,.5],[3,.5]]],sq)
 print("All status tests passed.")

@@ -123,6 +123,7 @@ Squarespace Code Block (widget/today-in-columbia-heights.html) reads status.json
 
 - A change is used only when a city notice states both the change and its date. Everything else falls back to the published calendar in the block.
 - The first four services that apply that day show up front; the rest are under **More services**. Change the order with `ORDER` in the block.
+- Leaf collection shows live progress for the blocks inside SMD 1A06 (Section C), from the city dataset behind DPW's Leaf Tracker. Start dates come from dpw.dc.gov/leaf.
 - Seasonal rows (street sweeping, holiday trees, leaves) appear only inside the dates in `SEASONS`.
 - Turned off for now: Metro, benefits centers and ANC 1A meetings. Add `'metro'`, `'benefits'` or `'anc'` back to `ORDER` in the block to show them. Metro also needs a free key from developer.wmata.com saved as the repository secret `WMATA_KEY`, and these lines under "Read city notices" in `update-status.yml`:
   ```
