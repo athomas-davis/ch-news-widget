@@ -52,7 +52,9 @@ RESUME_RE = re.compile(r"\b(?:and|but|;|,)?\s*(?:will\s+)?(?:re-?open|resum|retu
 def clean(raw: str) -> str:
     raw = re.sub(r"(?i)</(p|div|li|h\d|tr)>|<br\s*/?>", "\n", html.unescape(raw or ""))
     text = html.unescape(re.sub(r"<[^>]+>", "", raw)).replace("\xa0", " ").replace("\u2019", "'")
-    return re.sub(r"[ \t]+", " ", text)
+    # City notices are often pasted from Word and carry invisible spaces that break matching.
+    text = re.sub(r"[\u200b-\u200d\u2060\ufeff\u00ad]", "", text)
+    return re.sub(r"[^\S\n]+", " ", text)
 
 
 def sentences(text: str) -> list[str]:

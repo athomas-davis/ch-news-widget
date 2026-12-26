@@ -63,4 +63,8 @@ assert x=={}, x
 # The live feed repeats the headline, date and author above the text
 x = run("Modified District Government Services for Christmas Day", "<span>Modified District Government Services for Christmas Day</span><div><time>Thursday, Dec 24, 2026</time></div><span>staff.name</span><div><time>Thu, 12/24/2026 - 9:29am</time></div><div>Subtitle</div><p>(WASHINGTON, DC) – On Friday, December 25, District Government will observe the Christmas holiday.</p><p>All parking enforcement will be suspended.</p>", date(2026,12,24))
 assert "notice" in x["2026-12-25"] and st(x,"2026-12-25","parking")=="Suspended" and "2026-12-24" not in x, x
+# Invisible spaces pasted from Word (seen in the real Christmas 2026 feed)
+t = b.clean("Modified\u202fDistrict Government Services for Christmas Day")
+x = run(t, "<p>On\u202fFriday,\u00a0December\u202f25, District Government will&nbsp;observe the holiday.</p><p>The snow\u202femergency remains in effect through Friday, December\u202f25.</p>", date(2026,12,24))
+assert "notice" in x["2026-12-25"] and "snow" in x["2026-12-25"], x
 print("All status tests passed.")
