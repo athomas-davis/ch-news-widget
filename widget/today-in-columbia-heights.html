@@ -1,50 +1,67 @@
-<!-- Today in Columbia Heights: greeting plus daily city status card.
-     To show only the card, change data-greeting="on" to "off" below.
+<!-- Today in Columbia Heights: hero greeting plus a compact daily status card.
+     Built to replace the headline and buttons in the homepage hero, above the four quick-link cards.
+     To show only the card, change data-greeting="on" to "off".
      Live: reads city notices from status.json (rebuilt twice an hour on GitHub) and
      National Weather Service alerts. If either is down, it shows the published calendar.
      Holiday dates run through December 31, 2027. School dates run through July 31, 2027. -->
 <style>
 .atd-day,.atd-day *{box-sizing:border-box}
-.atd-day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px;align-items:center;max-width:1180px;margin:0 auto;font-family:'Public Sans',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;color:#1f2a44}
-.atd-day[data-greeting=off]{display:block;max-width:500px}
+.atd-day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:56px;align-items:center;font-family:'Public Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.4;color:#1f2a44}
+.atd-day[data-greeting=off]{display:block;max-width:430px}
 .atd-day[data-greeting=off] .hello{display:none}
 .atd-day [hidden]{display:none!important}
-.atd-day h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:clamp(38px,5.4vw,66px);line-height:1.14;letter-spacing:-.01em;color:#fff;margin:0;text-wrap:balance}
-.atd-day .hello p{color:#fff;font-size:20px;line-height:1.5;margin:20px 0 0;max-width:27em}
-.atd-day .panel{background:#fff;border:1px solid #c3cbd9;border-radius:14px;padding:26px 28px 12px}
-.atd-day .when{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px}
-.atd-day .date{font-family:'Libre Baskerville',Georgia,serif;font-size:21px;line-height:1.4;margin:0}
+.atd-day .greet{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:clamp(36px,4.5vw,58px);line-height:1.15;letter-spacing:-.01em;color:#fff;margin:0;text-wrap:balance}
+.atd-day .hello h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:clamp(20px,2vw,25px);line-height:1.45;letter-spacing:0;color:#fff;margin:18px 0 0;max-width:23em;text-wrap:balance}
+.atd-day .go{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 0}
+.atd-day .go a{font-weight:700;font-size:16.5px;color:#fff;text-decoration:none;border-radius:999px;border:2px solid #d81e1e;background:#d81e1e;padding:12px 27px}
+.atd-day .go a:hover{background:#b31717;border-color:#b31717}
+.atd-day .go a+a{background:transparent;border-color:#fff}
+.atd-day .go a+a:hover{background:#fff;color:#1f2a44}
+.atd-day .panel{background:#fff;border:1px solid #dadde6;border-radius:14px;padding:18px 22px 6px}
+.atd-day .when{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
+.atd-day .date{font-family:'Libre Baskerville',Georgia,serif;font-size:18px;line-height:1.4;margin:0}
 .atd-day .date span{display:block}
-.atd-day .pick{position:relative;flex:none;display:flex;align-items:center;gap:9px;background:#d81e1e;color:#fff;font-weight:700;border-radius:999px;padding:13px 20px}
-.atd-day .pick:hover{background:#b31717}
+.atd-day .step{display:flex;gap:6px;flex:none}
+.atd-day .step button,.atd-day .pick{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;font:inherit;color:#1f2a44;background:#fff;border:1px solid #8a96ab;border-radius:10px;cursor:pointer}
+.atd-day .step button:hover,.atd-day .pick:hover{background:#eef1f6}
+.atd-day .step button:disabled{opacity:.4;cursor:default}
 .atd-day .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;font-size:16px;-webkit-appearance:none;appearance:none}
 .atd-day .pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.atd-day .pick:focus-within,.atd-day a:focus-visible,.atd-day button:focus-visible{outline:3px solid #1f2a44;outline-offset:3px}
-.atd-day .step{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
-.atd-day .step button{font:inherit;font-size:16px;font-weight:600;color:#1f2a44;background:#fff;border:1px solid #8a96ab;border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
-.atd-day .step button:hover{background:#eef1f6}
-.atd-day .step button:disabled{opacity:.45;cursor:default}
-.atd-day .note{background:#eef1f6;border-radius:8px;padding:13px 16px;margin:0 0 8px;font-weight:600}
+.atd-day .pick:focus-within,.atd-day .panel a:focus-visible,.atd-day .panel button:focus-visible{outline:3px solid #d81e1e;outline-offset:2px}
+.atd-day .go a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.atd-day .note{background:#eef1f6;border-radius:8px;padding:9px 13px;margin:0 0 8px;font-weight:600;font-size:15px}
 .atd-day .wx{background:#fff3d6}
-.atd-day .fresh{border-top:1px solid #d9dfe9;margin:0;padding:12px 0 10px;font-size:15px;color:#4a5568}
 .atd-day .panel a{color:#1f2a44;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .atd-day .panel a:hover{color:#c21818}
 .atd-day ul{list-style:none;margin:0;padding:0}
-.atd-day li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:0;padding:14px 0;border-top:1px solid #d9dfe9}
-.atd-day li svg{width:24px;height:24px;fill:none;stroke:#1f2a44;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.atd-day .pill{font-size:15px;font-weight:700;border-radius:6px;padding:4px 10px;background:#e6eaf1;color:#1f2a44;white-space:nowrap}
+.atd-day li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 11px;align-items:center;margin:0;padding:8px 0;border-top:1px solid #d9dfe9}
+.atd-day li svg{width:21px;height:21px;fill:none;stroke:#1f2a44;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.atd-day .pill{font-size:14.5px;font-weight:700;border-radius:6px;padding:3px 9px;background:#e6eaf1;color:#1f2a44;white-space:nowrap}
 .atd-day .pill.ok{background:#e0f0e4;color:#1a5029}
 .atd-day .pill.off{background:#fbe2e2;color:#971313}
-.atd-day .why{grid-column:2/-1;margin:0;font-size:15px;line-height:1.45;color:#4a5568}
-@media(max-width:940px){.atd-day{grid-template-columns:1fr;gap:34px}.atd-day .panel{max-width:560px}}
-@media(max-width:480px){.atd-day .panel{padding:22px 18px 8px}.atd-day .date{font-size:19px}.atd-day .pick{padding:12px 15px}.atd-day .hello p{font-size:18px}}
+.atd-day .why{display:none;grid-column:2/-1;margin:0;font-size:15px;line-height:1.4;color:#4a5568}
+.atd-day .open .why{display:block}
+.atd-day .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 14px;border-top:1px solid #d9dfe9}
+.atd-day .foot a,.atd-day .foot button{font-size:15px;padding:9px 0}
+.atd-day .foot button{font-family:inherit;font-weight:600;color:#1f2a44;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.atd-day .foot button:hover{color:#c21818}
+.atd-day .fresh{flex-basis:100%;margin:0;padding:0 0 9px;font-size:14px;color:#4a5568}
+/* Homepage hero: clears the menu above and the quick-link cards that overlap below. */
+.atd-day.hero{padding:0 48px 76px}
+@media(max-width:1000px){.atd-day.hero{padding:0 12px 76px;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,390px)}}
+@media(max-width:860px){.atd-day,.atd-day.hero{grid-template-columns:minmax(0,1fr);gap:26px}.atd-day .panel{max-width:520px}}
+@media(max-width:767px){.atd-day.hero{padding:0 0 28px}.atd-day .go{margin-top:20px;gap:10px}.atd-day .go a{padding:10px 20px;font-size:16px}.atd-day .hello h1{margin-top:12px}}
+@media(max-width:400px){.atd-day .panel{padding:16px 16px 4px}.atd-day .step{gap:4px}.atd-day .date{font-size:16.5px}}
 </style>
-<section class="atd-day" data-greeting="on" data-feed="https://raw.githubusercontent.com/athomas-davis/ch-news-widget/main/docs/status.json" aria-label="Today in Columbia Heights">
-  <div class="hello"><h2>Welcome, neighbor</h2><p>Check parking, trash pickup and schools before you head out.</p></div>
+<section class="atd-day hero" data-greeting="on" data-feed="https://raw.githubusercontent.com/athomas-davis/ch-news-widget/main/docs/status.json" aria-label="Today in Columbia Heights">
+  <div class="hello">
+    <p class="greet">Welcome, neighbor</p>
+    <h1>Fighting for a Stronger, Brighter Future for Columbia Heights</h1>
+    <div class="go"><a href="/constituent-services">Get help with an issue</a><a href="#district">Is my address in 1A06?</a></div>
+  </div>
   <div class="panel">
     <div class="when"><p class="date" aria-live="polite"></p>
-      <label class="pick"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M2 8.5h16M6.5 1.5v4M13.5 1.5v4"/></svg>Select date<input type="date" aria-label="Select date"></label></div>
-    <div class="step"><button type="button" data-go="-1">Previous day</button><button type="button" data-go="1">Next day</button><button type="button" data-go="0" hidden>Back to today</button></div>
+      <div class="step"><button type="button" data-go="-1" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button><label class="pick" title="Select date"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M2 8.5h16M6.5 1.5v4M13.5 1.5v4"/></svg><input type="date" aria-label="Select date"></label><button type="button" data-go="1" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7.500 4l6 6-6 6"/></svg></button></div></div>
     <p class="note" hidden></p>
     <p class="note wx" hidden></p>
     <ul>
@@ -52,9 +69,8 @@
       <li data-row="trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></svg><a href="https://dpw.dc.gov/service/find-your-collection-schedule" target="_blank" rel="noopener">Trash and recycling</a><span class="pill"></span><p class="why"></p></li>
       <li data-row="sweep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3l-7.5 9M8 11l6 5-3.5 5H3.500l1-5.500zM7 17l-1.500 4"/></svg><a href="https://dpw.dc.gov/service/street-sweeping-scheduled" target="_blank" rel="noopener">Street sweeping</a><span class="pill"></span><p class="why"></p></li>
       <li data-row="schools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.500 6 4.500 3 5v14c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500V5c-3-.5-6.500-.5-9 1.500zM12 6.500V20.500"/></svg><a href="https://dcps.dc.gov/page/dcps-calendars" target="_blank" rel="noopener">DC Public Schools</a><span class="pill"></span><p class="why"></p></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3v8M8 21l2-4M16 21l-2-4M8.500 14h.01M15.500 14h.01"/></svg><a href="https://www.wmata.com/service/status/" target="_blank" rel="noopener">Check Metro alerts</a></li>
     </ul>
-    <p class="fresh" aria-live="off"></p>
+    <div class="foot"><button type="button" class="more" aria-expanded="false">Show details</button><button type="button" data-go="0" hidden>Back to today</button><a href="https://www.wmata.com/service/status/" target="_blank" rel="noopener">Metro alerts</a><p class="fresh"></p></div>
   </div>
 </section>
 <script>
@@ -92,7 +108,7 @@
     root.querySelectorAll('[data-row]').forEach(function(li){links[li.dataset.row]=li.querySelector('a').href;});
     function link(p,text,href){p.textContent='';if(!text){p.hidden=true;return;}p.hidden=false;if(!href){p.textContent=text;return;}var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=text;p.appendChild(a);}
     function safe(u){return /^https:\/\/([a-z0-9-]+\.)*dc\.gov\//.test(u||'')?u:'';}
-    function hello(){var t=dc(),g=find(GREET,t.day);$('h2').textContent=g?g[2]:'Good '+(t.hour<12?'morning':t.hour<17?'afternoon':'evening')+', Columbia Heights';}
+    function hello(){var t=dc(),g=find(GREET,t.day);$('.greet').textContent=g?g[2]:'Good '+(t.hour<12?'morning':t.hour<17?'afternoon':'evening')+', Columbia Heights';}
     function draw(){
       var d=at(shown),f=function(o){o.timeZone='UTC';return new Intl.DateTimeFormat('en-US',o).format(d);};
       $('.date').innerHTML='<span>'+f({weekday:'long'})+',</span><span>'+f({month:'long',day:'numeric',year:'numeric'})+'</span>';
@@ -116,6 +132,7 @@
       $('[data-go="-1"]').disabled=shown<=FIRST;$('[data-go="1"]').disabled=shown>=LAST;
     }
     root.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var n=+b.dataset.go;shown=n?add(shown,n):today;draw();if(!n)$('[data-go="1"]').focus();});});
+    $('.more').addEventListener('click',function(){var o=$('.panel').classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Hide details':'Show details';});
     input.addEventListener('click',function(){try{input.showPicker();}catch(e){}});
     input.addEventListener('change',function(){var v=input.value;if(v&&v>=FIRST&&v<=LAST){shown=v;}draw();});
     function refresh(){
