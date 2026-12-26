@@ -1,0 +1,71 @@
+{
+ "checked_at": "2026-12-26T04:13:24+00:00",
+ "days": {
+  "2026-12-25": {
+   "trash": {
+    "status": "Suspended",
+    "why": "No pickup today.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "parking": {
+    "status": "Suspended",
+    "why": "Never block a hydrant, crosswalk or driveway.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   },
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  },
+  "2026-12-26": {
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  },
+  "2026-12-27": {
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  },
+  "2026-12-28": {
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  },
+  "2026-12-29": {
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  },
+  "2026-12-30": {
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  },
+  "2026-12-31": {
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  },
+  "2027-01-01": {
+   "schools": {
+    "status": "Closed",
+    "why": "School buildings are closed.",
+    "url": "https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0"
+   }
+  }
+ }
+}
