@@ -1,69 +1,70 @@
-<!-- Today in Columbia Heights: daily city status strip.
-     Sits beneath the four quick-link cards. It carries its own red background and changes nothing outside itself,
-     so the section background, the cards and the hero stay as they are.
+<!-- Today in Columbia Heights: daily city status, styled to match the four quick-link cards above it.
+     It also sets one pale blue backdrop behind this section and the cards' section, and closes the gap between them.
+     The cards themselves, the hero and the rest of the page are not changed.
      The four most useful services show first. The rest sit behind "More services."
      Seasonal rows (street sweeping, holiday trees, leaves) and heat or cold alerts appear only when they apply.
-     To change the red, edit --atd-red in the line that starts with .atd-day{width.
      To hide the greeting, change data-greeting="on" to "off".
+     Colors: #e6eef9 is the backdrop and #c9daf2 is the service cards. Find and replace to change them.
      Live: reads city notices from status.json (rebuilt twice an hour on GitHub) and
      National Weather Service alerts. If either is down, it shows the published calendar.
      Holiday dates run through December 31, 2027. School dates run through July 31, 2027. -->
 <style>
+/* Backdrop. The cards' section overlaps the hero by 88px on wide screens, so that part stays clear. */
+.page-section:has(.atd-day) .section-border{background:#e6eef9!important}
+.page-section:has(.atd-quicklinks) .section-border{background:linear-gradient(transparent 88px,#e6eef9 88px)!important}
+.page-section:has(.atd-day){min-height:0!important}
+.page-section:has(.atd-day) .content-wrapper{padding-top:0!important;padding-bottom:44px!important}
+@media(max-width:767px){.page-section:has(.atd-quicklinks) .section-border{background:#e6eef9!important}}
+
 .atd-day,.atd-day *{box-sizing:border-box}
-.atd-day{--atd-red:#c41a1a;width:100%;background:var(--atd-red);border:0;border-radius:14px;padding:24px 28px 16px;margin:20px 0 0;font-family:'Public Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.4;color:#1f2a44;text-align:left}
+.atd-day{width:100%;margin:0;font-family:'Public Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.4;color:#1f2a44;text-align:left}
 .atd-day [hidden]{display:none!important}
 .atd-day .when{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 18px}
-.atd-day h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:clamp(23px,2.4vw,30px);line-height:1.25;letter-spacing:0;text-transform:none;color:#fff;margin:0;text-wrap:balance}
+.atd-day h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:clamp(23px,2.4vw,30px);line-height:1.25;letter-spacing:0;text-transform:none;color:#1f2a44;margin:0;text-wrap:balance}
 .atd-day[data-greeting=off] h2{display:none}
-.atd-day .date{font-size:17px;line-height:1.45;color:#fff;margin:4px 0 0}
+.atd-day .date{font-size:17px;line-height:1.45;color:#1f2a44;margin:4px 0 0}
 .atd-day .step{display:flex;gap:8px;flex:none}
-.atd-day .step button,.atd-day .pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 12px;margin:0;font:inherit;font-weight:600;color:#1f2a44;background:#fff;border:1px solid #fff;border-radius:10px;cursor:pointer}
-.atd-day .step button:hover,.atd-day .pick:hover{background:#eef1f6}
-.atd-day .step button:disabled{opacity:.55;cursor:default}
+.atd-day .step button,.atd-day .pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 14px;margin:0;font:inherit;font-weight:600;color:#1f2a44;background:#c9daf2;border:0;border-radius:10px;cursor:pointer}
+.atd-day .step button:hover,.atd-day .pick:hover{background:#b5cbea}
+.atd-day .step button:disabled{opacity:.45;cursor:default}
 .atd-day .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;font-size:16px;-webkit-appearance:none;appearance:none}
 .atd-day .pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.atd-day .pick:focus-within,.atd-day a:focus-visible,.atd-day button:focus-visible{outline:3px solid #d81e1e;outline-offset:2px}
-.atd-day .body{background:#fff;border-radius:10px;padding:0 24px}
-.atd-day .notes{display:flex;flex-wrap:wrap;gap:10px}
-.atd-day .note{flex:1 1 300px;background:#eef1f6;border-radius:8px;padding:10px 14px;margin:18px 0 6px;font-weight:600;color:#1f2a44}
-.atd-day .wx{background:#fff3d6}
-.atd-day a{color:#1f2a44;text-decoration:underline!important;text-underline-offset:3px;font-weight:600}
-.atd-day a:hover{color:#c21818}
-.atd-day ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.atd-day ul+ul{border-top:1px solid #d9dfe9}
-.atd-day li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px 10px;align-content:start;align-items:center;margin:0;padding:18px 20px 18px 0}
-.atd-day li+li{border-left:1px solid #d9dfe9;padding-left:20px}
-.atd-day li:nth-child(4n){padding-right:0}
-.atd-day li:nth-child(4n+1){border-left:0;padding-left:0}
-.atd-day li:nth-child(n+5){border-top:1px solid #d9dfe9}
-.atd-day li svg{width:21px;height:21px;fill:none;stroke:#1f2a44;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.atd-day .pill{grid-column:1/-1;justify-self:start;font-size:15px;font-weight:700;border-radius:6px;padding:4px 10px;background:#e6eaf1;color:#1f2a44;white-space:nowrap}
-.atd-day .pill.ok{background:#e0f0e4;color:#1a5029}
-.atd-day .pill.off{background:#fbe2e2;color:#971313}
-.atd-day .why{grid-column:1/-1;margin:0;font-size:15px;line-height:1.45;color:#4a5568}
-.atd-day .foot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;padding-top:8px}
-.atd-day .foot a,.atd-day .foot button{font-size:15px;padding:9px 0}
-.atd-day .foot button{font-family:inherit;font-weight:600;color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.atd-day .foot button:hover{color:#fff;text-decoration-thickness:2px}
-.atd-day .foot .all{color:#1f2a44;border:1px solid #fff;border-radius:999px;padding:9px 18px;margin:8px 0;text-decoration:none;background:#fff}
-.atd-day .foot .all:hover{background:#1f2a44;border-color:#1f2a44;color:#fff}
-.atd-day .step button:focus-visible,.atd-day .pick:focus-within,.atd-day .foot button:focus-visible{outline-color:#fff}
+.atd-day .pick:focus-within,.atd-day a:focus-visible,.atd-day button:focus-visible{outline:3px solid #1f2a44;outline-offset:3px}
+.atd-day .notes{display:flex;flex-wrap:wrap;gap:0 20px}
+.atd-day .note{flex:1 1 300px;background:#c9daf2;border-radius:14px;padding:13px 28px;margin:0 0 20px;font-weight:600;color:#1f2a44}
+.atd-day .wx{background:#ffe9b0}
+.atd-day a{color:#1f2a44;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px;font-weight:600}
+.atd-day a:hover{text-decoration-thickness:2px!important}
+.atd-day ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.atd-day ul+ul{margin-top:20px}
+.atd-day li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i p" "t t" "w w";grid-template-rows:auto auto 1fr;gap:12px;align-items:center;margin:0;padding:24px 28px;background:#c9daf2;border-radius:14px}
+.atd-day li svg{grid-area:i;width:40px;height:40px;padding:9px;border-radius:50%;background:#1f2a44;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.atd-day li a{grid-area:t;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:18px;line-height:1.4}
+.atd-day .pill{grid-area:p;justify-self:end;font-size:15px;font-weight:700;border-radius:999px;padding:5px 12px;background:#fff;color:#1f2a44;text-align:center}
+.atd-day .pill.ok{background:#e2f4e6;color:#174a26}
+.atd-day .pill.off{background:#fde3e3;color:#8f1010}
+.atd-day .why{grid-area:w;align-self:start;margin:0;font-size:15.5px;line-height:1.5;color:#2c3a58}
+.atd-day .foot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;padding-top:18px}
+.atd-day .foot button{font-family:inherit;font-size:15px;font-weight:600;padding:9px 0;color:#1f2a44;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.atd-day .foot .all{font-size:16px;font-weight:700;color:#fff;background:#1f2a44;border-radius:999px;padding:12px 24px;text-decoration:none}
+.atd-day .foot .all:hover{background:#31466d}
 .atd-day .more{display:none}
-.atd-day .fresh{margin:0 0 0 auto;padding:9px 0;font-size:14.5px;line-height:1.4;color:#fff}
-@media(max-width:1000px){.atd-day ul{grid-template-columns:repeat(2,minmax(0,1fr))}.atd-day li:nth-child(n){border-left:1px solid #d9dfe9;padding:18px 20px}.atd-day li:nth-child(odd){border-left:0;padding-left:0}.atd-day li:nth-child(n+3){border-top:1px solid #d9dfe9}.atd-day li:nth-child(even){padding-right:0}}
+.atd-day .fresh{margin:0 0 0 auto;padding:9px 0;font-size:14.5px;line-height:1.4;color:#2c3a58}
+@media(max-width:1060px){.atd-day ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
-.atd-day{padding:20px 16px 10px}
-.atd-day .body{padding:4px 16px}
-.atd-day .note{margin:12px 0 8px}
-.atd-day .when{flex-wrap:wrap;gap:12px;margin-bottom:14px}
-.atd-day ul{grid-template-columns:minmax(0,1fr)}
-.atd-day li:nth-child(n){grid-template-columns:22px minmax(0,1fr) auto;gap:3px 11px;padding:10px 0;border-left:0}
-.atd-day li+li:nth-child(n){border-top:1px solid #d9dfe9}
-.atd-day .pill{grid-column:auto;font-size:14.5px;padding:3px 9px}
-.atd-day .why{display:none;grid-column:2/-1}
+.atd-day .when{flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.atd-day .note{padding:12px 18px;margin-bottom:14px}
+.atd-day ul{display:block;background:#c9daf2;border-radius:14px;padding:6px 18px}
+.atd-day ul+ul{margin-top:14px}
+.atd-day li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i t p" "w w w";grid-template-rows:auto;gap:0 12px;padding:11px 0;background:none;border-radius:0}
+.atd-day li+li{border-top:1px solid #a9c1e4}
+.atd-day li svg{width:34px;height:34px;padding:8px}
+.atd-day li a{font-size:16px}
+.atd-day .pill{font-size:14.5px;padding:4px 10px}
+.atd-day .why{display:none;padding:8px 0 4px}
 .atd-day.open .why{display:block}
 .atd-day .more{display:block}
-.atd-day .fresh{flex-basis:100%;margin:0;padding:0 0 10px}
+.atd-day .fresh{flex-basis:100%;margin:0;padding:6px 0 0}
 }
 </style>
 <section class="atd-day" data-greeting="on" data-feed="https://raw.githubusercontent.com/athomas-davis/ch-news-widget/main/docs/status.json" aria-label="Today in Columbia Heights">
