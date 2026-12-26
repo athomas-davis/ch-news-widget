@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:12:50.764256+00:00",
+  "generated_at": "2026-12-26T17:43:06.905553+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -148,15 +148,15 @@
   "service_requests": {
     "window_days": 7,
     "total": 18,
-    "open": 8,
-    "overdue": 2,
+    "open": 9,
+    "overdue": 1,
     "top_types": [
       {
-        "type": "Illegal Dumping",
-        "count": 3
+        "type": "Parking Enforcement",
+        "count": 5
       },
       {
-        "type": "Parking Enforcement",
+        "type": "Illegal Dumping",
         "count": 3
       },
       {
@@ -164,15 +164,27 @@
         "count": 3
       },
       {
-        "type": "Dead Animal Collection",
-        "count": 2
+        "type": "Trash Collection - Missed",
+        "count": 1
       },
       {
-        "type": "Trash Collection - Missed",
+        "type": "Roadway Signs",
         "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-26T17:25:37+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-26T17:15:22+00:00",
+        "status": "Open"
+      },
       {
         "type": "Illegal Dumping",
         "location": "1100 block of Kenyon Street NW",
@@ -208,18 +220,6 @@
         "location": "3300 block of 11th Street NW",
         "date": "2026-12-23T21:50:49+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1100 block of Lamont Street NW",
-        "date": "2026-12-23T14:31:56+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Scheduled Yard Waste",
-        "location": "1100 block of Lamont Street NW",
-        "date": "2026-12-23T14:30:09+00:00",
-        "status": "Open"
       }
     ]
   },
