@@ -1,0 +1,63 @@
+"""Offline tests for build_status.py, using wording from real DC notices plus made-up traps."""
+import sys
+from datetime import date
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import build_status as b
+
+def run(title, body, posted, today=None):
+    return b.build([{"title": title, "body": body, "url": "https://mayor.dc.gov/x", "posted": posted}], today or posted)
+def st(days, d, row): return days.get(d, {}).get(row, {}).get("status")
+
+# Christmas 2026 (DPW)
+x = run("Modified District Government Services for Christmas Day", """<p>(WASHINGTON, DC) – On Friday, December 25, District Government will observe the Christmas holiday.</p>
+<p>The DC Department of Public Works (DPW) will not collect household trash, recycling, and food waste on Friday, December 25. Trash, recycling, and food waste collections will “slide” for the remainder of the week into Saturday. Leaf collection will be suspended on Friday, December 25 and resume on Saturday, December 26.</p>
+<p>The Fort Totten Transfer Station will be closed on Friday. All services will resume on Saturday, December 26 for bulk trash and recycling.</p>
+<p>All parking enforcement will be suspended on Friday, December 25. Parking enforcement will resume on Saturday, December 26.</p>
+<p>DC Public Schools (DCPS) will be closed for students for Winter Break from Monday, December 21 through Friday, January 1, 2027. Schools will re-open on Monday, January 4, 2027.</p>
+<p>DC Public Library (DCPL) locations will be closed on Thursday, December 24 and Friday, December 25.</p>""", date(2026,12,24))
+assert st(x,"2026-12-25","trash")=="Suspended" and st(x,"2026-12-25","parking")=="Suspended"
+assert st(x,"2026-12-26","trash") is None and st(x,"2026-12-26","parking") is None
+assert st(x,"2027-01-01","schools")=="Closed" and "2027-01-04" not in x
+assert "notice" in x["2026-12-25"] and "notice" not in x["2026-12-26"]
+
+# January 26, 2026 (Mayor)
+x = run("DC Government to Operate in Modified Posture on Monday, January 26", """<p>DC Public Schools (DCPS) students were already scheduled to be out of school for a professional development and records day. Guidance has been provided that DC public charter schools close for in-person operations on Monday, January 26.</p>
+<p>There will be no trash, recycling, and food waste collection on Monday, January 26 and residents may experience delays throughout the week due to the amount of ice and snow in some alleys. Leaf collection remains suspended.</p>
+<p>The snow emergency remains in effect through Tuesday, January 27 at 9:30 am. While the snow emergency is in effect, motorists may not park on snow emergency routes.</p>
+<p>All parking enforcement will be suspended, except for Snow Emergency Route ticketing and towing.</p>""", date(2026,1,25))
+assert st(x,"2026-01-26","trash")=="Suspended" and st(x,"2026-01-27","trash")=="Delays possible" and st(x,"2026-01-31","trash")=="Delays possible", x
+assert "2026-02-01" not in x and st(x,"2026-01-26","schools") is None
+assert st(x,"2026-01-26","parking")=="Suspended" and "snow" in x["2026-01-26"] and "snow" in x["2026-01-27"] and "snow" not in x["2026-01-28"]
+
+# January 7, 2025 (Mayor): two agencies in one headline
+x = run("DC Public Schools Closed on Tuesday, January 7, DC Government to Open at 10AM", """<p>This evening, Mayor Muriel Bowser announced that DC Public Schools will be closed on Tuesday, January 7. The District has received 6-8 inches of snow.</p>
+<p>The snow emergency will remain in effect through Tuesday, January 7. DC Government will open at 10:00 a.m. on Tuesday, January 7.</p>
+<p>On Tuesday, DPW will resume trash, recycling, and food waste collection on a one-day slide schedule; however, residents may experience delays due to the amount of ice and snow in some alleys.</p>""", date(2025,1,6))
+assert st(x,"2025-01-07","schools")=="Closed" and st(x,"2025-01-07","trash")=="One day late" and "snow" in x["2025-01-07"], x
+assert "2025-01-08" not in x
+
+# Two-hour delays
+x = run("DC Public Schools Will Open on Two-Hour Delay on Monday, February 23; DC Government to Open on Time", "", date(2026,2,22))
+assert list(x)==["2026-02-23"] and st(x,"2026-02-23","schools")=="Two-hour delay"
+x = run("DC Public Schools to Open with Two Hour Delay, DC Government to Open On Time", "<p>On Wednesday, March 15 DC Public Schools (DCPS) will open with a two hour delay, and DC Government will open on time.</p><p>On Wednesday, the Department of Public Works (DPW) will resume scheduled bulk trash pickup, but street sweeping will remain suspended.</p>", date(2017,3,14))
+assert st(x,"2017-03-15","schools")=="Two-hour delay" and st(x,"2017-03-15","trash") is None, x
+
+# Things that must NOT trigger anything
+for t, body in [
+    ("Winter Weather Update: District Government Prepares for Storms and Possible Light Snow", "<p>The District Snow Team will be on standby beginning late Thursday, December 24. The snow team will deploy a limited fleet.</p>"),
+    ("Mayor Bowser to Deploy District Snow Team", "<p>If a snow emergency is declared on Thursday, December 24, cars on snow emergency routes will be towed. When a snow emergency is declared, move your car.</p>"),
+    ("DC Public Schools Celebrates Enrollment Growth", "<p>DCPS closed the achievement gap in reading.</p>"),
+    ("DC Public Charter Schools Closed on Thursday, December 24", ""),
+    ("DPW Announces 2027 Holiday Greenery Collection", "<p>Greenery left with trash on Thursday, December 24 will not be collected.</p>"),
+    ("Street Sweeping Resumes Monday, March 2", "<p>Residential street sweeping will resume Monday, March 2.</p>"),
+]:
+    x = run(t, body, date(2026,12,23)); assert x=={}, (t, x)
+
+# A later notice ends the snow emergency
+x = b.build([{"title":"Snow Emergency","body":"<p>Mayor Bowser declared a snow emergency beginning Monday, January 25 through Wednesday, January 27.</p>","url":"https://mayor.dc.gov/a","posted":date(2026,1,24)},
+             {"title":"Update","body":"<p>The snow emergency has been lifted.</p>","url":"https://mayor.dc.gov/b","posted":date(2026,1,26)}], date(2026,1,26))
+assert x=={}, x
+x = run("Update","<p>The snow emergency will be lifted on Tuesday, January 27 at 9:30 am.</p>",date(2026,1,26))
+assert x=={}, x
+print("All status tests passed.")

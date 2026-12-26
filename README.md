@@ -110,3 +110,19 @@ You can place it on more than one page, but only one copy per page.
 | `quote_max_words` | Longest quote excerpt shown. |
 
 **Add to the Newsroom:** paste `widget/newsroom-in-the-news.html` into one Code Block on the Newsroom page and turn off Display Source.
+
+---
+
+## Today in Columbia Heights (live city status)
+
+```
+GitHub Actions (update-status.yml, twice an hour)
+  └─ build_status.py ── DPW, Mayor and DCPS newsroom feeds ──► docs/status.json
+Squarespace Code Block (widget/today-in-columbia-heights.html) reads status.json and National Weather Service alerts
+```
+
+- A change is used only when a city notice states both the change and its date. Everything else falls back to the published calendar in the block.
+- To refresh right away: **Actions → Update city status → Run workflow**.
+- To correct something by hand: add a line to `CHANGES` in the Squarespace block. It overrides the live feed.
+- Once a year: add new holidays and school dates to the block.
+- `python tests/test_status.py` checks the reader against wording from past DC notices.

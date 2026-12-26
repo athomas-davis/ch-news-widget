@@ -1,0 +1,132 @@
+<!-- Today in Columbia Heights: greeting plus daily city status card.
+     To show only the card, change data-greeting="on" to "off" below.
+     Live: reads city notices from status.json (rebuilt twice an hour on GitHub) and
+     National Weather Service alerts. If either is down, it shows the published calendar.
+     Holiday dates run through December 31, 2027. School dates run through July 31, 2027. -->
+<style>
+.atd-day,.atd-day *{box-sizing:border-box}
+.atd-day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px;align-items:center;max-width:1180px;margin:0 auto;font-family:'Public Sans',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;color:#1f2a44}
+.atd-day[data-greeting=off]{display:block;max-width:500px}
+.atd-day[data-greeting=off] .hello{display:none}
+.atd-day [hidden]{display:none!important}
+.atd-day h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:clamp(38px,5.4vw,66px);line-height:1.14;letter-spacing:-.01em;color:#fff;margin:0;text-wrap:balance}
+.atd-day .hello p{color:#fff;font-size:20px;line-height:1.5;margin:20px 0 0;max-width:27em}
+.atd-day .panel{background:#fff;border:1px solid #c3cbd9;border-radius:14px;padding:26px 28px 12px}
+.atd-day .when{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px}
+.atd-day .date{font-family:'Libre Baskerville',Georgia,serif;font-size:21px;line-height:1.4;margin:0}
+.atd-day .date span{display:block}
+.atd-day .pick{position:relative;flex:none;display:flex;align-items:center;gap:9px;background:#d81e1e;color:#fff;font-weight:700;border-radius:999px;padding:13px 20px}
+.atd-day .pick:hover{background:#b31717}
+.atd-day .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;font-size:16px;-webkit-appearance:none;appearance:none}
+.atd-day .pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.atd-day .pick:focus-within,.atd-day a:focus-visible,.atd-day button:focus-visible{outline:3px solid #1f2a44;outline-offset:3px}
+.atd-day .step{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.atd-day .step button{font:inherit;font-size:16px;font-weight:600;color:#1f2a44;background:#fff;border:1px solid #8a96ab;border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.atd-day .step button:hover{background:#eef1f6}
+.atd-day .step button:disabled{opacity:.45;cursor:default}
+.atd-day .note{background:#eef1f6;border-radius:8px;padding:13px 16px;margin:0 0 8px;font-weight:600}
+.atd-day .wx{background:#fff3d6}
+.atd-day .fresh{border-top:1px solid #d9dfe9;margin:0;padding:12px 0 10px;font-size:15px;color:#4a5568}
+.atd-day .panel a{color:#1f2a44;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.atd-day .panel a:hover{color:#c21818}
+.atd-day ul{list-style:none;margin:0;padding:0}
+.atd-day li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:0;padding:14px 0;border-top:1px solid #d9dfe9}
+.atd-day li svg{width:24px;height:24px;fill:none;stroke:#1f2a44;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.atd-day .pill{font-size:15px;font-weight:700;border-radius:6px;padding:4px 10px;background:#e6eaf1;color:#1f2a44;white-space:nowrap}
+.atd-day .pill.ok{background:#e0f0e4;color:#1a5029}
+.atd-day .pill.off{background:#fbe2e2;color:#971313}
+.atd-day .why{grid-column:2/-1;margin:0;font-size:15px;line-height:1.45;color:#4a5568}
+@media(max-width:940px){.atd-day{grid-template-columns:1fr;gap:34px}.atd-day .panel{max-width:560px}}
+@media(max-width:480px){.atd-day .panel{padding:22px 18px 8px}.atd-day .date{font-size:19px}.atd-day .pick{padding:12px 15px}.atd-day .hello p{font-size:18px}}
+</style>
+<section class="atd-day" data-greeting="on" data-feed="https://raw.githubusercontent.com/athomas-davis/ch-news-widget/main/docs/status.json" aria-label="Today in Columbia Heights">
+  <div class="hello"><h2>Welcome, neighbor</h2><p>Check parking, trash pickup and schools before you head out.</p></div>
+  <div class="panel">
+    <div class="when"><p class="date" aria-live="polite"></p>
+      <label class="pick"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M2 8.5h16M6.5 1.5v4M13.5 1.5v4"/></svg>Select date<input type="date" aria-label="Select date"></label></div>
+    <div class="step"><button type="button" data-go="-1">Previous day</button><button type="button" data-go="1">Next day</button><button type="button" data-go="0" hidden>Back to today</button></div>
+    <p class="note" hidden></p>
+    <p class="note wx" hidden></p>
+    <ul>
+      <li data-row="parking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3.5l2-1 2-4.5h10l2 4.5 2 1V16zM6 16v2.5M18 16v2.5M5.5 11.5h13"/></svg><a href="https://dpw.dc.gov/" target="_blank" rel="noopener">Parking enforcement</a><span class="pill"></span><p class="why"></p></li>
+      <li data-row="trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></svg><a href="https://dpw.dc.gov/service/find-your-collection-schedule" target="_blank" rel="noopener">Trash and recycling</a><span class="pill"></span><p class="why"></p></li>
+      <li data-row="sweep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3l-7.5 9M8 11l6 5-3.5 5H3.500l1-5.500zM7 17l-1.500 4"/></svg><a href="https://dpw.dc.gov/service/street-sweeping-scheduled" target="_blank" rel="noopener">Street sweeping</a><span class="pill"></span><p class="why"></p></li>
+      <li data-row="schools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.500 6 4.500 3 5v14c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500V5c-3-.5-6.500-.5-9 1.500zM12 6.500V20.500"/></svg><a href="https://dcps.dc.gov/page/dcps-calendars" target="_blank" rel="noopener">DC Public Schools</a><span class="pill"></span><p class="why"></p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3v8M8 21l2-4M16 21l-2-4M8.500 14h.01M15.500 14h.01"/></svg><a href="https://www.wmata.com/service/status/" target="_blank" rel="noopener">Check Metro alerts</a></li>
+    </ul>
+    <p class="fresh" aria-live="off"></p>
+  </div>
+</section>
+<script>
+(function(){
+  /* YOUR OWN CHANGES beat everything else. Add a line only to correct or add to the live feed. Example:
+     '2027-01-08':{note:'Snow emergency in effect',link:'https://snow.dc.gov/',schools:['Closed','Closed for snow.'],trash:['Suspended','Pickup is suspended for snow.']}, */
+  var CHANGES={
+  };
+  var HOLIDAYS={'2026-12-25':'Christmas Day','2027-01-01':"New Year's Day",'2027-01-18':'Martin Luther King Jr. Day','2027-02-15':"Presidents' Day",'2027-04-16':'DC Emancipation Day','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth','2027-07-05':'Independence Day','2027-09-06':'Labor Day','2027-10-11':"Indigenous Peoples' Day",'2027-11-11':'Veterans Day','2027-11-25':'Thanksgiving','2027-12-24':'Christmas'};
+  var HOLIDAY_LINKS={'2026-12-25':'https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0'};
+  /* No classes for students: [first day, last day, reason] */
+  var NO_SCHOOL=[['2026-12-21','2027-01-01','winter break'],['2027-01-26','2027-01-26','a staff records day'],['2027-02-11','2027-02-11','parent-teacher conferences'],['2027-02-12','2027-02-12','a staff development day'],['2027-03-22','2027-03-26','spring break'],['2027-04-09','2027-04-09','a staff records day'],['2027-05-14','2027-05-14','a wellness day'],['2027-06-18','2027-07-31','summer break']];
+  var FIRST='2026-12-21',LAST='2027-12-31',SCHOOL_LAST='2027-07-31';
+  /* Greetings by date; any other day says good morning, afternoon or evening. */
+  var GREET=[['2026-12-18','2026-12-31','Happy Holidays!'],['2027-01-01','2027-01-03','Happy New Year!'],['2027-01-18','2027-01-18','Honoring Dr. King'],['2027-04-16','2027-04-16','Happy Emancipation Day!'],['2027-05-31','2027-05-31','Remembering those who served'],['2027-06-18','2027-06-19','Happy Juneteenth!'],['2027-07-04','2027-07-05','Happy Fourth of July!'],['2027-11-11','2027-11-11','Thank you, veterans'],['2027-11-25','2027-11-26','Happy Thanksgiving!'],['2027-12-18','2027-12-31','Happy Holidays!']];
+
+  function dc(){var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return {day:p.year+'-'+p.month+'-'+p.day,hour:+p.hour};}
+  function at(s){return new Date(s+'T12:00:00Z');}
+  function add(s,n){var d=at(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+  function find(list,s){return list.filter(function(r){return s>=r[0]&&s<=r[1];})[0];}
+  function status(s){
+    var w=at(s).getUTCDay(),h=HOLIDAYS[s],weekend=w===0||w===6,md=s.slice(5),r={},late='';
+    if(s<FIRST||s>LAST){var c=['Check site','Follow the link for the current schedule.',''];return {parking:c,trash:c,sweep:c,schools:c};}
+    for(var i=1;i<w;i++)if(HOLIDAYS[add(s,-i)])late=HOLIDAYS[add(s,-i)];
+    r.parking=h?['Suspended','Suspended for '+h+'. Never block a hydrant, crosswalk or driveway.','off']:w===0?['Check signs','Sunday rules vary by block. Follow posted signs.','']:['In effect','Follow posted signs.','ok'];
+    r.trash=h?['Suspended','No pickup for '+h+'. Collections run one day late through Saturday.','off']:late?['One day late','Pickups are running a day behind after '+late+'.','off']:weekend?['No pickup','No regular collection today.','']:['On schedule','For homes and buildings of three or fewer units.','ok'];
+    r.sweep=md<'03-01'||md>'10-31'?['Off season','Residential sweeping runs March through October.','']:h?['Suspended','No residential sweeping for '+h+'.','off']:weekend?['Check signs','Residential sweeping is mainly on weekdays. Follow posted signs.','']:['In effect','Move your car if your block has posted hours today.','ok'];
+    var b=find(NO_SCHOOL,s);
+    r.schools=s>SCHOOL_LAST?['Check calendar','The next school year is not loaded here yet.','']:h?['Closed','Closed for '+h+'.','off']:b?['No classes','No classes for '+b[2]+'.','off']:weekend?['Closed','Closed for the weekend.','']:['Open','Charter schools set their own calendars.','ok'];
+    return r;
+  }
+  document.querySelectorAll('.atd-day:not([data-ready])').forEach(function(root){
+    root.setAttribute('data-ready','1');
+    var $=function(q){return root.querySelector(q);},input=$('input'),note=$('.note'),today=dc().day,shown=today,live={},checked=0,alerts=[],links={};
+    root.querySelectorAll('[data-row]').forEach(function(li){links[li.dataset.row]=li.querySelector('a').href;});
+    function link(p,text,href){p.textContent='';if(!text){p.hidden=true;return;}p.hidden=false;if(!href){p.textContent=text;return;}var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=text;p.appendChild(a);}
+    function safe(u){return /^https:\/\/([a-z0-9-]+\.)*dc\.gov\//.test(u||'')?u:'';}
+    function hello(){var t=dc(),g=find(GREET,t.day);$('h2').textContent=g?g[2]:'Good '+(t.hour<12?'morning':t.hour<17?'afternoon':'evening')+', Columbia Heights';}
+    function draw(){
+      var d=at(shown),f=function(o){o.timeZone='UTC';return new Intl.DateTimeFormat('en-US',o).format(d);};
+      $('.date').innerHTML='<span>'+f({weekday:'long'})+',</span><span>'+f({month:'long',day:'numeric',year:'numeric'})+'</span>';
+      input.value=shown;input.min=FIRST;input.max=LAST;
+      var s=status(shown),c=CHANGES[shown]||{},n=live[shown]||{},h=HOLIDAYS[shown];
+      var snow=n.snow?{status:'Snow emergency',why:'Do not park on snow emergency routes. Cars there can be towed.',url:n.snow.url}:null;
+      var text=c.note||(snow?'Snow emergency in effect':h?h+' service changes':n.notice?n.notice.text:'');
+      link(note,text,c.note?c.link:safe((snow||n.notice||{}).url)||(h?HOLIDAY_LINKS[shown]||'https://dpw.dc.gov/':''));
+      Object.keys(s).forEach(function(k){
+        var v=s[k],f=k==='parking'&&snow?snow:n[k],url='',li=$('[data-row='+k+']');
+        if(f&&typeof f.status==='string'){url=safe(f.url);
+          /* Keep the calendar's fuller wording when the notice says the same thing. */
+          if(!(f.status===v[0]||(k==='schools'&&f.status==='Closed'&&v[0]!=='Open'&&v[0]!=='Check calendar')))v=[f.status,f.why||'','off'];}
+        if(c[k]){v=[c[k][0],c[k][1]||'','off'];url='';}
+        li.querySelector('.pill').textContent=v[0];li.querySelector('.pill').className='pill '+v[2];
+        li.querySelector('.why').textContent=v[1];li.querySelector('a').href=url||links[k];});
+      var old=!checked||Date.now()-checked>864e5;
+      $('.fresh').textContent=old?(checked===0?'Checking for city notices\u2026':'Live city notices are not loading. Showing the published schedule.'):'City notices checked '+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(checked)+'.';
+      var w=shown===today?alerts:[];link($('.wx'),w.join('. '),'https://www.weather.gov/lwx/');
+      $('[data-go="0"]').hidden=shown===today;
+      $('[data-go="-1"]').disabled=shown<=FIRST;$('[data-go="1"]').disabled=shown>=LAST;
+    }
+    root.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var n=+b.dataset.go;shown=n?add(shown,n):today;draw();if(!n)$('[data-go="1"]').focus();});});
+    input.addEventListener('click',function(){try{input.showPicker();}catch(e){}});
+    input.addEventListener('change',function(){var v=input.value;if(v&&v>=FIRST&&v<=LAST){shown=v;}draw();});
+    function refresh(){
+      fetch(root.dataset.feed,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){live=j.days||{};checked=Date.parse(j.checked_at)||null;}).catch(function(){if(!checked)checked=null;}).then(draw);
+      fetch('https://api.weather.gov/alerts/active?zone=DCZ001,DCC001').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+        var seen={};alerts=(j.features||[]).map(function(f){return f.properties;}).filter(function(p){return p.status==='Actual'&&p.messageType!=='Cancel'&&!seen[p.event]&&(seen[p.event]=1);}).map(function(p){
+          var e=p.ends||p.expires;return p.event+(e?' until '+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(e)):'');});}).catch(function(){alerts=[];}).then(draw);
+    }
+    setInterval(refresh,600000);
+    setInterval(function(){var n=dc().day;hello();if(n!==today){var was=shown===today;today=n;if(was)shown=n;draw();}},60000);
+    hello();draw();refresh();
+  });
+})();
+</script>

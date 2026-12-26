@@ -1,0 +1,44 @@
+name: Update city status
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"    # twice an hour
+  workflow_dispatch:           # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write              # saves docs/status.json, nothing else
+
+concurrency:
+  group: update-status
+  cancel-in-progress: false
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "feedparser>=6.0" "requests>=2.31"
+      - name: Check the reader still understands past notices
+        run: python tests/test_status.py
+      - name: Read city notices
+        run: python build_status.py
+      - name: Save status.json
+        run: |
+          git diff --quiet -- docs/status.json && [ -z "$(git ls-files --others --exclude-standard docs/status.json)" ] && { echo "Nothing to save."; exit 0; }
+          git config user.name  "news-feed-bot"
+          git config user.email "news-feed-bot@users.noreply.github.com"
+          cp docs/status.json /tmp/status.json
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME" && git reset --hard "origin/$GITHUB_REF_NAME"
+            cp /tmp/status.json docs/status.json
+            git add docs/status.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Update city status $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
