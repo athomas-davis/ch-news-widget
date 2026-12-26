@@ -4,6 +4,7 @@
      The four most useful services show first. The rest sit behind "More services."
      Seasonal rows (street sweeping, holiday trees, leaves) and heat or cold alerts appear only when they apply.
      To hide the greeting, change data-greeting="on" to "off".
+     Click a card to open its details and links. That text is in INFO, near the top of the script.
      Icons are from the Columbia Heights Icon Library. For navy and red line icons with no circle,
      change data-icons="red" to data-icons="two-tone".
      Colors: #e6eef9 is the backdrop and #c9daf2 is the service cards. Find and replace to change them.
@@ -41,9 +42,9 @@ body:not(.sqs-edit-mode-active) .page-section:has(.atd-day) .fluid-engine:not(:h
 .atd-day .wx{background:#ffe9b0}
 .atd-day a{color:#1f2a44;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px;font-weight:600}
 .atd-day a:hover{text-decoration-thickness:2px!important}
-.atd-day ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.atd-day ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .atd-day ul+ul{margin-top:20px}
-.atd-day li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i p" "t t" "w w";grid-template-rows:auto auto 1fr;gap:9px 12px;align-items:center;margin:0;padding:20px 24px;background:#c9daf2;border-radius:14px}
+.atd-day li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i p" "t t" "w w";grid-template-rows:auto auto 1fr;gap:9px 12px;align-items:center;margin:0;padding:20px 24px;background:#c9daf2;border-radius:14px}
 .atd-day li svg{grid-area:i;width:48px;height:48px;padding:9px;border-radius:50%;background:#d81e1e;color:#fff;overflow:visible}
 html body .atd-day svg.atd-chi .l{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:10}
 html body .atd-day svg.atd-chi .b{fill:#fff;stroke:none}
@@ -51,7 +52,21 @@ html body .atd-day svg.atd-chi .w{fill:none;stroke:#d81e1e;stroke-width:2.5;stro
 .atd-day[data-icons=two-tone] li svg{padding:0;border-radius:0;background:none;color:#31466d}
 html body .atd-day[data-icons=two-tone] svg.atd-chi .b{fill:#d81e1e}
 html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
-.atd-day li a{grid-area:t;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:18px;line-height:1.4}
+html body .atd-day li .name{grid-area:t;position:static;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:0;padding:0;border:0;background:none;color:#1f2a44;text-align:left;cursor:pointer;outline:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:18px;line-height:1.4;letter-spacing:0;text-transform:none}
+.atd-day .name:after{content:"";position:absolute;inset:0;border-radius:14px}
+.atd-day .name i{flex:none;width:9px;height:9px;margin:-4px 3px 0 0;border:solid #1f2a44;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.atd-day .name[aria-expanded=true] i{margin-top:5px;transform:rotate(225deg)}
+.atd-day li:hover .name span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.atd-day .name:focus-visible:after{outline:3px solid #1f2a44;outline-offset:3px}
+.atd-day li.on{box-shadow:inset 0 0 0 2px #1f2a44}
+.atd-day li.info{grid-column:1/-1;display:block;padding:24px 28px;box-shadow:inset 0 0 0 2px #1f2a44}
+.atd-day .info h3{margin:0 0 10px;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:20px;line-height:1.35;letter-spacing:0;text-transform:none;color:#1f2a44}
+.atd-day .info .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px 48px}
+.atd-day .info p{margin:0 0 9px;font-size:16px;line-height:1.5;color:#1f2a44}
+.atd-day .info .now{display:none}
+.atd-day .info .next{font-weight:700}
+.atd-day .info .links a{display:block;padding:9px 0;font-size:16px;line-height:1.4;border-top:1px solid #a3bce0}
+.atd-day .info .links a:first-child{border-top:0;padding-top:0}
 .atd-day .pill{grid-area:p;justify-self:end;font-size:15px;font-weight:700;border-radius:999px;padding:5px 12px;background:#fff;color:#1f2a44;text-align:center}
 .atd-day .pill.ok{background:#e2f4e6;color:#174a26}
 .atd-day .pill.off{background:#fde3e3;color:#8f1010}
@@ -60,7 +75,6 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
 .atd-day .foot button{font-family:inherit;font-size:15px;font-weight:600;padding:9px 0;color:#1f2a44;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .atd-day .foot .all{font-size:16px;font-weight:700;color:#fff;background:#1f2a44;border-radius:999px;padding:12px 24px;text-decoration:none}
 .atd-day .foot .all:hover{background:#31466d}
-.atd-day .more{display:none}
 .atd-day .fresh{margin:0 0 0 auto;padding:9px 0;font-size:14.5px;line-height:1.4;color:#2c3a58}
 @media(max-width:1060px){.atd-day ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
@@ -71,11 +85,16 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
 .atd-day li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i t p" "w w w";grid-template-rows:auto;gap:0 12px;padding:11px 0;background:none;border-radius:0}
 .atd-day li+li{border-top:1px solid #a9c1e4}
 .atd-day li svg{width:38px;height:38px;padding:7px}
-.atd-day li a{font-size:16px}
+html body .atd-day li .name{font-size:16px;justify-content:flex-start}
+.atd-day li.on,.atd-day li.info{box-shadow:none}
+.atd-day li.info,.atd-day li.on+li.info{border-top:0;padding:4px 0 14px}
+.atd-day .info h3{display:none}
+.atd-day .info .cols{display:block}
+.atd-day .info .now{display:block}
+.atd-day .info .links{margin-top:12px}
+.atd-day .info .links a,.atd-day .info .links a:first-child{padding:11px 0;border-top:1px solid #a9c1e4}
 .atd-day .pill{font-size:14.5px;padding:4px 10px}
-.atd-day .why{display:none;padding:8px 0 4px}
-.atd-day.open .why{display:block}
-.atd-day .more{display:block}
+.atd-day .why{display:none}
 .atd-day .fresh{flex-basis:100%;margin:0;padding:6px 0 0}
 }
 </style>
@@ -87,10 +106,10 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
   <div class="body">
   <div class="notes"><p class="note" hidden></p><p class="note wx" hidden></p><p class="note wx alert" hidden></p></div>
   <ul class="first">
-    <li data-row="parking"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M31 5h14.4v13.4H31z"/><path class="w" d="M36.2 15.6V8.4h3.4a2.2 2.2 0 0 1 0 4.4h-3.4"/><path class="l" d="M38.2 18.5V43M6.4 35.8H3.4V28.7L9.5 20.5H22L28.8 28.7H32v7.1h-.6M17 35.8h3.4"/><circle class="l" cx="11.5" cy="36.3" r="3.5"/><circle class="l" cx="25.9" cy="36.3" r="3.5"/></svg><a href="https://dpw.dc.gov/" target="_blank" rel="noopener">Parking enforcement</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="parking"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M31 5h14.4v13.4H31z"/><path class="w" d="M36.2 15.6V8.4h3.4a2.2 2.2 0 0 1 0 4.4h-3.4"/><path class="l" d="M38.2 18.5V43M6.4 35.8H3.4V28.7L9.5 20.5H22L28.8 28.7H32v7.1h-.6M17 35.8h3.4"/><circle class="l" cx="11.5" cy="36.3" r="3.5"/><circle class="l" cx="25.9" cy="36.3" r="3.5"/></svg><a href="https://dpw.dc.gov/page/parking-enforcement" target="_blank" rel="noopener">Parking enforcement</a><span class="pill"></span><p class="why"></p></li>
     <li data-row="trash"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M8.7 5.4h27v4H8.7z"/><path class="l" d="M6.6 10.5H39.3M36.4 10.5v-4H41M11.9 11 14.8 38H31.1L34 11M19.9 16.7V32M26.1 16.7V32"/><circle class="l" cx="35.2" cy="40.1" r="2.6"/></svg><a href="https://dpw.dc.gov/service/find-your-collection-schedule" target="_blank" rel="noopener">Trash and recycling</a><span class="pill"></span><p class="why"></p></li>
     <li data-row="schools"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><circle class="b" cx="33.2" cy="28.3" r="4.3"/><path class="l" d="M5.5 7.2H42.4V31.8H5.5zM12.4 14.4H23M12.4 20.5H28M33.3 23.8 34.7 21.5M9.2 33 6 42M38.9 33 42 42"/></svg><a href="https://dcps.dc.gov/page/dcps-calendars" target="_blank" rel="noopener">DC Public Schools</a><span class="pill"></span><p class="why"></p></li>
-    <li data-row="sweep"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M13 30.5H35L36.5 37H11.5z"/><path class="l" d="M35 5.5 25 22M14.5 24H33.5L38 42M14.5 24 10 42M5 42H43M20 37.5V41M28 37.5V41"/></svg><a href="https://dpw.dc.gov/service/street-sweeping-scheduled" target="_blank" rel="noopener">Street sweeping</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="sweep"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M13 30.5H35L36.5 37H11.5z"/><path class="l" d="M35 5.5 25 22M14.5 24H33.5L38 42M14.5 24 10 42M5 42H43M20 37.5V41M28 37.5V41"/></svg><a href="https://dpw.dc.gov/spring" target="_blank" rel="noopener">Street sweeping</a><span class="pill"></span><p class="why"></p></li>
     <li data-row="trees"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" transform="translate(3 3)" d="M24 5 33.5 17H30L37.5 29.5H10.5L18 17H14.5z"/><path class="l" d="M24 5 33.5 17H30L37.5 29.5H10.5L18 17H14.5zM24 31V39M14 40H34M17.5 43H30.5"/></svg><a href="https://dpw.dc.gov/page/holiday-trees-greenery-collection" target="_blank" rel="noopener">Holiday tree pickup</a><span class="pill"></span><p class="why"></p></li>
     <li data-row="leaf"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" transform="translate(3 3)" d="M11 36C6 18 18 7 39 7 40 28 29 41 11 36z"/><path class="l" d="M11 36C6 18 18 7 39 7 40 28 29 41 11 36zM5.5 43 27 20"/></svg><a href="https://experience.arcgis.com/experience/0a4d267bf8c24a8b9a544e88f197c810/" target="_blank" rel="noopener">Leaf collection</a><span class="pill"></span><p class="why"></p></li>
     <li data-row="metro"><svg class="atd-chi" viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="M18.4 5.1h11.2v13.7H18.4z"/><path class="w" d="M20.3 15.6V8L24 11.8 27.7 8V15.6"/><path class="l" d="M16.9 44V3.6H31.1V44M18 25.1H30M18 30.1H30M9.6 44.4H38.4"/></svg><a href="https://www.wmata.com/service/status/" target="_blank" rel="noopener">Columbia Heights Metro</a><span class="pill"></span><p class="why"></p></li>
@@ -102,7 +121,7 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
   </ul>
   <ul class="rest" id="atd-day-rest" hidden></ul>
   </div>
-  <div class="foot"><button type="button" class="all" aria-expanded="false" aria-controls="atd-day-rest">More services</button><button type="button" class="more" aria-expanded="false">Show details</button><button type="button" data-go="0" hidden>Back to today</button><p class="fresh"></p></div>
+  <div class="foot"><button type="button" class="all" aria-expanded="false" aria-controls="atd-day-rest">More services</button><button type="button" data-go="0" hidden>Back to today</button><p class="fresh"></p></div>
 </section>
 <script>
 (function(){
@@ -124,6 +143,31 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
   var SECTION='C',TREE_DAY='Wednesdays';
   /* ANC 1A meetings: [date, time and any note]. Add each one as the Commission sets it. */
   var MEETINGS=[['2027-01-20','7 pm. This date is tentative until the new Commission sets its schedule.']];
+  /* What opens when a card is clicked. facts: short lines. links: [text, address]. Checked against the agencies' pages on December 26, 2026. */
+  var H311='https://311.dc.gov/',MAP='https://www.google.com/maps/search/?api=1&query=';
+  var INFO={
+    parking:{facts:['Is a car blocking a driveway, crosswalk or hydrant? Ask 311 for parking enforcement.','Cars with two or more tickets left unpaid for more than 60 days can be booted or towed.'],
+      links:[['Report illegal parking to 311',H311],['Pay or contest a ticket','https://dpw.dc.gov/page/adjudicate-or-pay-ticket'],['Get a residential parking permit','https://dmv.dc.gov/page/parking-permits'],['About parking enforcement','https://dpw.dc.gov/page/parking-enforcement']]},
+    trash:{facts:['Set carts out after 6:30 pm the night before and by 6 am on your collection day. Bring them in by 8 pm.','The city does not collect from buildings with more than three units. Ask your building manager about pickup there.'],
+      links:[['Find your collection day','https://dpw.dc.gov/service/find-your-collection-schedule'],['Report a missed pickup to 311',H311],['Schedule a bulk trash pickup','https://dpw.dc.gov/service/bulk-trash-collection-0'],['See the holiday schedule','https://dpw.dc.gov/service/holiday-trash-recycling-and-food-waste-collections-schedule']]},
+    schools:{facts:['DCPS posts weather closings and delays on its website. Charter schools set their own calendars.'],
+      links:[['See the DCPS calendar','https://dcps.dc.gov/page/dcps-calendars'],['Check closings and delays','https://dcps.dc.gov/page/stay-informed-emergencies-delays-and-closures'],['How DCPS decides on weather days','https://dcps.dc.gov/page/inclement-weather-guidance']]},
+    sweep:{facts:['Residential sweeping runs March through October on streets with posted signs. Your sign lists the day and hours.','Parking during posted sweeping hours can bring a $45 ticket.'],
+      links:[['About street sweeping','https://dpw.dc.gov/spring'],['Ask 311 about your block',H311],['Pay or contest a ticket','https://dpw.dc.gov/page/adjudicate-or-pay-ticket']]},
+    trees:{facts:['Take off all ornaments and lights, and leave the tree unbagged in the tree box or at the curb in front of your home.','Still there after seven days? Ask 311 for a holiday tree removal.','You can also drop trees off at 201 Bryant St. NW, weekdays from 8 am to 3 pm, through March 6.'],
+      links:[['Tree collection rules and dates','https://dpw.dc.gov/page/holiday-trees-greenery-collection'],['Report a missed tree to 311',H311]]},
+    leaf:{facts:['By the Sunday before your collection week, rake leaves into the tree box, or to the curb if you have no tree box.','Bagging? Use paper bags only. DPW does not collect leaves in plastic bags.'],
+      links:[['Track collection block by block','https://experience.arcgis.com/experience/0a4d267bf8c24a8b9a544e88f197c810/'],['Schedule and raking rules','https://dpw.dc.gov/leaf'],['Report a missed collection to 311',H311]]},
+    metro:{facts:[],links:[['See train and elevator status','https://www.wmata.com/service/status/']]},
+    library:{facts:['3160 16th St. NW. Call 202-671-3121.','Monday to Wednesday 9 am to 8 pm, Thursday noon to 8 pm, Friday and Saturday 10 am to 6 pm, Sunday 1 to 5 pm.'],
+      links:[['Hours, events and services','https://dclibrary.org/plan-visit/mt-pleasant-library'],['Reserve a meeting or study room','https://www.dclibrary.org/using-the-library/meeting-study-rooms'],['Get directions',MAP+'Mt.+Pleasant+Library+3160+16th+St+NW+Washington+DC']]},
+    rec:{facts:['Columbia Heights Community Center has a gym, fitness center, computer lab, and dance and music studios.','DPR does not list this center\u2019s hours online. Call DPR at 202-673-7647 before you go.'],
+      links:[['About the community center','https://dpr.dc.gov/page/columbia-heights-community-center'],['Find another center, pool or park','https://dpr.dc.gov/locations'],['Apply for a permit to use a space','https://dpr.dc.gov/permits'],['Get directions',MAP+'Columbia+Heights+Community+Center+1480+Girard+St+NW+Washington+DC']]},
+    dmv:{facts:['Many services, including ID card renewals and ticket payments, are online.','Service centers are open Tuesday to Saturday. One option is Rhode Island Avenue, 2350 Washington Place NE, Suite 112N.','The Georgetown center is closed until further notice.'],
+      links:[['Use online services','https://dmv.dc.gov/service/online-services'],['See all service centers','https://dmv.dc.gov/page/DC-DMV-service-center-locations'],['Directions to Rhode Island Avenue',MAP+'DC+DMV+2350+Washington+Place+NE+Washington+DC']]},
+    benefits:{facts:[],links:[['Find a service center','https://dhs.dc.gov/service/find-service-center-near-you']]},
+    anc:{facts:[],links:[['See the ANC 1A calendar','https://anc1a.org/calendar/']]}
+  };
   /* The first four that apply today show up front. The rest go under "More services." */
   /* Turned off for now: 'metro', 'benefits' and 'anc'. Add a name back to this list to show it again. */
   var ORDER=['parking','trash','schools','sweep','trees','leaf','library','rec','dmv'];
@@ -173,10 +217,47 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
     if(f.done)return part(f,'First');
     return a&&when(a,'first')||['Not started',S+"\u2019s first pass has not reached 1A06 yet.",''];
   }
+  function long(d){return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'}).format(at(d));}
+  /* The next date on the published calendar when this service changes. */
+  function next(k,s){
+    if(s<FIRST||s>=LAST||!/^(parking|trash|schools|sweep|library|rec|dmv)$/.test(k))return '';
+    var i,d,v;
+    if(k==='schools'&&find(NO_SCHOOL,s)){for(i=1;i<90;i++){d=add(s,i);v=d>SCHOOL_LAST?null:status(d).schools;if(!v)return '';if(v[0]==='Open')return 'Classes resume '+long(d)+'.';}return '';}
+    for(i=1;i<75;i++){d=add(s,i);if(d>LAST||(k==='schools'&&d>SCHOOL_LAST))return '';v=status(d)[k];
+      if(v&&v[2]==='off'&&(HOLIDAYS[d]||ACTUAL[d]||k==='schools'||k==='dmv'))return 'Next change: '+long(d)+'. '+v[1].replace('Jr. ','Jr.\u00a0').split('. ')[0].replace(/\.$/,'')+'.';}
+    return '';
+  }
   document.querySelectorAll('.atd-day:not([data-ready])').forEach(function(root){
     root.setAttribute('data-ready','1');
-    var $=function(q){return root.querySelector(q);},input=$('input'),note=$('.note'),today=dc().day,shown=today,live={},metro=null,leaf=null,checked=0,alerts=[],items={},wide=false,links={};
-    root.querySelectorAll('[data-row]').forEach(function(li){links[li.dataset.row]=li.querySelector('a').href;items[li.dataset.row]=li;});
+    var $=function(q){return root.querySelector(q);},input=$('input'),note=$('.note'),today=dc().day,shown=today,live={},metro=null,leaf=null,checked=0,alerts=[],items={},wide=false,open='',said='',vals={},info=document.createElement('li');
+    info.className='info';info.id='atd-day-info';
+    root.querySelectorAll('[data-row]').forEach(function(li){
+      var k=li.dataset.row,a=li.querySelector('a'),b=document.createElement('button'),t=document.createElement('span');
+      items[k]=li;b.type='button';b.className='name';t.textContent=a.textContent;b.appendChild(t);b.appendChild(document.createElement('i'));b.setAttribute('aria-expanded','false');
+      a.replaceWith(b);b.addEventListener('click',function(){open=open===k?'':k;show();});
+    });
+    function tag(n,c,t){var e=document.createElement(n);if(c)e.className=c;if(t)e.textContent=t;return e;}
+    /* The panel sits right after its card, so it reads in order; the grid places it under that row. */
+    function show(){
+      if(open&&(!items[open].isConnected||items[open].parentNode.hidden))open='';
+      for(var k in items){var on=k===open;items[k].classList.toggle('on',on);var b=items[k].querySelector('.name');b.setAttribute('aria-expanded',on);if(on)b.setAttribute('aria-controls',info.id);else b.removeAttribute('aria-controls');}
+      if(!open){info.remove();said='';return;}
+      var x=INFO[open],v=vals[open],facts=x.facts.slice(),more=next(open,shown);
+      if(open==='leaf'&&leaf){
+        facts.unshift('Blocks done in 1A06: first pass '+leaf.first.done+' of '+leaf.first.total+', second pass '+leaf.second.done+' of '+leaf.second.total+'.');
+        var up=Object.keys(leaf.starts||{}).filter(function(q){return /^[A-D][12]$/.test(q)&&q[0]!==leaf.section&&leaf.starts[q]>=shown;}).sort(function(p,q){return leaf.starts[p]<leaf.starts[q]?-1:1;})[0];
+        if(up)more='Next up: Section '+up[0]+' starts its '+(up[1]==='1'?'first':'second')+' pass '+long(leaf.starts[up])+'.';
+      }
+      var urls=(v[3]?[['Read the city\u2019s notice',v[3]]]:[]).concat(x.links),key=JSON.stringify([open,v,facts,more,urls]);
+      if(items[open].nextSibling!==info)items[open].after(info);
+      if(key===said)return;said=key;info.textContent='';
+      info.appendChild(tag('h3','',items[open].querySelector('.name').textContent));
+      var c=tag('div','cols'),l=tag('div'),g=tag('div','links');
+      l.appendChild(tag('p','now',v[1]));if(more)l.appendChild(tag('p','next',more));
+      facts.forEach(function(f){l.appendChild(tag('p','',f));});
+      urls.forEach(function(u){var a=tag('a','',u[0]);a.href=u[1];a.target='_blank';a.rel='noopener';g.appendChild(a);});
+      c.appendChild(l);c.appendChild(g);info.appendChild(c);
+    }
     function link(p,text,href){p.textContent='';if(!text){p.hidden=true;return;}p.hidden=false;if(!href){p.textContent=text;return;}var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=text;p.appendChild(a);}
     function safe(u){return /^https:\/\/([a-z0-9-]+\.)*dc\.gov\//.test(u||'')?u:'';}
     function hello(){var t=dc(),g=find(GREET,t.day);$('.greet').textContent=g?g[2]:'Good '+(t.hour<12?'morning':t.hour<17?'afternoon':'evening')+', Columbia Heights';}
@@ -190,7 +271,8 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
       link(note,text,c.note?c.link:safe((snow||n.notice||{}).url)||(h?HOLIDAY_LINKS[shown]||'https://dpw.dc.gov/':''));
       if(s.leaf&&leaf){var lr=leafRow(leaf,shown,today,h,n.leaf);if(lr)s.leaf=lr;else delete s.leaf;}
       var lists=[$('.first'),$('.rest')],seen=0,hidden=0,changed=0;
-      lists[0].textContent='';lists[1].textContent='';
+      var held=root.contains(document.activeElement)?document.activeElement:null;
+      info.remove();lists[0].textContent='';lists[1].textContent='';vals={};
       ORDER.filter(function(k){return s[k];}).forEach(function(k){
         var v=s[k],f=k==='parking'&&snow?snow:k==='leaf'?null:n[k],url='',li=items[k];
         if(k==='metro'&&metro&&shown===today&&checked&&Date.now()-checked<108e5)v=[metro.status,metro.why||'',metro.ok?'ok':'off'];
@@ -199,10 +281,11 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
           if(!(f.status===v[0]||(k==='schools'&&f.status==='Closed'&&v[0]!=='Open'&&v[0]!=='Check calendar')||(k==='library'&&v[0]==='Holiday hours'&&f.status==='Closed')))v=[f.status,f.why||'','off'];}
         if(c[k]){v=[c[k][0],c[k][1]||'','off'];url='';}
         li.querySelector('.pill').textContent=v[0];li.querySelector('.pill').className='pill '+v[2];
-        li.querySelector('.why').textContent=v[1];li.querySelector('a').href=url||links[k];
+        li.querySelector('.why').textContent=v[1];vals[k]=[v[0],v[1],v[2],url];
         if(seen++<4)lists[0].appendChild(li);else{lists[1].appendChild(li);hidden++;if(v[2]==='off')changed++;}});
       lists[1].hidden=!wide||!hidden;var btn=$('.all');btn.hidden=!hidden;btn.setAttribute('aria-expanded',wide);
       btn.textContent=wide?'Fewer services':'More services ('+hidden+')'+(changed?', '+changed+(changed===1?' change':' changes'):'');
+      if(open&&!vals[open])open='';show();if(held&&held.isConnected&&document.activeElement!==held)held.focus({preventScroll:true});
       var al=n.alert&&/^(Extreme )?(Heat|Cold) Alert$/.test(n.alert.text)?n.alert:null;
       link($('.alert'),al?al.text+(/Heat/.test(al.text)?': cooling centers are open':': call 202-399-7093 to get someone to shelter'):'',al?(/Heat/.test(al.text)?'https://heat.dc.gov/':'https://cold.dc.gov/'):'');
       var old=!checked||Date.now()-checked>864e5;
@@ -213,7 +296,7 @@ html body .atd-day[data-icons=two-tone] svg.atd-chi .w{stroke:#fff}
     }
     root.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var n=+b.dataset.go;shown=n?add(shown,n):today;draw();if(!n)$('[data-go="1"]').focus();});});
     $('.all').addEventListener('click',function(){wide=!wide;draw();});
-    $('.more').addEventListener('click',function(){var o=root.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Hide details':'Show details';});
+    root.addEventListener('keydown',function(e){if(e.key==='Escape'&&open){var b=items[open].querySelector('.name');open='';show();b.focus();}});
     input.addEventListener('click',function(){try{input.showPicker();}catch(e){}});
     input.addEventListener('change',function(){var v=input.value;if(v&&v>=FIRST&&v<=LAST){shown=v;}draw();});
     function refresh(){
