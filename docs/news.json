@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:43:06.905553+00:00",
+  "generated_at": "2026-12-26T21:58:14.252638+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -23,25 +23,20 @@
       "also": []
     },
     {
+      "title": "MAJOR NEWS: Major Yum Opens in Columbia Heights at 5pm TODAY!!",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9UTnRONElMRVl3eDJtbmVoYlNYUUNqdW03dGl4bEVScmdqUWpCWHFjb1dSSk5ZLVFlX1FzZlc4N1dCTjZvR1lVSFhnakpRbE8xX3R1cXpEMGc3MzZCWXdwWjdUaWs4UEowOFhiOGhOSnF5TUpRRE1zbQ?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-21T16:15:57+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "Possible hazard near Columbia Heights platform, Washington DC",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYkdweXltTzJPOXNJTDYtN3ZYX2xYN0xBZ1RYVW04N3pLRHhBR3g3TWJicjNDRTRJVHVHbmQ0am1mWmJ6VUxoWXpRRUVJdm1oa09JN3F0VnVjcWpHQ0lQNVpzR3BZajk2djlhV192dW0tY0JBQXpwcm1vV0otXy0zSHZTYVdIa2I1cjBFa3dNRnl1Y0FiZEtEczR6cnZGcHFwWlVmR29mWXNoTElRMmNJbldyNjd1OHd2ZEE?oc=5",
       "source": "NewsBreak: Local News & Alerts",
       "published": "2026-12-20T06:10:15+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Major Yum Is Bringing Casual Chinese-Korean to Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa18yWUx5OGIyamMxLVRRSjhuN3g4cWV4bnAwd0pHRmU2cUhGRndrN1hrTkZDM05FQzBpVWMydVRSVXQwQUJzTUlRWHJSS3lNWlZLNDZ4SDBHelhwS1EtV3hJdldnMmUwaGxKTm5HMmlTMkdaSFM5VUdITWlGLXFIc01PdGpuOW9CeGFkVjh6eXhNb29FSGhraEJuZkxlTmJMSnNv?oc=5",
-      "source": "Washingtonian",
-      "published": "2026-12-18T20:10:52+00:00",
-      "smd_match": false,
-      "also": [
-        {
-          "source": "PoPville",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9UTnRONElMRVl3eDJtbmVoYlNYUUNqdW03dGl4bEVScmdqUWpCWHFjb1dSSk5ZLVFlX1FzZlc4N1dCTjZvR1lVSFhnakpRbE8xX3R1cXpEMGc3MzZCWXdwWjdUaWs4UEowOFhiOGhOSnF5TUpRRE1zbQ?oc=5"
-        }
-      ]
     },
     {
       "title": "Person experiencing headache at Columbia Heights Metro Station, Washington DC",
@@ -56,6 +51,14 @@
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWUJxN2FlMFNBNnhyYlFhdFNkLU9qZDQwTEtISmoxQVI5V1VheEtWSHhCbmg2QlpFYl94M2p4VmR3NzhCQkxwRHNoLW5aeUhiaDRCSkp0bUFKVUNwZDlVZGNvajQyc1Z2cDJpU1M4WW00RmRLLTI3QU1IWmlGeGRGdmp2eldISWtQcy1nV3dEOTF2UktBSWtib0VaaFg5V09QR0xMS1c4NG1uWjdxN3c?oc=5",
       "source": "Sports Illustrated",
       "published": "2026-12-18T11:52:38+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Major Yum Is Bringing Casual Chinese-Korean to Columbia Heights",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa18yWUx5OGIyamMxLVRRSjhuN3g4cWV4bnAwd0pHRmU2cUhGRndrN1hrTkZDM05FQzBpVWMydVRSVXQwQUJzTUlRWHJSS3lNWlZLNDZ4SDBHelhwS1EtV3hJdldnMmUwaGxKTm5HMmlTMkdaSFM5VUdITWlGLXFIc01PdGpuOW9CeGFkVjh6eXhNb29FSGhraEJuZkxlTmJMSnNv?oc=5",
+      "source": "Washingtonian",
+      "published": "2026-12-18T08:00:00+00:00",
       "smd_match": false,
       "also": []
     },
@@ -130,25 +133,12 @@
       "published": "2026-12-07T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "DC police announce 4 arrests in series of Northwest DC shootings in Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPX1ZWcTlVZ2VhS0M5LW1sT3FXUjNEQU9RbC1jTGpsMFFFSG12cmc4ZkkzaXFlRkFRcm1QWWdmX1F2V2Q1bEVGMjc1TnEzMklWTGpOV2pZSGR4dFJ6YWhER1hGU2V3MW5fVjk1MHgtblZzR2E2WE84d2l0bjNoYVpYMU0wR0phdV9NMllUQmhOUkNUOXpmcVI2dFJra2kzQ1M5bjZ0YlRWWHZRMG90cnl0TllrTXlLMWxfdVc1UVRxa0R4Vzk4SGlwZko3Z19QaVZnZ2dNTnd5M1VuUkYxdXV2aEJKZmRtazhfWTFRejBVbWpLNVhyZ0NpUE5OYlF2R3Jqck01MHNrQ0pOS1A0bVoyQw?oc=5",
-      "source": "WJLA",
-      "published": "2026-12-06T08:00:00+00:00",
-      "smd_match": false,
-      "also": [
-        {
-          "source": "Hoodline",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5"
-        }
-      ]
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 18,
-    "open": 9,
+    "total": 19,
+    "open": 10,
     "overdue": 1,
     "top_types": [
       {
@@ -156,11 +146,11 @@
         "count": 5
       },
       {
-        "type": "Illegal Dumping",
-        "count": 3
+        "type": "Bulk Collection",
+        "count": 4
       },
       {
-        "type": "Bulk Collection",
+        "type": "Illegal Dumping",
         "count": 3
       },
       {
@@ -173,6 +163,12 @@
       }
     ],
     "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "1300 block of Irving Street NW",
+        "date": "2026-12-26T17:42:37+00:00",
+        "status": "Open"
+      },
       {
         "type": "Parking Enforcement",
         "location": "1300 block of Kenyon Street NW",
@@ -213,12 +209,6 @@
         "type": "Parking Enforcement",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-23T23:49:53+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Illegal Dumping",
-        "location": "3300 block of 11th Street NW",
-        "date": "2026-12-23T21:50:49+00:00",
         "status": "Closed"
       }
     ]
