@@ -1,6 +1,8 @@
 <!-- Today in Columbia Heights: daily city status strip.
      Sits beneath the four quick-link cards. It carries its own colors and changes nothing outside itself,
      so the section background, the cards and the hero stay as they are.
+     The four most useful services show first. The rest sit behind "More services."
+     Seasonal rows (street sweeping, holiday trees, leaves) and heat or cold alerts appear only when they apply.
      To hide the greeting, change data-greeting="on" to "off".
      Live: reads city notices from status.json (rebuilt twice an hour on GitHub) and
      National Weather Service alerts. If either is down, it shows the published calendar.
@@ -28,7 +30,9 @@
 .atd-day ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d9dfe9}
 .atd-day li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px 10px;align-content:start;align-items:center;margin:0;padding:18px 20px 18px 0}
 .atd-day li+li{border-left:1px solid #d9dfe9;padding-left:20px}
-.atd-day li:last-child{padding-right:0}
+.atd-day li:nth-child(4n){padding-right:0}
+.atd-day li:nth-child(4n+1){border-left:0;padding-left:0}
+.atd-day li:nth-child(n+5){border-top:1px solid #d9dfe9}
 .atd-day li svg{width:21px;height:21px;fill:none;stroke:#1f2a44;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .atd-day .pill{grid-column:1/-1;justify-self:start;font-size:15px;font-weight:700;border-radius:6px;padding:4px 10px;background:#e6eaf1;color:#1f2a44;white-space:nowrap}
 .atd-day .pill.ok{background:#e0f0e4;color:#1a5029}
@@ -38,15 +42,17 @@
 .atd-day .foot a,.atd-day .foot button{font-size:15px;padding:9px 0}
 .atd-day .foot button{font-family:inherit;font-weight:600;color:#1f2a44;background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .atd-day .foot button:hover{color:#c21818}
+.atd-day .foot .all{border:1px solid #1f2a44;border-radius:999px;padding:9px 18px;margin:8px 0;text-decoration:none;background:#fff}
+.atd-day .foot .all:hover{background:#1f2a44;color:#fff}
 .atd-day .more{display:none}
 .atd-day .fresh{margin:0 0 0 auto;padding:9px 0;font-size:14px;line-height:1.4;color:#4a5568}
-@media(max-width:1000px){.atd-day ul{grid-template-columns:repeat(2,minmax(0,1fr))}.atd-day li:nth-child(odd){border-left:0;padding-left:0}.atd-day li:nth-child(n+3){border-top:1px solid #d9dfe9}.atd-day li:nth-child(even){padding-right:0}}
+@media(max-width:1000px){.atd-day ul{grid-template-columns:repeat(2,minmax(0,1fr))}.atd-day li:nth-child(n){border-left:1px solid #d9dfe9;padding:18px 20px}.atd-day li:nth-child(odd){border-left:0;padding-left:0}.atd-day li:nth-child(n+3){border-top:1px solid #d9dfe9}.atd-day li:nth-child(even){padding-right:0}}
 @media(max-width:640px){
 .atd-day{padding:20px 18px 8px}
 .atd-day .when{flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .atd-day ul{grid-template-columns:minmax(0,1fr)}
-.atd-day li,.atd-day li:last-child{grid-template-columns:22px minmax(0,1fr) auto;gap:3px 11px;padding:10px 0}
-.atd-day li+li{border-left:0;border-top:1px solid #d9dfe9;padding-left:0}
+.atd-day li:nth-child(n){grid-template-columns:22px minmax(0,1fr) auto;gap:3px 11px;padding:10px 0;border-left:0}
+.atd-day li+li:nth-child(n){border-top:1px solid #d9dfe9}
 .atd-day .pill{grid-column:auto;font-size:14.5px;padding:3px 9px}
 .atd-day .why{display:none;grid-column:2/-1}
 .atd-day.open .why{display:block}
@@ -59,14 +65,23 @@
     <div><h2 class="greet">Today in Columbia Heights</h2><p class="date" aria-live="polite"></p></div>
     <div class="step"><button type="button" data-go="-1" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button><label class="pick" title="Select date"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M2 8.5h16M6.5 1.5v4M13.5 1.5v4"/></svg>Select date<input type="date" aria-label="Select date"></label><button type="button" data-go="1" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7.500 4l6 6-6 6"/></svg></button></div>
   </div>
-  <div class="notes"><p class="note" hidden></p><p class="note wx" hidden></p></div>
-  <ul>
+  <div class="notes"><p class="note" hidden></p><p class="note wx" hidden></p><p class="note wx alert" hidden></p></div>
+  <ul class="first">
     <li data-row="parking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3.5l2-1 2-4.5h10l2 4.5 2 1V16zM6 16v2.5M18 16v2.5M5.5 11.5h13"/></svg><a href="https://dpw.dc.gov/" target="_blank" rel="noopener">Parking enforcement</a><span class="pill"></span><p class="why"></p></li>
     <li data-row="trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></svg><a href="https://dpw.dc.gov/service/find-your-collection-schedule" target="_blank" rel="noopener">Trash and recycling</a><span class="pill"></span><p class="why"></p></li>
-    <li data-row="sweep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3l-7.5 9M8 11l6 5-3.5 5H3.500l1-5.500zM7 17l-1.500 4"/></svg><a href="https://dpw.dc.gov/service/street-sweeping-scheduled" target="_blank" rel="noopener">Street sweeping</a><span class="pill"></span><p class="why"></p></li>
     <li data-row="schools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.500 6 4.500 3 5v14c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500V5c-3-.5-6.500-.5-9 1.500zM12 6.500V20.500"/></svg><a href="https://dcps.dc.gov/page/dcps-calendars" target="_blank" rel="noopener">DC Public Schools</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="sweep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3l-7.5 9M8 11l6 5-3.5 5H3.500l1-5.500zM7 17l-1.500 4"/></svg><a href="https://dpw.dc.gov/service/street-sweeping-scheduled" target="_blank" rel="noopener">Street sweeping</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="trees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-4.500l3 4h-9l3-4H6l4-5H7zM12 18v3"/></svg><a href="https://dpw.dc.gov/page/holiday-trees-greenery-collection" target="_blank" rel="noopener">Holiday tree pickup</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="leaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 14-12 14-1.500 0-3-.5-3-.5M4 21c2-5 6-9 11-11"/></svg><a href="https://dpw.dc.gov/leaf" target="_blank" rel="noopener">Leaf collection</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="metro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3v8M8 21l2-4M16 21l-2-4M8.500 14h.01M15.500 14h.01"/></svg><a href="https://www.wmata.com/service/status/" target="_blank" rel="noopener">Columbia Heights Metro</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z"/></svg><a href="https://dclibrary.org/plan-visit/mt-pleasant-library" target="_blank" rel="noopener">Mt. Pleasant Library</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.500 5.500c3 3.500 3 9.500 0 13M18.500 5.500c-3 3.500-3 9.500 0 13"/></svg><a href="https://dpr.dc.gov/page/columbia-heights-community-center" target="_blank" rel="noopener">Recreation centers</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="dmv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11" r="2"/><path d="M5.500 16c.5-1.500 1.500-2 3-2s2.500.5 3 2M14.500 10h4M14.500 14h4"/></svg><a href="https://dmv.dc.gov/" target="_blank" rel="noopener">DMV</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="benefits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></svg><a href="https://dhs.dc.gov/service/find-service-center-near-you" target="_blank" rel="noopener">Benefits centers</a><span class="pill"></span><p class="why"></p></li>
+    <li data-row="anc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><a href="https://anc1a.org/calendar/" target="_blank" rel="noopener">Next ANC 1A meeting</a><span class="pill"></span><p class="why"></p></li>
   </ul>
-  <div class="foot"><button type="button" class="more" aria-expanded="false">Show details</button><button type="button" data-go="0" hidden>Back to today</button><a href="https://www.wmata.com/service/status/" target="_blank" rel="noopener">Metro alerts</a><p class="fresh"></p></div>
+  <ul class="rest" id="atd-day-rest" hidden></ul>
+  <div class="foot"><button type="button" class="all" aria-expanded="false" aria-controls="atd-day-rest">More services</button><button type="button" class="more" aria-expanded="false">Show details</button><button type="button" data-go="0" hidden>Back to today</button><p class="fresh"></p></div>
 </section>
 <script>
 (function(){
@@ -78,6 +93,16 @@
   var HOLIDAY_LINKS={'2026-12-25':'https://dpw.dc.gov/release/modified-district-government-services-christmas-day-0'};
   /* No classes for students: [first day, last day, reason] */
   var NO_SCHOOL=[['2026-12-21','2027-01-01','winter break'],['2027-01-26','2027-01-26','a staff records day'],['2027-02-11','2027-02-11','parent-teacher conferences'],['2027-02-12','2027-02-12','a staff development day'],['2027-03-22','2027-03-26','spring break'],['2027-04-09','2027-04-09','a staff records day'],['2027-05-14','2027-05-14','a wellness day'],['2027-06-18','2027-07-31','summer break']];
+  /* The real calendar date when a holiday is observed on another day: offices close on both. */
+  var ACTUAL={'2027-06-19':'Juneteenth','2027-07-04':'Independence Day','2027-12-25':'Christmas Day'};
+  /* On these, one library in each ward has usually opened, and Mt. Pleasant has been Ward 1's. */
+  var LIBRARY_OPENS=/King|Presidents|Emancipation|Veterans/,LIBRARY_CLOSED=/New Year|Independence|Labor|Thanksgiving|Christmas/;
+  /* Seasons: [first day, last day]. A row shows only inside its season. */
+  var SEASONS={sweep:[['2027-03-01','2027-10-31']],trees:[['2027-01-04','2027-03-06']],leaf:[['2026-11-02','2027-02-28'],['2027-11-01','2027-12-31']]};
+  /* ANC 1A meetings: [date, time and any note]. Add each one as the Commission sets it. */
+  var MEETINGS=[['2027-01-20','7 pm. This date is tentative until the new Commission sets its schedule.']];
+  /* The first four that apply today show up front. The rest go under "More services." */
+  var ORDER=['parking','trash','schools','sweep','trees','leaf','metro','library','rec','dmv','benefits','anc'];
   var FIRST='2026-12-21',LAST='2027-12-31',SCHOOL_LAST='2027-07-31';
   /* Greetings by date; any other day says good morning, afternoon or evening. */
   var GREET=[['2026-12-18','2026-12-31','Happy Holidays!'],['2027-01-01','2027-01-03','Happy New Year!'],['2027-01-18','2027-01-18','Honoring Dr. King'],['2027-04-16','2027-04-16','Happy Emancipation Day!'],['2027-05-31','2027-05-31','Remembering those who served'],['2027-06-18','2027-06-19','Happy Juneteenth!'],['2027-07-04','2027-07-05','Happy Fourth of July!'],['2027-11-11','2027-11-11','Thank you, veterans'],['2027-11-25','2027-11-26','Happy Thanksgiving!'],['2027-12-18','2027-12-31','Happy Holidays!']];
@@ -88,19 +113,31 @@
   function find(list,s){return list.filter(function(r){return s>=r[0]&&s<=r[1];})[0];}
   function status(s){
     var w=at(s).getUTCDay(),h=HOLIDAYS[s],weekend=w===0||w===6,md=s.slice(5),r={},late='';
-    if(s<FIRST||s>LAST){var c=['Check site','Follow the link for the current schedule.',''];return {parking:c,trash:c,sweep:c,schools:c};}
+    if(s<FIRST||s>LAST){var c=['Check site','Follow the link for the current schedule.',''];ORDER.forEach(function(k){if(!SEASONS[k])r[k]=c;});return r;}
     for(var i=1;i<w;i++)if(HOLIDAYS[add(s,-i)])late=HOLIDAYS[add(s,-i)];
-    r.parking=h?['Suspended','Suspended for '+h+'. Never block a hydrant, crosswalk or driveway.','off']:w===0?['Check signs','Sunday rules vary by block. Follow posted signs.','']:['In effect','Follow posted signs.','ok'];
+    var real=ACTUAL[s],off=h||real;
+    r.parking=real&&!h?['Check notices','Rules may change for '+real+'. Follow posted signs.','']:h?['Suspended','Suspended for '+h+'. Never block a hydrant, crosswalk or driveway.','off']:w===0?['Check signs','Sunday rules vary by block. Follow posted signs.','']:['In effect','Follow posted signs.','ok'];
     r.trash=h?['Suspended','No pickup for '+h+'. Collections run one day late through Saturday.','off']:late?['One day late','Pickups are running a day behind after '+late+'.','off']:weekend?['No pickup','No regular collection today.','']:['On schedule','For homes and buildings of three or fewer units.','ok'];
-    r.sweep=md<'03-01'||md>'10-31'?['Off season','Residential sweeping runs March through October.','']:h?['Suspended','No residential sweeping for '+h+'.','off']:weekend?['Check signs','Residential sweeping is mainly on weekdays. Follow posted signs.','']:['In effect','Move your car if your block has posted hours today.','ok'];
+    if(find(SEASONS.sweep,s))r.sweep=h?['Suspended','No residential sweeping for '+h+'.','off']:weekend?['Check signs','Residential sweeping is mainly on weekdays. Follow posted signs.','']:['In effect','Move your car if your block has posted hours today.','ok'];
+    if(find(SEASONS.trees,s))r.trees=h?['Suspended','No collection expected for '+h+'.','off']:['In season','Set bare trees at the curb, unbagged, through March 6. For buildings of three or fewer units.','ok'];
+    if(find(SEASONS.leaf,s))r.leaf=h?['Suspended','No collection expected for '+h+'.','off']:['In season','Crews work section by section. Look up your address before you rake.','ok'];
+    r.metro=['Check status','Follow the link for train, elevator and escalator alerts.',''];
+    var hours=['1 to 5 pm','9 am to 8 pm','9 am to 8 pm','9 am to 8 pm','noon to 8 pm','10 am to 6 pm','10 am to 6 pm'][w];
+    r.library=off?(LIBRARY_CLOSED.test(off)?['Closed','Closed for '+off+'.','off']:LIBRARY_OPENS.test(off)?['Holiday hours','Usually open 9 am to 5 pm on this holiday. Check before you go.','off']:['Check hours','Holiday hours are not set here yet.','']):['Open','Regular hours today: '+hours+'.','ok'];
+    r.rec=off?['Closed','Indoor centers and pools close for '+off+'. Outdoor parks stay open.','off']:w===0?['Check hours','Sunday hours vary by center.','']:['Open','Hours vary. The nearest is Columbia Heights Community Center, 1480 Girard St. NW.','ok'];
+    var eve=w===6&&HOLIDAYS[add(s,2)];
+    r.dmv=off||eve?['Closed','Closed for '+(off||eve)+'. Many services are online.','off']:w<2?['Closed','Service centers are closed Sundays and Mondays.','']:['Open','Service centers: '+(w===3?'9:15':'8:15')+' am to 4 pm.','ok'];
+    r.benefits=h?['Closed','Closed for '+h+'. District Direct is open online.','off']:weekend?['Closed','Closed weekends. District Direct is open online.','']:['Open','Weekdays, 7:30 am to 4:45 pm. Call 202-727-5355 to confirm your center.','ok'];
+    var m=MEETINGS.filter(function(x){return x[0]>=s;})[0];
+    r.anc=!m?['Check calendar','The next date is not posted here yet.','']:m[0]===s?['Today',m[1],'ok']:[new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(at(m[0])),m[1],''];
     var b=find(NO_SCHOOL,s);
     r.schools=s>SCHOOL_LAST?['Check calendar','The next school year is not loaded here yet.','']:h?['Closed','Closed for '+h+'.','off']:b?['No classes','No classes for '+b[2]+'.','off']:weekend?['Closed','Closed for the weekend.','']:['Open','Charter schools set their own calendars.','ok'];
     return r;
   }
   document.querySelectorAll('.atd-day:not([data-ready])').forEach(function(root){
     root.setAttribute('data-ready','1');
-    var $=function(q){return root.querySelector(q);},input=$('input'),note=$('.note'),today=dc().day,shown=today,live={},checked=0,alerts=[],links={};
-    root.querySelectorAll('[data-row]').forEach(function(li){links[li.dataset.row]=li.querySelector('a').href;});
+    var $=function(q){return root.querySelector(q);},input=$('input'),note=$('.note'),today=dc().day,shown=today,live={},metro=null,checked=0,alerts=[],items={},wide=false,links={};
+    root.querySelectorAll('[data-row]').forEach(function(li){links[li.dataset.row]=li.querySelector('a').href;items[li.dataset.row]=li;});
     function link(p,text,href){p.textContent='';if(!text){p.hidden=true;return;}p.hidden=false;if(!href){p.textContent=text;return;}var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=text;p.appendChild(a);}
     function safe(u){return /^https:\/\/([a-z0-9-]+\.)*dc\.gov\//.test(u||'')?u:'';}
     function hello(){var t=dc(),g=find(GREET,t.day);$('.greet').textContent=g?g[2]:'Good '+(t.hour<12?'morning':t.hour<17?'afternoon':'evening')+', Columbia Heights';}
@@ -112,14 +149,22 @@
       var snow=n.snow?{status:'Snow emergency',why:'Do not park on snow emergency routes. Cars there can be towed.',url:n.snow.url}:null;
       var text=c.note||(snow?'Snow emergency in effect':h?h+' service changes':n.notice?n.notice.text:'');
       link(note,text,c.note?c.link:safe((snow||n.notice||{}).url)||(h?HOLIDAY_LINKS[shown]||'https://dpw.dc.gov/':''));
-      Object.keys(s).forEach(function(k){
-        var v=s[k],f=k==='parking'&&snow?snow:n[k],url='',li=$('[data-row='+k+']');
+      var lists=[$('.first'),$('.rest')],seen=0,hidden=0,changed=0;
+      lists[0].textContent='';lists[1].textContent='';
+      ORDER.filter(function(k){return s[k];}).forEach(function(k){
+        var v=s[k],f=k==='parking'&&snow?snow:n[k],url='',li=items[k];
+        if(k==='metro'&&metro&&shown===today&&checked&&Date.now()-checked<108e5)v=[metro.status,metro.why||'',metro.ok?'ok':'off'];
         if(f&&typeof f.status==='string'){url=safe(f.url);
           /* Keep the calendar's fuller wording when the notice says the same thing. */
-          if(!(f.status===v[0]||(k==='schools'&&f.status==='Closed'&&v[0]!=='Open'&&v[0]!=='Check calendar')))v=[f.status,f.why||'','off'];}
+          if(!(f.status===v[0]||(k==='schools'&&f.status==='Closed'&&v[0]!=='Open'&&v[0]!=='Check calendar')||(k==='library'&&v[0]==='Holiday hours'&&f.status==='Closed')))v=[f.status,f.why||'','off'];}
         if(c[k]){v=[c[k][0],c[k][1]||'','off'];url='';}
         li.querySelector('.pill').textContent=v[0];li.querySelector('.pill').className='pill '+v[2];
-        li.querySelector('.why').textContent=v[1];li.querySelector('a').href=url||links[k];});
+        li.querySelector('.why').textContent=v[1];li.querySelector('a').href=url||links[k];
+        if(seen++<4)lists[0].appendChild(li);else{lists[1].appendChild(li);hidden++;if(v[2]==='off')changed++;}});
+      lists[1].hidden=!wide||!hidden;var btn=$('.all');btn.hidden=!hidden;btn.setAttribute('aria-expanded',wide);
+      btn.textContent=wide?'Fewer services':'More services ('+hidden+')'+(changed?', '+changed+(changed===1?' change':' changes'):'');
+      var al=n.alert&&/^(Extreme )?(Heat|Cold) Alert$/.test(n.alert.text)?n.alert:null;
+      link($('.alert'),al?al.text+(/Heat/.test(al.text)?': cooling centers are open':': call 202-399-7093 to get someone to shelter'):'',al?(/Heat/.test(al.text)?'https://heat.dc.gov/':'https://cold.dc.gov/'):'');
       var old=!checked||Date.now()-checked>864e5;
       $('.fresh').textContent=old?(checked===0?'Checking for city notices\u2026':'Live city notices are not loading. Showing the published schedule.'):'City notices checked '+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(checked)+'.';
       var w=shown===today?alerts:[];link($('.wx'),w.join('. '),'https://www.weather.gov/lwx/');
@@ -127,11 +172,12 @@
       $('[data-go="-1"]').disabled=shown<=FIRST;$('[data-go="1"]').disabled=shown>=LAST;
     }
     root.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var n=+b.dataset.go;shown=n?add(shown,n):today;draw();if(!n)$('[data-go="1"]').focus();});});
+    $('.all').addEventListener('click',function(){wide=!wide;draw();});
     $('.more').addEventListener('click',function(){var o=root.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Hide details':'Show details';});
     input.addEventListener('click',function(){try{input.showPicker();}catch(e){}});
     input.addEventListener('change',function(){var v=input.value;if(v&&v>=FIRST&&v<=LAST){shown=v;}draw();});
     function refresh(){
-      fetch(root.dataset.feed,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){live=j.days||{};checked=Date.parse(j.checked_at)||null;}).catch(function(){if(!checked)checked=null;}).then(draw);
+      fetch(root.dataset.feed,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){live=j.days||{};metro=j.metro&&typeof j.metro.status==='string'?j.metro:null;checked=Date.parse(j.checked_at)||null;}).catch(function(){if(!checked)checked=null;}).then(draw);
       fetch('https://api.weather.gov/alerts/active?zone=DCZ001,DCC001').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
         var seen={};alerts=(j.features||[]).map(function(f){return f.properties;}).filter(function(p){return p.status==='Actual'&&p.messageType!=='Cancel'&&!seen[p.event]&&(seen[p.event]=1);}).map(function(p){
           var e=p.ends||p.expires;return p.event+(e?' until '+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(e)):'');});}).catch(function(){alerts=[];}).then(draw);

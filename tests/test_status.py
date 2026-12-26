@@ -67,4 +67,39 @@ assert "notice" in x["2026-12-25"] and st(x,"2026-12-25","parking")=="Suspended"
 t = b.clean("Modified\u202fDistrict Government Services for Christmas Day")
 x = run(t, "<p>On\u202fFriday,\u00a0December\u202f25, District Government will&nbsp;observe the holiday.</p><p>The snow\u202femergency remains in effect through Friday, December\u202f25.</p>", date(2026,12,24))
 assert "notice" in x["2026-12-25"] and "snow" in x["2026-12-25"], x
+# Offices, libraries and leaf collection (Christmas 2026 wording)
+x = run("Modified District Government Services for Christmas Day", """<p>On Friday, December 25, District Government will observe the Christmas holiday.</p>
+<p>Leaf collection will be suspended on Friday, December 25 and resume on Saturday, December 26.</p>
+<p>DC Public Library (DCPL) locations will be closed on Thursday, December 24 and Friday, December 25. The Library will be available online at dclibrary.org.</p>
+<p>DPR recreation centers, community centers, aquatic centers, and offices will be closed on Friday, December 25. DPR facilities will resume normal hours on Saturday, December 26.</p>
+<p>The Department of Human Services Economic Security Administration Service Centers will be closed on Friday, December 25.</p>
+<p>All Department of Motor Vehicles (DMV) locations will be closed on Friday, December 25.</p>""", date(2026,12,24))
+assert st(x,"2026-12-24","library")=="Closed" and all(st(x,"2026-12-25",k)=="Closed" for k in ("library","rec","dmv","benefits")) and st(x,"2026-12-25","leaf")=="Suspended", x
+assert "2026-12-26" not in x and "rec" not in x["2026-12-24"], x
+# Emancipation Day: one library per ward opens; one DMV office's flood closure is not a citywide closure
+x = run("Modified District Government Services for DC Emancipation Day", """<p>On Thursday, April 16, District government will observe the DC Emancipation Day holiday.</p>
+<p>DC Public Library (DCPL)</p><p>The following locations will open from 9 am to 5 pm: Mt. Pleasant Library, Southwest Library and Anacostia Library.</p><p>All other DC Public Library locations will be closed.</p>
+<p>Due to flooding impacts, the Georgetown DMV Service Center will remain closed to the public until further notice.</p>""", date(2026,4,14))
+assert st(x,"2026-04-16","library")=="Holiday hours" and "9 am to 5 pm" in x["2026-04-16"]["library"]["why"] and st(x,"2026-04-16","dmv") is None, x
+# Heat and cold alerts
+al = lambda x: {k: v["alert"]["text"] for k, v in x.items() if "alert" in v}
+x = run("Mayor Bowser Activates Extreme Heat Alert","<p>Mayor Bowser has activated an Extreme Heat Alert for Wednesday, July 15 and Thursday, July 16, and a Heat Alert on Friday, July 17 and Saturday, July 18.</p><p>An Extreme Heat Alert is triggered when the National Weather Service forecasts a heat index of 105 degrees.</p>",date(2026,7,15))
+assert al(x)=={"2026-07-15":"Extreme Heat Alert","2026-07-16":"Extreme Heat Alert","2026-07-17":"Heat Alert","2026-07-18":"Heat Alert"}, x
+x = run("First Cold Alert","<p>HSEMA will activate a Cold Alert from 7 pm on Friday, November 13, until 9 am on Saturday, November 14.</p>",date(2026,11,13))
+assert al(x)=={"2026-11-13":"Cold Alert","2026-11-14":"Cold Alert"}, x
+x = run("Update","<p>A Cold Alert is currently in effect until 7 pm tonight, and an Extreme Cold Alert will be in effect from 7 pm tonight until 7 am tomorrow.</p>",date(2026,2,22))
+assert al(x)=={"2026-02-22":"Extreme Cold Alert","2026-02-23":"Extreme Cold Alert"}, x
+assert al(run("Season starts","<p>When temperatures drop, HSEMA will issue a Cold Alert.</p><p>Cold Alerts and Extreme Cold Alerts are shared through AlertDC.</p>",date(2026,11,1)))=={}
+# Metro (made-up responses)
+class R:
+    def __init__(s,j): s.j=j
+    def raise_for_status(s): pass
+    def json(s): return s.j
+def fake(inc,elev):
+    b.requests.get=lambda u,**k: R({"ElevatorIncidents":elev} if "Elevator" in u else {"Incidents":inc})
+real=b.requests.get
+fake([{"LinesAffected":"RD;"}],[]); assert b.metro("x")["status"]=="No alerts"
+fake([{"LinesAffected":"GR; YL;"}],[{"UnitType":"ELEVATOR"}]); m=b.metro("x"); assert m["status"]=="Green Line alert" and "1 elevator out" in m["why"], m
+fake([],[{"UnitType":"ELEVATOR"},{"UnitType":"ESCALATOR"},{"UnitType":"ESCALATOR"}]); m=b.metro("x"); assert m=={"status":"Elevator out","why":"1 elevator out at Columbia Heights; 2 escalators out at Columbia Heights."}, m
+b.requests.get=real
 print("All status tests passed.")

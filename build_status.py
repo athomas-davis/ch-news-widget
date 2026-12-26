@@ -3,8 +3,9 @@
 Today in Columbia Heights: live city status builder.
 
 Reads the public newsroom feeds of DPW, the Mayor and DC Public Schools, picks out
-dated service changes (school closings, trash, parking, street sweeping, snow
-emergencies) and writes docs/status.json, which the Squarespace block reads.
+dated service changes (schools, trash, parking, street sweeping, leaf collection,
+libraries, recreation centers, DMV, benefits centers, snow emergencies, heat and
+cold alerts) and writes docs/status.json, which the Squarespace block reads.
 
 It is deliberately cautious: a change is used only when the notice states both the
 change and the date. Anything unclear is skipped and the block shows the calendar.
@@ -16,9 +17,11 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import sys
 import time
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -59,6 +62,7 @@ def clean(raw: str) -> str:
 
 def sentences(text: str) -> list[str]:
     text = re.sub(r"\b([ap])\.m\.", r"\1m", text, flags=re.I)
+    text = re.sub(r"\b(Mt|St|Dr|Jr)\. ", r"\1 ", text)
     return [s.strip() for s in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z\"\u201c])", text) if s.strip()]
 
 
@@ -91,6 +95,39 @@ def days_named(text: str, posted: date) -> list[date]:
     return sorted(set(days))
 
 
+CLOSED = re.compile(r"\b(?:will be|is|are|will remain|remain|remains) closed\b|\bwill close\b", re.I)
+# row: (which sentences, what the block should say)
+OFFICES = {
+    "library": (re.compile(r"\bDC Public Library\b|\bDCPL\b", re.I), "DC Public Library locations are closed."),
+    "rec": (re.compile(r"\brecreation centers\b", re.I), "Indoor recreation centers and pools are closed."),
+    "dmv": (re.compile(r"\ball\b[^.]*(?:Motor Vehicles|\bDMV\b)", re.I), "All DMV locations are closed. Many services are online."),
+    "benefits": (re.compile(r"Economic Security Administration", re.I), "Benefits centers are closed. District Direct is open online."),
+}
+LIBRARY_OPEN = re.compile(r"open from ([\d:]+ ?[ap]m) to ([\d:]+ ?[ap]m)[^.]*\bM(?:t|ount) Pleasant", re.I)
+ALERT = re.compile(r"\b(Extreme )?(Heat|Cold) Alert\b", re.I)
+ALERT_ON = re.compile(r"\bactivat\w+|\bin effect\b", re.I)
+ALERT_TALK = re.compile(r"\bis triggered\b|\bissues?\b|\bare shared\b|^\s*(?:when|if|during|instead)\b|\bno longer\b|\bended\b|\blifted\b", re.I)
+
+
+def read_alerts(line: str, posted: date) -> dict[date, str]:
+    """'an Extreme Heat Alert for July 15 and 16, and a Heat Alert on July 17' -> a label for each day."""
+    found = list(ALERT.finditer(line))
+    if not found or not ALERT_ON.search(line) or ALERT_TALK.search(line):
+        return {}
+    out: dict[date, str] = {}
+    for i, m in enumerate(found):
+        part = line[m.start(): found[i + 1].start() if i + 1 < len(found) else len(line)]
+        part = re.sub(r"\b(?:today|tonight)\b", f"{posted:%B} {posted.day}", part, flags=re.I)
+        nxt = posted + timedelta(days=1)
+        part = re.sub(r"\btomorrow\b", f"{nxt:%B} {nxt.day}", part, flags=re.I)
+        days = days_named(part, posted) or [posted]
+        label = ("Extreme " if m[1] else "") + m[2].title() + " Alert"
+        for d in days:
+            if posted <= d <= posted + timedelta(days=8) and not out.get(d, "").startswith("Extreme"):
+                out[d] = label
+    return out
+
+
 # --- reading one notice -------------------------------------------------------
 
 SCHOOL = re.compile(r"\bDC Public Schools\b|\bDCPS\b", re.I)
@@ -109,6 +146,7 @@ def read_notice(title: str, body: str, posted: date) -> dict:
     out: dict = {}
     snow_on: set[date] = set()
     snow_off: date | None = None
+    alerts: dict[date, str] = {}
     lines = sentences(body)
     default = days_named(title, posted)
     modified = bool(re.search(r"modified (district )?(government )?(holiday )?(service|schedule|posture)", title, re.I))
@@ -164,6 +202,21 @@ def read_notice(title: str, body: str, posted: date) -> dict:
         if re.search(r"street sweeping", s, re.I) and STOPPED.search(main) and not HYPOTHETICAL.search(s):
             put(days_named(main, posted) or default, "sweep", "Suspended", "No street sweeping today.")
 
+        if re.search(r"leaf collection", s, re.I) and STOPPED.search(main) and not HYPOTHETICAL.search(s):
+            put(days_named(main, posted) or default, "leaf", "Suspended", "No leaf collection today.")
+        for row, (who, why) in OFFICES.items():
+            if who.search(main) and CLOSED.search(main) and not HYPOTHETICAL.search(s):
+                put(days_named(main, posted) or default, row, "Closed", why)
+        for d, label in read_alerts(s, posted).items():
+            if not alerts.get(d, "").startswith("Extreme"):
+                alerts[d] = label
+    # On some holidays one library per ward opens. That beats a general "libraries are closed".
+    for s in lines:
+        m = LIBRARY_OPEN.search(s)
+        if m:
+            put(find_dates(s, posted) and days_named(s, posted) or default, "library", "Holiday hours",
+                f"Mt. Pleasant Library is open {m[1]} to {m[2]}.")
+
     for s in [title] + lines:
         if "snow emergency" not in s.lower() or HYPOTHETICAL.search(s):
             continue
@@ -182,7 +235,7 @@ def read_notice(title: str, body: str, posted: date) -> dict:
                 snow_on |= {start + timedelta(days=i) for i in range((end - start).days + 1)}
 
     notice_days = set(default) if (modified or out or snow_on) else set()
-    return {"days": out, "snow_on": snow_on, "snow_off": snow_off, "notice_days": notice_days}
+    return {"days": out, "snow_on": snow_on, "snow_off": snow_off, "alerts": alerts, "notice_days": notice_days}
 
 
 # --- all notices together -----------------------------------------------------
@@ -197,6 +250,8 @@ def build(entries: list[dict], today: date) -> dict:
         for d, rows in r["days"].items():
             for row, (status, why) in rows.items():
                 days.setdefault(d.isoformat(), {})[row] = {"status": status, "why": why, "url": e["url"]}
+        for d, label in r["alerts"].items():
+            days.setdefault(d.isoformat(), {})["alert"] = {"text": label, "url": e["url"]}
         for d in r["snow_on"]:
             days.setdefault(d.isoformat(), {})["snow"] = {"url": e["url"]}
         if r["snow_off"]:
@@ -231,6 +286,22 @@ def fetch(url: str) -> list[dict]:
     return out
 
 
+def metro(key: str) -> dict:
+    """Green Line delays and elevator or escalator outages at Columbia Heights (station E04). Needs a free WMATA key."""
+    def get(path, **params):
+        r = requests.get(f"https://api.wmata.com/Incidents.svc/json/{path}", params=params, timeout=30, headers={"api_key": key})
+        r.raise_for_status()
+        return r.json()
+    delays = [i for i in get("Incidents").get("Incidents", []) if re.search(r"\bGR\b", i.get("LinesAffected") or "")]
+    units = Counter(str(u.get("UnitType", "")).lower() for u in get("ElevatorIncidents", StationCode="E04").get("ElevatorIncidents", []))
+    out = [f"{n} {k}{'s' if n > 1 else ''} out at Columbia Heights" for k, n in sorted(units.items()) if k in ("elevator", "escalator")]
+    if delays:
+        return {"status": "Green Line alert", "why": "; ".join(["Delays or changes on the Green Line"] + out) + "."}
+    if out:
+        return {"status": "Elevator out" if units["elevator"] else "Escalator out", "why": "; ".join(out) + "."}
+    return {"status": "No alerts", "why": "No Green Line alerts or outages at Columbia Heights station.", "ok": True}
+
+
 def main() -> int:
     now = datetime.now(timezone.utc).replace(microsecond=0)
     today = now.astimezone(EASTERN).date()
@@ -255,10 +326,19 @@ def main() -> int:
         days = dict(sorted(days.items()))
     for k, v in days.items():
         print(k, json.dumps(v, ensure_ascii=False))
-    if days == old.get("days") and old.get("checked_at") and now - datetime.fromisoformat(old["checked_at"]) < HEARTBEAT:
+    train = None
+    if os.environ.get("WMATA_KEY"):
+        try:
+            train = metro(os.environ["WMATA_KEY"])
+            print("Metro: ok,", train["status"])
+        except Exception as err:         # never print the error itself: it could echo request details
+            print(f"Metro: FAILED ({type(err).__name__})")
+    else:
+        print("Metro: skipped, no WMATA_KEY secret yet")
+    if days == old.get("days") and train == old.get("metro") and old.get("checked_at") and now - datetime.fromisoformat(old["checked_at"]) < HEARTBEAT:
         print("No changes.")
         return 0
-    OUTPUT_PATH.write_text(json.dumps({"checked_at": now.isoformat(), "days": days}, indent=1, ensure_ascii=False) + "\n")
+    OUTPUT_PATH.write_text(json.dumps({"checked_at": now.isoformat(), "metro": train, "days": days}, indent=1, ensure_ascii=False) + "\n")
     return 0
 
 
