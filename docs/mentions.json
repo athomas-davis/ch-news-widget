@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:45:39.461204+00:00",
+  "generated_at": "2026-12-28T22:36:52.794589+00:00",
   "person": "Anthony Thomas-Davis",
   "items": [
     {
@@ -82,7 +82,6 @@
     }
   ],
   "status": {
-    "ok": false,
-    "stale_since": "2026-12-28T01:17:10.129898+00:00"
+    "ok": true
   }
 }
