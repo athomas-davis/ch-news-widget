@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T19:51:10.177718+00:00",
+  "generated_at": "2026-12-28T01:16:41.267547+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -19,6 +19,14 @@
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeEtGUHFCMmVfci03dlZDaVBUU25iMDBRek10OWNRTTRRdG8zWUxUMzZ5YXU2d2ZuajJFTFBsRFQxR2RlaXZVYXJuNzA1dHNBdzZkWndkajFhakw1bXFBMEtpZ2VuSjhZSUlVbDJWbVlObzJ4NVc5NmdhSlpzc0FQZ2d2RDFpSENHcnllc0pzTDc4aVVTc3Y4d09jTGk0TFpzTmNVekZuTGY5eERZYkJzdzVpWndxQi1oWERpdkJZWkxyNXk0YnfSAcsBQVVfeXFMTnk3b05ZblZiWGVJSy1teHQydHpvYWNudmN1VDlPMEVmcDBoLVQybkI4QjRaSmFpN25ZZTZsQ1F5TzUxQXlULXdhbFRaTEVjb0F5MnBBZ2xDa3RNX00tT281LWRST21vVWJHNGhLdXZBYXpzVk9ScmdLWlF0LTNMSjJ1anJLdGFLNTVOU011TnJyZGQ3U3VBeFZ3aDVEZFF3ZzhJaXowajJzc3Fua1ZlZkdub3duSnJnSWpSckFXcW9uSlRmTlNwb1FyRGM?oc=5",
       "source": "DC News Now",
       "published": "2026-12-27T19:21:11+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Preview - Breck vs Columbia Heights Boys Basketball - Dec 28, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNb3BVLXJ2c29waU1kemxjMEhOeXBRLXFFZV9jb29ibXp1YTZkN3E1UEowUzVDc1cwaUwzcmNIZkp2VG5ERGQzNGRRMGFqbWpQUDJfajNFemlnY1BQcWtVUE1YNG1veHpha2NFTXVYWXMzQlYybjFwSUY2SHI0Y01sWWtrR0Y2TnZidlNDVWY0QlVmVGFyUXJ2a0hING9UUW1FQlFTU3JlOFg?oc=5",
+      "source": "Sports Illustrated",
+      "published": "2026-12-27T18:19:48+00:00",
       "smd_match": false,
       "also": []
     },
@@ -125,19 +133,6 @@
       "published": "2026-12-07T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "DC police announce 4 arrests in series of Northwest DC shootings in Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPX1ZWcTlVZ2VhS0M5LW1sT3FXUjNEQU9RbC1jTGpsMFFFSG12cmc4ZkkzaXFlRkFRcm1QWWdmX1F2V2Q1bEVGMjc1TnEzMklWTGpOV2pZSGR4dFJ6YWhER1hGU2V3MW5fVjk1MHgtblZzR2E2WE84d2l0bjNoYVpYMU0wR0phdV9NMllUQmhOUkNUOXpmcVI2dFJra2kzQ1M5bjZ0YlRWWHZRMG90cnl0TllrTXlLMWxfdVc1UVRxa0R4Vzk4SGlwZko3Z19QaVZnZ2dNTnd5M1VuUkYxdXV2aEJKZmRtazhfWTFRejBVbWpLNVhyZ0NpUE5OYlF2R3Jqck01MHNrQ0pOS1A0bVoyQw?oc=5",
-      "source": "WJLA",
-      "published": "2026-12-06T08:00:00+00:00",
-      "smd_match": false,
-      "also": [
-        {
-          "source": "Hoodline",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5"
-        }
-      ]
     }
   ],
   "service_requests": {
