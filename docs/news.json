@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:21:31.057542+00:00",
+  "generated_at": "2026-12-29T23:44:43.663117+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,23 +142,18 @@
       "source": "PoPville",
       "published": "2026-12-01T08:00:00+00:00",
       "smd_match": false,
-      "also": [
-        {
-          "source": "Hoodline",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZzRVU0ZhYXhpWHFHcWRyVU5vZFpsOWd5LW92ZlpVZFJoZnZjWk1uWGZPR3hNR2YtVm5WcE9Sam5iUXYtaFVheTE5NUQ2T2JMUHcweS1lSWgwNG5abjVzME9vbktydURhZGk1OFFuUldJUWxZNVpTTTBBUFRtVGhtV054RWNaejREQ3pFLTZ5LTJvd0pNeHVrbjNIVlRUVkNB?oc=5"
-        }
-      ]
+      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 18,
-    "open": 8,
+    "total": 20,
+    "open": 9,
     "overdue": 0,
     "top_types": [
       {
         "type": "Bulk Collection",
-        "count": 6
+        "count": 5
       },
       {
         "type": "Parking Enforcement",
@@ -169,15 +164,33 @@
         "count": 3
       },
       {
-        "type": "Roadway Signs",
-        "count": 1
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 2
       },
       {
-        "type": "Graffiti Removal",
-        "count": 1
+        "type": "Dead Animal Collection",
+        "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Doee - Liheap",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2026-12-29T17:40:20+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Dead Animal Collection",
+        "location": "1300 block of Park Road NW",
+        "date": "2026-12-29T17:34:20+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "3200 block of 13th Street NW",
+        "date": "2026-12-29T17:19:39+00:00",
+        "status": "Open"
+      },
       {
         "type": "Illegal Dumping",
         "location": "3200 block of 13th Street NW",
@@ -207,24 +220,6 @@
         "location": "3200 block of 13th Street NW",
         "date": "2026-12-27T17:20:23+00:00",
         "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1300 block of Irving Street NW",
-        "date": "2026-12-26T17:42:37+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-26T17:25:37+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-26T17:15:22+00:00",
-        "status": "Closed"
       }
     ]
   },
