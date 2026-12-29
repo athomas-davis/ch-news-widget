@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T07:18:40.149229+00:00",
+  "generated_at": "2026-12-29T17:21:31.057542+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -15,6 +15,14 @@
   },
   "news": [
     {
+      "title": "Person found unconscious on escalator at Columbia Heights Metro, Washington DC",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQlN4aGQwbHc4Y1p6RUYtY01peXdsLS1LS3g4cXdRR3lWUG5hcFhSOEJPYmpiMXpTUEI5VWlNczdLaThsczhoODJSbVpjRk1zTGQwWV9NMjlHYjl5cFByWDNvWTA3UFNtbmdKMmIxRGtMX2dtYzc1dVlzVGJOenp3ZUo2Y2tabXVvMVlGbHdJZVBVaEpSNmtUTGliU1BfZHIwLXJDU3dqaGlSbnBRYzdWTW1jbUdVWllhUWJORTgyLUFrRUJPaVdHYWdKckxkWEhiRG56Mw?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "published": "2026-12-27T22:33:13+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "No injuries after car crashes into Columbia Heights apartment building",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeEtGUHFCMmVfci03dlZDaVBUU25iMDBRek10OWNRTTRRdG8zWUxUMzZ5YXU2d2ZuajJFTFBsRFQxR2RlaXZVYXJuNzA1dHNBdzZkWndkajFhakw1bXFBMEtpZ2VuSjhZSUlVbDJWbVlObzJ4NVc5NmdhSlpzc0FQZ2d2RDFpSENHcnllc0pzTDc4aVVTc3Y4d09jTGk0TFpzTmNVekZuTGY5eERZYkJzdzVpWndxQi1oWERpdkJZWkxyNXk0YnfSAcsBQVVfeXFMTnk3b05ZblZiWGVJSy1teHQydHpvYWNudmN1VDlPMEVmcDBoLVQybkI4QjRaSmFpN25ZZTZsQ1F5TzUxQXlULXdhbFRaTEVjb0F5MnBBZ2xDa3RNX00tT281LWRST21vVWJHNGhLdXZBYXpzVk9ScmdLWlF0LTNMSjJ1anJLdGFLNTVOU011TnJyZGQ3U3VBeFZ3aDVEZFF3ZzhJaXowajJzc3Fua1ZlZkdub3duSnJnSWpSckFXcW9uSlRmTlNwb1FyRGM?oc=5",
       "source": "DC News Now",
@@ -23,26 +31,10 @@
       "also": []
     },
     {
-      "title": "Preview - Breck vs Columbia Heights Boys Basketball - Dec 28, 2026",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNb3BVLXJ2c29waU1kemxjMEhOeXBRLXFFZV9jb29ibXp1YTZkN3E1UEowUzVDc1cwaUwzcmNIZkp2VG5ERGQzNGRRMGFqbWpQUDJfajNFemlnY1BQcWtVUE1YNG1veHpha2NFTXVYWXMzQlYybjFwSUY2SHI0Y01sWWtrR0Y2TnZidlNDVWY0QlVmVGFyUXJ2a0hING9UUW1FQlFTU3JlOFg?oc=5",
-      "source": "Sports Illustrated",
-      "published": "2026-12-27T18:19:48+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
       "title": "Your guide to free and cheap New Year's Eve fun around D.C.",
       "url": "https://www.axios.com/local/washington-dc/2025/12/26/new-years-eve-free-events-no-cover-bars-dc-md-va",
       "source": "Axios D.C.",
       "published": "2026-12-23T18:08:09+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "MAJOR NEWS: Major Yum Opens in Columbia Heights at 5pm TODAY!!",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9UTnRONElMRVl3eDJtbmVoYlNYUUNqdW03dGl4bEVScmdqUWpCWHFjb1dSSk5ZLVFlX1FzZlc4N1dCTjZvR1lVSFhnakpRbE8xX3R1cXpEMGc3MzZCWXdwWjdUaWs4UEowOFhiOGhOSnF5TUpRRE1zbQ?oc=5",
-      "source": "PoPville",
-      "published": "2026-12-21T16:15:57+00:00",
       "smd_match": false,
       "also": []
     },
@@ -60,7 +52,12 @@
       "source": "Washingtonian",
       "published": "2026-12-18T08:00:00+00:00",
       "smd_match": false,
-      "also": []
+      "also": [
+        {
+          "source": "PoPville",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9UTnRONElMRVl3eDJtbmVoYlNYUUNqdW03dGl4bEVScmdqUWpCWHFjb1dSSk5ZLVFlX1FzZlc4N1dCTjZvR1lVSFhnakpRbE8xX3R1cXpEMGc3MzZCWXdwWjdUaWs4UEowOFhiOGhOSnF5TUpRRE1zbQ?oc=5"
+        }
+      ]
     },
     {
       "title": "Free, with live animals and Latin American music: GALA Theatre’s Three Kings Day celebration in Columbia Heights is Sunday, Jan. 3, at 2 p.m",
@@ -138,12 +135,25 @@
           "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY3BZVVIxLU9adzVTYVFDUktaYzRwaUEtaEY3Ty1jckk4QWxDaGpOa2owbjJOc25sd2UwbVFMUmsyaWEwcFRkX2loSjVEaWY1ckdvOEgxUmJtUktTTWV1bXl1WHVDUEgwSkpwNkNkdllhN0N5NDhOZlRNZ3ZlRFo4TlhMNUszLXZUN3FfS0haTnpTTkZ2eV9QNzlXZm0zYTl3LW8xZGlUa0NmVm8ycVBfVVp4SQ?oc=5"
         }
       ]
+    },
+    {
+      "title": "UPDATE: Now Hoping to Open the week of 14th. “Major Yum, a Chinese-Korean fast-casual restaurant from chef and restaurateur Scott Chung, opening soon in Columbia Heights.”",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObExPZGJsdklKMEdiaGRzN0FVSFlzenh5WmNxZFRQZ0pHa3JuWFZTUHFyczh6NjM2Y3IxaldTYVhUVmtFOHNfcnlOV204ZmZXWjR3dkEzU0dOQ3VwcG1rRER4ZDZmWDJLazY5OUJoU3RIRnVaZ2x4V1BsS0JYZ2lRRDVORlFZQ1ltRno0UlhTallIR2FZZ1RnZmY2VjNVN0JfTUxBMXlNVUtjeEtJWU43UTJLQkZQajdRb3Bn?oc=5",
+      "source": "PoPville",
+      "published": "2026-12-01T08:00:00+00:00",
+      "smd_match": false,
+      "also": [
+        {
+          "source": "Hoodline",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZzRVU0ZhYXhpWHFHcWRyVU5vZFpsOWd5LW92ZlpVZFJoZnZjWk1uWGZPR3hNR2YtVm5WcE9Sam5iUXYtaFVheTE5NUQ2T2JMUHcweS1lSWgwNG5abjVzME9vbktydURhZGk1OFFuUldJUWxZNVpTTTBBUFRtVGhtV054RWNaejREQ3pFLTZ5LTJvd0pNeHVrbjNIVlRUVkNB?oc=5"
+        }
+      ]
     }
   ],
   "service_requests": {
     "window_days": 7,
     "total": 18,
-    "open": 10,
+    "open": 8,
     "overdue": 0,
     "top_types": [
       {
@@ -156,18 +166,24 @@
       },
       {
         "type": "Illegal Dumping",
-        "count": 2
-      },
-      {
-        "type": "Trash Collection - Missed",
-        "count": 1
+        "count": 3
       },
       {
         "type": "Roadway Signs",
         "count": 1
+      },
+      {
+        "type": "Graffiti Removal",
+        "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Illegal Dumping",
+        "location": "3200 block of 13th Street NW",
+        "date": "2026-12-29T15:43:33+00:00",
+        "status": "Open"
+      },
       {
         "type": "Bulk Collection",
         "location": "3200 block of 13th Street NW",
@@ -196,7 +212,7 @@
         "type": "Bulk Collection",
         "location": "1300 block of Irving Street NW",
         "date": "2026-12-26T17:42:37+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Parking Enforcement",
@@ -208,12 +224,6 @@
         "type": "Parking Enforcement",
         "location": "1300 block of Kenyon Street NW",
         "date": "2026-12-26T17:15:22+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Illegal Dumping",
-        "location": "1100 block of Kenyon Street NW",
-        "date": "2026-12-25T16:05:41+00:00",
         "status": "Closed"
       }
     ]
