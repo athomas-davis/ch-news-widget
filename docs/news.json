@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T22:36:24.066435+00:00",
+  "generated_at": "2026-12-29T07:18:40.149229+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -142,13 +142,13 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 17,
-    "open": 9,
+    "total": 18,
+    "open": 10,
     "overdue": 0,
     "top_types": [
       {
         "type": "Bulk Collection",
-        "count": 5
+        "count": 6
       },
       {
         "type": "Parking Enforcement",
@@ -168,6 +168,12 @@
       }
     ],
     "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "3200 block of 13th Street NW",
+        "date": "2026-12-28T23:49:54+00:00",
+        "status": "Open"
+      },
       {
         "type": "Bulk Collection",
         "location": "1100 block of Park Road NW",
@@ -209,12 +215,6 @@
         "location": "1100 block of Kenyon Street NW",
         "date": "2026-12-25T16:05:41+00:00",
         "status": "Closed"
-      },
-      {
-        "type": "Parking Enforcement",
-        "location": "3100 block of 14th Street NW",
-        "date": "2026-12-24T19:28:50+00:00",
-        "status": "Closed"
       }
     ]
   },
@@ -246,13 +246,6 @@
       "address": "1212 Park Rd NW",
       "description": "The interior of the rowhouse is being demolished and gutted. Front Porch, Front Steps, Front Wall, and Party Walls are repaired. Rear Wall and existing…",
       "issued": "2026-07-17T04:00:00+00:00"
-    },
-    {
-      "permit_id": "B2607053",
-      "kind": "Alteration and Repair",
-      "address": "1103 Kenyon St NW",
-      "description": "REMOVE AND REPLACE 5 WINDOWS and 1 DOOR, RENEWAL by ANDERSEN, NO STRUCTURAL CHANGES, NO WIDENING OF EXISTING OPENINGS",
-      "issued": "2026-07-02T04:00:00+00:00"
     }
   ]
 }
