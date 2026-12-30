@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:06:51.389993+00:00",
+  "generated_at": "2026-12-30T23:42:34.130149+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -103,6 +103,14 @@
       "also": []
     },
     {
+      "title": "Team Highlights: Varsity Boys Basketball Ballou High School vs. Columbia Heights Education Campus - Columbia",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ya1ZqdTZGWGtKcEVubE9ybkhjZ2ZIYV9PUElJV1ZJUG1lWW51N3d3Z2dsdGgwUktOZFZPMHBJRUd0elJiWjNLUnJzTXAxcGY0Um9uMF9vOGQweGVZTjRUNkxR?oc=5",
+      "source": "NFHS Network",
+      "published": "2026-12-11T08:00:00+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
       "title": "“Whatever happened to the artwork installed inside the Columbia Heights metro station?” Find the answer below",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ1JTS204aW1ZaGFmTjQ1U0drbnh5UTE2cXpTS0x6b0lQQmg4MnV0Szc4T09kYVZVcmpLZlQ3NzJibThmdDRaTE5pdFFOclc3ZXBZdEZlc3VUQ09ERHgwZFhkMGdoaEdtWDFYZUFHS3dUR1ZuVGhEWU1CekI0aDRmYV9mM2pkaTZjeVhJdFp0eW9URnFLa1pEMHJoTnprc0lkaEE?oc=5",
       "source": "PoPville",
@@ -125,37 +133,29 @@
       "published": "2026-12-07T18:05:23+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Three teens among four arrested for multiple shootings in Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMjZCRGVNNHg2SVo2OTBFTVZMd29scU1GZ0p1dk5Va2ZmOW1hcVV4NkI5N1J1LVpOZE5RR3FUY0E4RmpBckJZQktmZjBJLVZDNW9BY3BZV21CeUc0a0VsdVlBdzVEOUZrd29LbG9UNWpzV2hfaXNkMHZqU2ZJaWpYSjByNEY3aDBlanpUMzNxZXhkeENRbVNFZW5KWnR3emVVcEYxWlQ5Z0FWWTFaWFlKanBDNmhmdHRLbFhENDYycFQ4a2c0Wk92UjU4V1dmdTVPeFZj?oc=5",
-      "source": "WUSA9",
-      "published": "2026-12-07T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 16,
-    "open": 9,
+    "total": 18,
+    "open": 10,
     "overdue": 0,
     "top_types": [
+      {
+        "type": "Parking Enforcement",
+        "count": 4
+      },
       {
         "type": "Bulk Collection",
         "count": 4
       },
       {
+        "type": "Dc Health Rodent & Vector Control",
+        "count": 3
+      },
+      {
         "type": "Illegal Dumping",
         "count": 3
-      },
-      {
-        "type": "Parking Enforcement",
-        "count": 3
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 2
       },
       {
         "type": "Doee - Liheap",
@@ -163,6 +163,18 @@
       }
     ],
     "recent": [
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "1200 block of Kenyon Street NW",
+        "date": "2026-12-30T20:40:35+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Parking Enforcement",
+        "location": "3300 block of Sherman Avenue NW",
+        "date": "2026-12-30T19:03:32+00:00",
+        "status": "Closed"
+      },
       {
         "type": "Illegal Dumping",
         "location": "1000 block of Lamont Street NW",
@@ -197,18 +209,6 @@
         "type": "Bulk Collection",
         "location": "3200 block of 13th Street NW",
         "date": "2026-12-28T23:49:54+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "1100 block of Park Road NW",
-        "date": "2026-12-28T22:15:47+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-12-28T03:21:08+00:00",
         "status": "Open"
       }
     ]
