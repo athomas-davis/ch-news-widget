@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T06:39:04.654179+00:00",
+  "generated_at": "2026-12-31T17:17:47.907486+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,14 @@
     }
   },
   "news": [
+    {
+      "title": "It’s Also Party Time in Columbia Heights – Party Fiesta Now Open",
+      "url": "https://www.popville.com/2026/12/its-also-party-time-in-columbia-heights-party-fiesta-now-open/",
+      "source": "PoPville",
+      "published": "2026-12-31T15:30:55+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "While I was out of town – Driver Crashed Car into a Columbia Heights Building outside the Metro Stop on Sunday",
       "url": "https://www.popville.com/2026/12/columbia-heights-car-crash-sunday-metro/",
@@ -125,29 +133,17 @@
       "published": "2026-12-07T18:05:23+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Three teens among four arrested for multiple shootings in Columbia Heights",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMjZCRGVNNHg2SVo2OTBFTVZMd29scU1GZ0p1dk5Va2ZmOW1hcVV4NkI5N1J1LVpOZE5RR3FUY0E4RmpBckJZQktmZjBJLVZDNW9BY3BZV21CeUc0a0VsdVlBdzVEOUZrd29LbG9UNWpzV2hfaXNkMHZqU2ZJaWpYSjByNEY3aDBlanpUMzNxZXhkeENRbVNFZW5KWnR3emVVcEYxWlQ5Z0FWWTFaWFlKanBDNmhmdHRLbFhENDYycFQ4a2c0Wk92UjU4V1dmdTVPeFZj?oc=5",
-      "source": "WUSA9",
-      "published": "2026-12-07T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 18,
-    "open": 10,
+    "total": 16,
+    "open": 8,
     "overdue": 0,
     "top_types": [
       {
-        "type": "Parking Enforcement",
-        "count": 4
-      },
-      {
         "type": "Bulk Collection",
-        "count": 4
+        "count": 5
       },
       {
         "type": "Dc Health Rodent & Vector Control",
@@ -158,11 +154,21 @@
         "count": 3
       },
       {
+        "type": "Parking Enforcement",
+        "count": 3
+      },
+      {
         "type": "Doee - Liheap",
         "count": 1
       }
     ],
     "recent": [
+      {
+        "type": "Bulk Collection",
+        "location": "1100 block of Park Road NW",
+        "date": "2026-12-31T15:28:55+00:00",
+        "status": "Open"
+      },
       {
         "type": "Dc Health Rodent & Vector Control",
         "location": "1200 block of Kenyon Street NW",
@@ -197,18 +203,12 @@
         "type": "Dc Health Rodent & Vector Control",
         "location": "3200 block of 13th Street NW",
         "date": "2026-12-29T17:19:39+00:00",
-        "status": "Open"
+        "status": "Closed"
       },
       {
         "type": "Illegal Dumping",
         "location": "3200 block of 13th Street NW",
         "date": "2026-12-29T15:43:33+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Bulk Collection",
-        "location": "3200 block of 13th Street NW",
-        "date": "2026-12-28T23:49:54+00:00",
         "status": "Open"
       }
     ]
