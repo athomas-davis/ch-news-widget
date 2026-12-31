@@ -10,6 +10,10 @@ cold alerts) and writes docs/status.json, which the Squarespace block reads.
 It is deliberately cautious: a change is used only when the notice states both the
 change and the date. Anything unclear is skipped and the block shows the calendar.
 
+Heat and cold alerts come from three places, strongest first: AlertDC's public alert
+list (HSEMA), the status line on cold.dc.gov (DHS), and newsroom notices. Alert times
+are kept in docs/status.json, so an alert that scrolls off AlertDC's short list stays.
+
 Run locally:   python build_status.py
 Tests:         python tests/test_status.py
 """
@@ -238,6 +242,179 @@ def read_notice(title: str, body: str, posted: date) -> dict:
     return {"days": out, "snow_on": snow_on, "snow_off": snow_off, "alerts": alerts, "notice_days": notice_days}
 
 
+# --- heat and cold alerts from AlertDC and cold.dc.gov ---------------------------
+
+ALERTDC_LIST = "https://trainingtrack.hsema.dc.gov/NRss/RssFeed/AlertDCList"   # linked from dc.gov/rss
+DHS_STATUS = "https://dhs.dc.gov/extremeweather"                               # where cold.dc.gov goes
+ALERT_LINKS = {"Cold": "https://cold.dc.gov/", "Heat": "https://heat.dc.gov/"}
+NAMED_ALERT = re.compile(r"\b(Extreme\s+)?(Heat|Cold)\s+Alert\b", re.I)
+ALERT_OFF = re.compile(r"\b(?:lift|cancel|deactivat|terminat|expir)\w*|\bhas ended\b|\bended\b|\bno longer\b", re.I)
+ALERT_MAYBE = re.compile(r"\b(?:may|might|could|possible|possibly|expected|likely|watch|consider\w*)\b", re.I)
+TIME_RE = re.compile(r"\b(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b\.?", re.I)
+NUM_DATE_RE = re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?:/(\d{2}|\d{4}))?(?![\d/])")
+WEEKDAY_RE = re.compile(r"\b(mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b", re.I)
+SPLIT_RE = re.compile(r"\b(?:to|until|till|through|thru)\b", re.I)
+MAX_ALERT = timedelta(days=10)
+
+
+def _nearest(month: int, day: int, year: str | None, ref: date) -> date | None:
+    try:
+        if year:
+            return date(int(year) + (2000 if len(year) == 2 else 0), month, day)
+        return min((date(y, month, day) for y in (ref.year - 1, ref.year, ref.year + 1)), key=lambda d: abs((d - ref).days))
+    except ValueError:
+        return None
+
+
+def when(text: str, ref: datetime, end: bool = False) -> datetime | None:
+    """'9AM on 1/1', 'Sunday, 7/19 8AM', '9:00 AM ON FRIDAY, JANUARY 1', '7PM Today' -> a time in DC.
+    ref is when the alert was posted. Returns None when the text names neither a day nor a time."""
+    ref = ref.astimezone(EASTERN)
+    day = None
+    if re.search(r"\b(?:today|tonight|this (?:morning|afternoon|evening))\b", text, re.I):
+        day = ref.date()
+    elif re.search(r"\btomorrow\b", text, re.I):
+        day = ref.date() + timedelta(days=1)
+    m = NUM_DATE_RE.search(text)
+    if day is None and m:
+        day = _nearest(int(m[1]), int(m[2]), m[3], ref.date())
+    m = DATE_RE.search(text)
+    if day is None and m:
+        day = _nearest(_month(m[1]), int(m[2]), m[3], ref.date())
+    m = WEEKDAY_RE.search(text)
+    if day is None and m:
+        day = ref.date() + timedelta(days=([w[:3] for w in WEEKDAYS].index(m[1].lower()[:3]) - ref.weekday()) % 7)
+    t = TIME_RE.search(text)
+    if t:
+        hour = int(t[1]) % 12 + (12 if t[3].lower() == "p" else 0)
+        minute = int(t[2] or 0)
+        if hour > 23 or minute > 59:
+            return None
+        if day is None:                  # 'until 9 AM' with no day: the next 9 AM
+            out = datetime(ref.year, ref.month, ref.day, hour, minute, tzinfo=EASTERN)
+            return out + timedelta(days=1) if end and out <= ref else out
+        return datetime(day.year, day.month, day.day, hour, minute, tzinfo=EASTERN)
+    if day is None:
+        return None
+    start_of_day = datetime(day.year, day.month, day.day, tzinfo=EASTERN)
+    return start_of_day + timedelta(days=1) if end else start_of_day   # a day with no time: all of it
+
+
+def alert_window(after: str, ref: datetime) -> tuple[datetime, datetime] | None:
+    """The words after 'Cold Alert for DC' -> (start, end). Start defaults to when it was posted."""
+    split = SPLIT_RE.search(after)
+    if not split:
+        return None
+    start = when(after[:split.start()], ref) or ref
+    end = when(after[split.end():], ref, end=True)
+    if not end or end <= start or end - start > MAX_ALERT or end <= ref - timedelta(hours=1):
+        return None
+    return start, end
+
+
+def alertdc_rows(page: str) -> list[tuple[datetime, str]]:
+    """AlertDC's list is an HTML table: posting time, then the bold linked subject and the details."""
+    rows = []
+    for tr in re.findall(r"(?is)<tr\b.*?</tr>", page):
+        cells = re.findall(r"(?is)<td\b[^>]*>(.*?)</td>", tr)
+        if len(cells) < 2:
+            continue
+        posted = clean(cells[0]).strip()
+        try:
+            at = datetime.strptime(re.sub(r"\s+", " ", posted), "%m/%d/%Y %I:%M %p").replace(tzinfo=EASTERN)
+        except ValueError:
+            continue
+        bold = re.search(r"(?is)<(?:b|strong|a)\b[^>]*>(.*?)</(?:b|strong|a)>", cells[1])
+        subject = clean(bold[1] if bold else cells[1].split("<br", 1)[0]).strip()
+        if subject:
+            rows.append((at, re.sub(r"\s+", " ", subject)))
+    return rows
+
+
+def read_alertdc(page: str) -> tuple[list[dict], list[tuple[datetime, str]]]:
+    """Alert windows and early 'lifted' notices from the AlertDC list. Crime and traffic alerts are skipped."""
+    windows, offs = [], []
+    for at, subject in alertdc_rows(page):
+        if not subject.startswith("[AlertDC]"):
+            continue
+        m = NAMED_ALERT.search(subject)
+        if not m or ALERT_MAYBE.search(subject):
+            continue
+        kind = m[2].title()
+        if ALERT_OFF.search(subject):
+            offs.append((at, kind))
+            continue
+        span = alert_window(subject[m.end():], at)
+        if span:
+            windows.append({"text": ("Extreme " if m[1] else "") + kind + " Alert", "start": span[0].isoformat(),
+                            "end": span[1].isoformat(), "source": "AlertDC", "posted": at.isoformat()})
+    return windows, offs
+
+
+def read_dhs(page: str, now: datetime) -> list[dict]:
+    """cold.dc.gov's 'Current Alert Status', e.g. 'DC IS UNDER A COLD ALERT UNTIL 9:00 AM ON FRIDAY, JANUARY 1'."""
+    text = clean(re.sub(r"(?is)<(script|style)\b.*?</\1>", "", page))
+    out = []
+    for m in re.finditer(r"\bDC\s+(?:is|remains)\s+(?:currently\s+|still\s+)?under\s+an?\s+(Extreme\s+)?(Heat|Cold)\s+Alert\b([^\n]{0,120})", text, re.I):
+        if ALERT_MAYBE.search(m[3]):
+            continue
+        span = alert_window(m[3], now)
+        if span:
+            out.append({"text": ("Extreme " if m[1] else "") + m[2].title() + " Alert", "start": span[0].isoformat(),
+                        "end": span[1].isoformat(), "source": "DHS", "posted": now.isoformat()})
+    return out
+
+
+def merge_windows(old: list, new: list, offs: list, now: datetime) -> list[dict]:
+    """Keep alerts seen before (AlertDC only lists its last 20 messages), apply any early 'lifted' notices."""
+    keep: dict[tuple, dict] = {}
+    for w in (old or []) + new:
+        try:
+            start, end = datetime.fromisoformat(w["start"]), datetime.fromisoformat(w["end"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if NAMED_ALERT.fullmatch(str(w.get("text", ""))) and start < end and end > now - timedelta(days=1):
+            # The same alert seen twice (on AlertDC and cold.dc.gov, or on every run) is kept once, from its earliest start.
+            key = (w["text"], end.isoformat())
+            if key not in keep or start < datetime.fromisoformat(keep[key]["start"]):
+                keep[key] = {**w, "start": start.isoformat(), "end": end.isoformat()}
+    for at, kind in offs:
+        for w in keep.values():
+            if kind in w["text"] and datetime.fromisoformat(w["start"]) < at < datetime.fromisoformat(w["end"]):
+                w["end"] = at.isoformat()
+    return sorted((w for w in keep.values() if datetime.fromisoformat(w["end"]) > datetime.fromisoformat(w["start"])),
+                  key=lambda w: (w["start"], w["text"]))
+
+
+def apply_windows(days: dict, windows: list, now: datetime) -> dict:
+    """Mark each day whose remaining hours overlap an alert. The strongest alert for a day wins."""
+    today = now.astimezone(EASTERN).date()
+    for i in range(9):
+        d = today + timedelta(days=i)
+        start_of_day = datetime(d.year, d.month, d.day, tzinfo=EASTERN)
+        lo, hi = max(start_of_day, now), start_of_day + timedelta(days=1)
+        for w in windows:
+            if datetime.fromisoformat(w["start"]) < hi and datetime.fromisoformat(w["end"]) > lo:
+                cur = days.get(d.isoformat(), {}).get("alert", {}).get("text", "")
+                if not cur.startswith("Extreme") or w["text"].startswith("Extreme"):
+                    kind = "Heat" if "Heat" in w["text"] else "Cold"
+                    days.setdefault(d.isoformat(), {})["alert"] = {"text": w["text"], "url": ALERT_LINKS[kind]}
+    return dict(sorted(days.items()))
+
+
+def get_page(url: str) -> str:
+    for attempt in range(3):
+        try:
+            r = requests.get(url, timeout=30, headers={"User-Agent": USER_AGENT})
+            r.raise_for_status()
+            return r.text
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+    return ""
+
+
 # --- all notices together -----------------------------------------------------
 
 def build(entries: list[dict], today: date) -> dict:
@@ -439,6 +616,21 @@ def main() -> int:
             if k >= today.isoformat():
                 days[k] = {**v, **days.get(k, {})}
         days = dict(sorted(days.items()))
+    new, offs = [], []
+    try:
+        got, offs = read_alertdc(get_page(ALERTDC_LIST))
+        new += got
+        print(f"AlertDC: ok, {len(got)} heat or cold alerts, {len(offs)} lifted")
+    except Exception as err:
+        print(f"AlertDC: FAILED \u2014 {type(err).__name__}")
+    try:
+        got = read_dhs(get_page(DHS_STATUS), now)
+        new += got
+        print(f"cold.dc.gov: ok, {len(got)} current alerts")
+    except Exception as err:
+        print(f"cold.dc.gov: FAILED \u2014 {type(err).__name__}")
+    windows = merge_windows(old.get("alert_windows"), new, offs, now)
+    days = apply_windows(days, windows, now)
     for k, v in days.items():
         print(k, json.dumps(v, ensure_ascii=False))
     train = None
@@ -460,10 +652,10 @@ def main() -> int:
         except Exception as err:
             leaves = old.get("leaf")
             print(f"Leaves: FAILED \u2014 {err}")
-    if days == old.get("days") and leaves == old.get("leaf") and train == old.get("metro") and old.get("checked_at") and now - datetime.fromisoformat(old["checked_at"]) < HEARTBEAT:
+    if days == old.get("days") and leaves == old.get("leaf") and train == old.get("metro") and windows == old.get("alert_windows", []) and old.get("checked_at") and now - datetime.fromisoformat(old["checked_at"]) < HEARTBEAT:
         print("No changes.")
         return 0
-    OUTPUT_PATH.write_text(json.dumps({"checked_at": now.isoformat(), "metro": train, "leaf": leaves, "days": days}, indent=1, ensure_ascii=False) + "\n")
+    OUTPUT_PATH.write_text(json.dumps({"checked_at": now.isoformat(), "metro": train, "leaf": leaves, "alert_windows": windows, "days": days}, indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

@@ -115,4 +115,71 @@ x = b.leaf_summary(B, T)
 assert x["section"]=="C" and x["first"]=={"done":2,"total":2,"last":"2026-12-05"} and x["second"]["done"]==0 and x["others"]==[{"section":"A","blocks":["1400 block of Park"]}], x
 sq=[[[0,0],[1,0],[1,1],[0,1],[0,0]]]
 assert b.touches([[[.2,.5],[.8,.5]]],sq) and b.touches([[[0,.2],[0,.8]]],sq) and not b.touches([[[.95,.5],[3,.5]]],sq)
+
+# Heat and cold alerts from AlertDC (subjects copied from the real list) and cold.dc.gov
+from datetime import datetime
+ET = b.EASTERN
+def at(*a): return datetime(*a, tzinfo=ET)
+def page(*rows):
+    trs = "".join(f'<tr><td>{d}</td><td><b><a href="/NRss/RssFeed/AlertDetails/{i}">{t}</a></b><br />{t}. More text.</td></tr>' for i, (d, t) in enumerate(rows))
+    return f'<html><body><h1>DC Alerts</h1><table class="table">{trs}</table></body></html>'
+DEC31 = page(("12/31/2026 6:30 AM", "[AlertDC] Cold Alert for DC: 9AM Today to 9AM on 1/1"),
+             ("12/31/2026 4:40 AM", "Crime Alert 3rd District (PSA 301-308)"),
+             ("12/30/2026 8:41 PM", "[AlertDC] Final Update: Road Closure / First Amendment Activity (7th Street and H Street, NW)"),
+             ("12/30/2026 6:30 AM", "[AlertDC] Cold Alert for DC: 9AM Today to 9AM on 12/31"),
+             ("12/29/2026 7:05 AM", "[AlertDC] Cold Alert for DC: 7PM Today to 9AM on 12/30"))
+def alerts_on(windows, now, days=None):
+    out = b.apply_windows(dict(days or {}), windows, now)
+    return {k: v["alert"]["text"] for k, v in out.items() if "alert" in v}
+w, off = b.read_alertdc(DEC31)
+assert len(w) == 3 and off == [] and w[0]["start"] == "2026-12-31T09:00:00-05:00" and w[0]["end"] == "2027-01-01T09:00:00-05:00", w
+assert w[2]["start"] == "2026-12-29T19:00:00-05:00" and w[2]["end"] == "2026-12-30T09:00:00-05:00", w
+now = at(2026, 12, 31, 12, 0)
+keep = b.merge_windows([], w, off, now)
+assert alerts_on(keep, now) == {"2026-12-31": "Cold Alert", "2027-01-01": "Cold Alert"}, alerts_on(keep, now)
+assert b.apply_windows({}, keep, now)["2026-12-31"]["alert"]["url"] == "https://cold.dc.gov/"
+assert alerts_on(keep, at(2027, 1, 1, 8, 0)) == {"2027-01-01": "Cold Alert"}          # still on before 9 AM
+assert alerts_on(keep, at(2027, 1, 1, 9, 30)) == {}                                  # gone once it ends
+assert alerts_on(b.merge_windows(keep, [], [], at(2027, 1, 1, 7, 0)), at(2027, 1, 1, 7, 0)) == {"2027-01-01": "Cold Alert"}  # kept after it scrolls off
+assert b.merge_windows(keep, [], [], at(2027, 1, 3)) == []                           # old ones are dropped
+# Heat alerts, as AlertDC wrote them in 2026
+w, _ = b.read_alertdc(page(("7/1/2026 6:25 AM", "[AlertDC] Extreme Heat Alert for DC: Until Sunday 7/5 8AM")))
+assert alerts_on(w, at(2026, 7, 1, 7, 0)) == {f"2026-07-0{i}": "Extreme Heat Alert" for i in range(1, 6)}, alerts_on(w, at(2026, 7, 1, 7, 0))
+w, _ = b.read_alertdc(page(("6/14/2026 7:11 AM", "[AlertDC] Heat Alert for DC: Until Monday, 06/15 at 8AM")))
+assert alerts_on(w, at(2026, 6, 14, 7, 30)) == {"2026-06-14": "Heat Alert", "2026-06-15": "Heat Alert"}
+assert b.apply_windows({}, w, at(2026, 6, 14, 8))["2026-06-14"]["alert"]["url"] == "https://heat.dc.gov/"
+w, _ = b.read_alertdc(page(("7/17/2026 6:30 AM", "[AlertDC] Extreme Heat Alert for DC: Until Sunday, 7/19 8AM")))
+assert set(alerts_on(w, at(2026, 7, 17, 7))) == {"2026-07-17", "2026-07-18", "2026-07-19"}
+# An upgrade to Extreme wins; a newsroom Extreme alert is not downgraded
+w, _ = b.read_alertdc(page(("1/12/2027 3:00 PM", "[AlertDC] Extreme Cold Alert for DC: 7PM Today to 7AM on 1/13"),
+                           ("1/12/2027 6:30 AM", "[AlertDC] Cold Alert for DC: 9AM Today to 9AM on 1/13")))
+assert alerts_on(w, at(2027, 1, 12, 16)) == {"2027-01-12": "Extreme Cold Alert", "2027-01-13": "Extreme Cold Alert"}
+w, _ = b.read_alertdc(page(("1/12/2027 6:30 AM", "[AlertDC] Cold Alert for DC: 9AM Today to 9AM on 1/13")))
+assert alerts_on(w, at(2027, 1, 12, 10), {"2027-01-12": {"alert": {"text": "Extreme Cold Alert", "url": "x"}}})["2027-01-12"] == "Extreme Cold Alert"
+# Lifted early, then traps that must not turn an alert on
+w, off = b.read_alertdc(page(("12/31/2026 2:00 PM", "[AlertDC] Cold Alert Lifted"),
+                             ("12/31/2026 6:30 AM", "[AlertDC] Cold Alert for DC: 9AM Today to 9AM on 1/1")))
+assert len(off) == 1 and alerts_on(b.merge_windows([], w, off, at(2026, 12, 31, 15)), at(2026, 12, 31, 15)) == {}
+w, off = b.read_alertdc(page(("12/31/2026 6:30 AM", "[AlertDC] Cold Alert possible this weekend"),
+                             ("12/31/2026 6:31 AM", "Crime Alert 4th District: Cold Alert for DC to 9AM on 1/1"),
+                             ("12/31/2026 6:32 AM", "[AlertDC] Cold Alert for DC"),
+                             ("12/31/2026 6:33 AM", "[AlertDC] Sunset traffic advisory to 9PM"),
+                             ("not a date", "[AlertDC] Cold Alert for DC: 9AM Today to 9AM on 1/1")))
+assert w == [] and off == [], (w, off)
+assert b.read_alertdc("<html>The list is down for maintenance.</html>") == ([], [])
+# The same alert from both sources, or read again on every run, is kept once
+w, _ = b.read_alertdc(DEC31)
+d1 = b.read_dhs("<p>DC IS UNDER A COLD ALERT UNTIL 9:00 AM ON FRIDAY, JANUARY 1</p>", at(2026, 12, 31, 12, 0))
+d2 = b.read_dhs("<p>DC IS UNDER A COLD ALERT UNTIL 9:00 AM ON FRIDAY, JANUARY 1</p>", at(2026, 12, 31, 12, 30))
+k1 = b.merge_windows([], w + d1, [], at(2026, 12, 31, 12, 0)); k2 = b.merge_windows(k1, d2, [], at(2026, 12, 31, 12, 30))
+assert k1 == k2 and len(k1) == 2 and [x["source"] for x in k1 if x["end"].startswith("2027-01-01")] == ["AlertDC"], k2
+# cold.dc.gov status lines (real wording)
+dhs = lambda body, now: alerts_on(b.read_dhs(f"<html><script>var a='DC is under a Heat Alert until 9am';</script>{body}</html>", now), now)
+assert dhs('<p><span><strong>DC is under a Cold Alert until 9am on January 1</strong></span></p><p><strong>Current Alert Status:</strong></p>'
+           '<p><font><strong>DC IS UNDER A COLD ALERT UNTIL 9:00 AM ON FRIDAY, JANUARY 1</strong></font></p>', now) == {"2026-12-31": "Cold Alert", "2027-01-01": "Cold Alert"}
+assert dhs("<p>Current Alert Status: DC remains under an EXTREME COLD ALERT from 7 AM on Sun, 12/14 until 7 AM on Mon, 12/15</p>", at(2025, 12, 14, 10)) == {"2025-12-14": "Extreme Cold Alert", "2025-12-15": "Extreme Cold Alert"}
+assert dhs("<p>DC is not under a Cold Alert.</p>", now) == {}
+assert dhs("<p>DC is under a Cold Alert until 9am on December 25</p>", now) == {}      # a status nobody updated
+assert dhs("<p>DC is under a Cold Alert until further notice.</p>", now) == {}
+assert dhs("<p>DC may be under a Cold Alert until 9am tomorrow.</p>", now) == {}
 print("All status tests passed.")

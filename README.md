@@ -117,10 +117,12 @@ You can place it on more than one page, but only one copy per page.
 
 ```
 GitHub Actions (update-status.yml, twice an hour)
-  └─ build_status.py ── DPW, Mayor and DCPS newsroom feeds ──► docs/status.json
+  └─ build_status.py ── DPW, Mayor and DCPS newsroom feeds,
+                         AlertDC's alert list and cold.dc.gov ──► docs/status.json
 Squarespace Code Block (widget/today-in-columbia-heights.html) reads status.json and National Weather Service alerts
 ```
 
+- Heat and cold alerts come from AlertDC's public alert list (trainingtrack.hsema.dc.gov, linked from dc.gov/rss), then the "Current Alert Status" line on cold.dc.gov, then newsroom notices. An alert shows on each day its hours touch and drops off once it ends. Alert times are saved in `alert_windows` in status.json, because AlertDC lists only its last 20 messages. If either page is down, the saved alerts are used.
 - A change is used only when a city notice states both the change and its date. Everything else falls back to the published calendar in the block.
 - The first four services that apply that day show up front; the rest are under **More services**. Change the order with `ORDER` in the block.
 - Leaf collection shows live progress for the blocks inside SMD 1A06 (Section C), from the city dataset behind DPW's Leaf Tracker. Start dates come from dpw.dc.gov/leaf.
