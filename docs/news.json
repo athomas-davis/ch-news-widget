@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:32:35.227386+00:00",
+  "generated_at": "2027-01-01T23:48:15.875234+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -43,6 +43,14 @@
       "url": "https://www.popville.com/2026/12/its-also-party-time-in-columbia-heights-party-fiesta-now-open/",
       "source": "PoPville",
       "published": "2026-12-31T15:30:55+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Columbia Heights vs St. Anthony Village Boys Basketball - Jan 12, 2027",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeHRBeWhMeENObnRySk96U09tZm93RDFoVU02YUZvWUZuWmVyOXhteXVjYXpVQmZDZWM2Z3pUTzExa3FHZ2NFY1UyWExPV0d1Vl9hdThYQnAtTEJiblY0QVZBRnk5X1Q2Q0VhU1Y2a19QNWEzUmRIelctWlE5UkliaGRzS0RTUDl1WXJlWk4wUmkwbDFTdW5ieFVrYjg3TW1ESWFVUkZmOGUzUG1memQ4?oc=5",
+      "source": "Sports Illustrated",
+      "published": "2026-12-31T02:13:01+00:00",
       "smd_match": false,
       "also": []
     },
@@ -125,29 +133,21 @@
       "published": "2026-12-09T08:00:00+00:00",
       "smd_match": false,
       "also": []
-    },
-    {
-      "title": "Meanwhile in Columbia Heights – Goat Walk – It’s Caption Contest Time!",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9pWmFvVWp5VlNrNndldUUxMlVHUGlfT0JKUEtmT0Frcm5ORFdYdEt5ZjRwUDVQd1pDZ0t5N2pvRk1QOXlqUWh3VHBVaE4yZEJHS3RlUVk1WWxCamEtS0RTcGR2RnJxQ2VOTXYzZzBOVDdpcXpUcm9SUV9UUzU1QQ?oc=5",
-      "source": "PoPville",
-      "published": "2026-12-08T08:00:00+00:00",
-      "smd_match": false,
-      "also": []
     }
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 16,
-    "open": 7,
+    "total": 20,
+    "open": 10,
     "overdue": 1,
     "top_types": [
       {
-        "type": "Bulk Collection",
+        "type": "Dc Health Rodent & Vector Control",
         "count": 5
       },
       {
-        "type": "Dc Health Rodent & Vector Control",
-        "count": 4
+        "type": "Bulk Collection",
+        "count": 5
       },
       {
         "type": "Parking Enforcement",
@@ -158,11 +158,35 @@
         "count": 2
       },
       {
-        "type": "Doee - Liheap",
-        "count": 1
+        "type": "Rat Replacement Containers",
+        "count": 2
       }
     ],
     "recent": [
+      {
+        "type": "Dc Health Rodent & Vector Control",
+        "location": "1300 block of Kenyon Street NW",
+        "date": "2027-01-01T20:44:59+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Dockless Vehicle Parking Complaint",
+        "location": "1000 block of Lamont Street NW",
+        "date": "2027-01-01T20:42:40+00:00",
+        "status": "Closed"
+      },
+      {
+        "type": "Rat Replacement Containers",
+        "location": "1300 block of Park Road NW",
+        "date": "2027-01-01T18:48:07+00:00",
+        "status": "Open"
+      },
+      {
+        "type": "Rat Replacement Containers",
+        "location": "1300 block of Park Road NW",
+        "date": "2027-01-01T18:46:04+00:00",
+        "status": "Open"
+      },
       {
         "type": "Dc Health Rodent & Vector Control",
         "location": "1300 block of Kenyon Street NW",
@@ -185,30 +209,6 @@
         "type": "Parking Enforcement",
         "location": "3300 block of Sherman Avenue NW",
         "date": "2026-12-30T19:03:32+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Illegal Dumping",
-        "location": "1000 block of Lamont Street NW",
-        "date": "2026-12-30T18:27:46+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Doee - Liheap",
-        "location": "1300 block of Kenyon Street NW",
-        "date": "2026-12-29T17:40:20+00:00",
-        "status": "Closed"
-      },
-      {
-        "type": "Dead Animal Collection",
-        "location": "1300 block of Park Road NW",
-        "date": "2026-12-29T17:34:20+00:00",
-        "status": "Open"
-      },
-      {
-        "type": "Dc Health Rodent & Vector Control",
-        "location": "3200 block of 13th Street NW",
-        "date": "2026-12-29T17:19:39+00:00",
         "status": "Closed"
       }
     ]
