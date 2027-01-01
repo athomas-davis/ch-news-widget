@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:06:55.216975+00:00",
+  "generated_at": "2027-01-01T17:32:35.227386+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -14,6 +14,22 @@
     }
   },
   "news": [
+    {
+      "title": "Injury reported at Columbia Heights Metro station, Washington DC",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcjV6amVHOFJ4ckREcDFLc3RPZzhkdVkyaGludXUyZm9xb0VzSjVXYkhvelZVTkM0dmd0M0cxRWdTS3V1N2NkQUVjWUh1N2s0UDVuaWtqTkI3a3BpU2ZIUHcyWHR2STREb1lET0U0SzVOSkswSlhYTUZ0QnR5b2txejd6cWZaQUFHclY1UFJzZURob3RJS0NvS1dUcVI5enhyM2EtYVhNWGRtR3ctZFBLRWlDZFlFV0k4dmFnemxGQXVsZw?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "published": "2027-01-01T14:02:59+00:00",
+      "smd_match": false,
+      "also": []
+    },
+    {
+      "title": "Person injured inside Columbia Heights Metro station, Washington DC",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQOHhwVGYwX1hBaDFfejA0QkVpNXhiNXRIbGFVUUltR2p6THNtRVdjZGRUQXRLMGhfaEFVV2tHTEtQbHV1MG1ZVlVlOGRYVzlSMVgwZ1ZmaEh3ZDJQNGFteEdLd3V3SkNUU1huOGJyenJjdDRoWks1ZnlvdGI0N2JRbzB2a0dVbEJoeWRpT1djcE0xTlpmTlpZYkxOakpMUVdNdzV6ZW5yRFp5YTVNVWdjdzhJS3VxZENFY1c2TTFfTVJVQQ?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "published": "2027-01-01T14:02:03+00:00",
+      "smd_match": false,
+      "also": []
+    },
     {
       "title": "Developing: What’s Up with the Helicopters Circling in Columbia Heights?",
       "url": "https://www.popville.com/2026/12/developing-whats-up-with-the-helicopters-circling-in-columbia-heights/",
@@ -31,14 +47,6 @@
       "also": []
     },
     {
-      "title": "Columbia Heights vs St. Anthony Village Boys Basketball - Jan 12, 2027",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeHRBeWhMeENObnRySk96U09tZm93RDFoVU02YUZvWUZuWmVyOXhteXVjYXpVQmZDZWM2Z3pUTzExa3FHZ2NFY1UyWExPV0d1Vl9hdThYQnAtTEJiblY0QVZBRnk5X1Q2Q0VhU1Y2a19QNWEzUmRIelctWlE5UkliaGRzS0RTUDl1WXJlWk4wUmkwbDFTdW5ieFVrYjg3TW1ESWFVUkZmOGUzUG1memQ4?oc=5",
-      "source": "Sports Illustrated",
-      "published": "2026-12-31T02:13:01+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
       "title": "While I was out of town – Driver Crashed Car into a Columbia Heights Building outside the Metro Stop on Sunday",
       "url": "https://www.popville.com/2026/12/columbia-heights-car-crash-sunday-metro/",
       "source": "PoPville",
@@ -51,14 +59,6 @@
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQTdlYUM4VTNCY0RQa1Q5WmxidGh6Yjh0VVhZZFJVRjZiNzdxRlFyUE82dUxpVEpLRXFGenBjdEpNUVpzZnNJMUU5OHFkQ19fbGdxWk1VeXBfX25tM054MnVQMk9VckdhV3JYcFJ1UlV2aVdUbktmVkEtU2oxcUl1WHNUNXM1eUc3aEd1cy1lSXRzdzluMVdrajhacU1HZw?oc=5",
       "source": "Sports Illustrated",
       "published": "2026-12-29T14:50:14+00:00",
-      "smd_match": false,
-      "also": []
-    },
-    {
-      "title": "Person found unconscious on escalator at Columbia Heights Metro, Washington DC",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQlN4aGQwbHc4Y1p6RUYtY01peXdsLS1LS3g4cXdRR3lWUG5hcFhSOEJPYmpiMXpTUEI5VWlNczdLaThsczhoODJSbVpjRk1zTGQwWV9NMjlHYjl5cFByWDNvWTA3UFNtbmdKMmIxRGtMX2dtYzc1dVlzVGJOenp3ZUo2Y2tabXVvMVlGbHdJZVBVaEpSNmtUTGliU1BfZHIwLXJDU3dqaGlSbnBRYzdWTW1jbUdVWllhUWJORTgyLUFrRUJPaVdHYWdKckxkWEhiRG56Mw?oc=5",
-      "source": "NewsBreak: Local News & Alerts",
-      "published": "2026-12-27T22:33:13+00:00",
       "smd_match": false,
       "also": []
     },
@@ -90,7 +90,7 @@
       "title": "Free, with live animals and Latin American music: GALA Theatre’s Three Kings Day celebration in Columbia Heights is Sunday, Jan. 3, at 2 p.m",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKM0w5WUthRG5vQm1OV2dzRG9VTlp6VUh1QXpEbWVpam14b1hsUXRaamF2cUNTaTVkcWVGYTcxbnF1UmhaaGFONFE5TjdUUnNyR3NJOGtfMnF6VEVMelJXSXBLeHFCXzBhYVdLblg5V3V3Si1tRXc?oc=5",
       "source": "Secret DC",
-      "published": "2026-12-17T19:19:30+00:00",
+      "published": "2026-12-17T08:00:00+00:00",
       "smd_match": false,
       "also": []
     },
@@ -137,7 +137,7 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 17,
+    "total": 16,
     "open": 7,
     "overdue": 1,
     "top_types": [
@@ -150,12 +150,12 @@
         "count": 4
       },
       {
-        "type": "Illegal Dumping",
+        "type": "Parking Enforcement",
         "count": 3
       },
       {
-        "type": "Parking Enforcement",
-        "count": 3
+        "type": "Illegal Dumping",
+        "count": 2
       },
       {
         "type": "Doee - Liheap",
