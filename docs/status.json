@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T08:53:46+00:00",
+ "checked_at": "2027-01-01T17:16:27+00:00",
  "metro": null,
  "leaf": {
   "section": "C",
@@ -19,13 +19,6 @@
   }
  },
  "alert_windows": [
-  {
-   "text": "Cold Alert",
-   "start": "2026-12-30T09:00:00-05:00",
-   "end": "2026-12-31T09:00:00-05:00",
-   "source": "AlertDC",
-   "posted": "2026-12-30T06:30:00-05:00"
-  },
   {
    "text": "Cold Alert",
    "start": "2026-12-31T09:00:00-05:00",
@@ -74,10 +67,6 @@
    "notice": {
     "text": "Modified District Government Services for New Year's Day 2027",
     "url": "https://mayor.dc.gov/release/modified-district-government-services-new-years-day-2027"
-   },
-   "alert": {
-    "text": "Cold Alert",
-    "url": "https://cold.dc.gov/"
    }
   }
  }
