@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T01:36:47+00:00",
+ "checked_at": "2027-01-01T08:53:46+00:00",
  "metro": null,
  "leaf": {
   "section": "C",
@@ -35,22 +35,6 @@
   }
  ],
  "days": {
-  "2026-12-31": {
-   "schools": {
-    "status": "Closed",
-    "why": "School buildings are closed.",
-    "url": "https://mayor.dc.gov/release/modified-district-government-services-new-years-day-2027"
-   },
-   "library": {
-    "status": "Closed",
-    "why": "DC Public Library locations are closed.",
-    "url": "https://mayor.dc.gov/release/modified-district-government-services-new-years-day-2027"
-   },
-   "alert": {
-    "text": "Cold Alert",
-    "url": "https://cold.dc.gov/"
-   }
-  },
   "2027-01-01": {
    "schools": {
     "status": "Closed",
