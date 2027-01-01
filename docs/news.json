@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:40:58.338454+00:00",
+  "generated_at": "2027-01-01T07:06:55.216975+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -150,11 +150,11 @@
         "count": 4
       },
       {
-        "type": "Parking Enforcement",
+        "type": "Illegal Dumping",
         "count": 3
       },
       {
-        "type": "Illegal Dumping",
+        "type": "Parking Enforcement",
         "count": 3
       },
       {
