@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T10:45:50+00:00",
+ "checked_at": "2027-01-02T17:22:03+00:00",
  "metro": null,
  "leaf": {
   "section": "C",
@@ -21,11 +21,24 @@
  "alert_windows": [
   {
    "text": "Cold Alert",
-   "start": "2026-12-31T09:00:00-05:00",
-   "end": "2027-01-01T09:00:00-05:00",
+   "start": "2027-01-02T09:00:00-05:00",
+   "end": "2027-01-03T09:00:00-05:00",
    "source": "AlertDC",
-   "posted": "2026-12-31T06:30:00-05:00"
+   "posted": "2027-01-02T06:30:00-05:00"
   }
  ],
- "days": {}
+ "days": {
+  "2027-01-02": {
+   "alert": {
+    "text": "Cold Alert",
+    "url": "https://cold.dc.gov/"
+   }
+  },
+  "2027-01-03": {
+   "alert": {
+    "text": "Cold Alert",
+    "url": "https://cold.dc.gov/"
+   }
+  }
+ }
 }
