@@ -85,7 +85,8 @@
       "Bring Me The News",
       "Minnesota Reformer",
       "Sahan Journal",
-      "Patch Minneapolis"
+      "Patch Minneapolis",
+      "Sports Illustrated"
     ],
     "block_domains": [
       "realtor.com",
@@ -110,7 +111,8 @@
       "hometownsource.com",
       "bringmethenews.com",
       "minnesotareformer.com",
-      "sahanjournal.com"
+      "sahanjournal.com",
+      "si.com"
     ],
     "exclude_title_patterns": [
       "^\\d+[A-Za-z]? [^,]+(NW|NE|SW|SE)\\b.*Washington,? DC \\d{5}",
