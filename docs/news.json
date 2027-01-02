@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:49:24.773884+00:00",
+  "generated_at": "2027-01-02T16:22:35.510262+00:00",
   "smd_id": "1A06",
   "neighborhood": "Columbia Heights",
   "status": {
@@ -137,7 +137,7 @@
   ],
   "service_requests": {
     "window_days": 7,
-    "total": 20,
+    "total": 17,
     "open": 10,
     "overdue": 1,
     "top_types": [
@@ -147,11 +147,7 @@
       },
       {
         "type": "Bulk Collection",
-        "count": 5
-      },
-      {
-        "type": "Parking Enforcement",
-        "count": 3
+        "count": 4
       },
       {
         "type": "Illegal Dumping",
@@ -160,6 +156,10 @@
       {
         "type": "Rat Replacement Containers",
         "count": 2
+      },
+      {
+        "type": "Doee - Liheap",
+        "count": 1
       }
     ],
     "recent": [
